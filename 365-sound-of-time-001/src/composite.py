@@ -9,8 +9,10 @@ and piped to FFmpeg as raw RGB.  Nothing but rendered frames, the title text
 and the supplied logo file ever enters the picture.
 
 Logo policy: the supplied white SVG is rasterised at 4x and scaled uniformly.
-If the file is missing, NOTHING is drawn in its place and the report says so;
-the logo is never recreated.
+Failing that, the supplied white PNG.  Failing that, the supplied green PNG
+recoloured to white with its alpha channel untouched (src/logo_prepare.py);
+the report then says DERIVED.  If no supplied file exists at all, NOTHING is
+drawn and the report says so.  The logo is never redrawn or re-typeset.
 """
 from __future__ import annotations
 
@@ -74,6 +76,14 @@ def logo_layer(prod: dict, size: tuple[int, int]):
     if img is None and os.path.exists(png):
         img = Image.open(png).convert("RGBA")
         info.update(used=lg["png_fallback"], status="supplied PNG", source_px=list(img.size))
+    derived = os.path.join(ROOT, lg.get("derived_white_png", ""))
+    if img is None and lg.get("derived_white_png") and os.path.exists(derived):
+        # Official white files absent: the supplied green PNG with its colour set to
+        # white and its alpha channel untouched (src/logo_prepare.py).
+        img = Image.open(derived).convert("RGBA")
+        info.update(used=lg["derived_white_png"], source_px=list(img.size),
+                    status="DERIVED white: supplied green PNG, colour changed to white, alpha unchanged",
+                    derived_from=lg.get("supplied_png"))
     if img is None:
         return None, info
     bw, bh = lg["max_width_px"] * k, lg["max_height_px"] * k

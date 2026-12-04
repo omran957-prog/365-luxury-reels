@@ -21,6 +21,7 @@ from watch_geometry import MM
 TABLE_ORIGIN = (1000.0, 0.0, 0.0)
 
 # name, loc, target, size (u = soft axis, v), up-hint (direction of v), strength, falloff, optional motion
+RIM6 = (24.0, 18.0, 12.0)               # shot-6 rim strips: left, right, top
 RIGS = {
     1: [
         # crown teeth and crystal share this mirror direction: one large soft source over the dial side
@@ -64,10 +65,17 @@ RIGS = {
         dict(name="top", loc=(0, 430, 240), target=(0, 10, 0), size=(120, 520), up=(1, 0, 0), strength=9.0, falloff=2.0),
         dict(name="bottom", loc=(40, -430, 200), target=(0, -20, 0), size=(90, 420), up=(1, 0, 0), strength=1.5, falloff=2.0),
         dict(name="sheen", loc=(-252, 189, 277), target=(0, 0, 3), size=(170, 170), up=(0, 1, 0), strength=5.0, falloff=1.4),
+        # shot 6 only: strips behind the dial plane.  They reach the case flanks, crown,
+        # bezel edge and the bracelet as it curves away, but not the dial face.
+        dict(name="rim_l", loc=(-430, 20, -70), target=(0, 0, -4), size=(70, 720), up=(0, 1, 0), strength=RIM6[0], falloff=2.0, shot6=True),
+        dict(name="rim_r", loc=(430, 20, -70), target=(0, 0, -4), size=(70, 720), up=(0, 1, 0), strength=RIM6[1], falloff=2.0, shot6=True),
+        dict(name="rim_t", loc=(0, 470, -110), target=(0, 10, -4), size=(70, 520), up=(1, 0, 0), strength=RIM6[2], falloff=2.0, shot6=True),
     ],
 }
-# shot 6 is the same take as shot 5: the rig dims to a rim-lit silhouette
-SHOT6_DIM = {"left": 0.20, "right": 0.07, "top": 0.05, "bottom": 0.0, "sheen": 0.10}
+# shot 6 is the same take as shot 5: the front rig fades out, the rim strips fade in,
+# and the watch is left as an edge-lit silhouette with a dark dial behind the logo
+SHOT6_DIM = {"left": 0.025, "right": 0.015, "top": 0.012, "bottom": 0.0, "sheen": 0.0}
+SHOT6_KEYS = (806, 820, 838)          # front rig: full -> 30 % of the way down -> final level
 SHOT_RANGES = {1: (0, 149), 2: (150, 329), 3: (330, 509), 4: (510, 689), 5: (690, 899)}
 
 
@@ -129,9 +137,17 @@ def build(scene, collection, key, key_visibility):
                     key(o, "location", f)
                     key(o, "rotation_quaternion", f)
             node = mat.node_tree.nodes["STRENGTH"]
-            if shot == 5:                                      # dim through shot 6
+            f0, f1, f2 = SHOT6_KEYS
+            if shot == 5 and L.get("shot6"):                   # rim strips: off until the hand-over
+                for f, v in ((f0, 0.0), (f1, 0.55), (f2, 1.0), (899, 1.0)):
+                    node.inputs[1].default_value = L["strength"] * v
+                    key(node.inputs[1], "default_value", f)
+                key_visibility(o, [(f0, b)])
+                out[name] = o
+                continue
+            if shot == 5:                                      # front rig dims through shot 6
                 dim = SHOT6_DIM[L["name"]]
-                for f, v in ((690, 1.0), (806, 1.0), (850, dim + (1 - dim) * 0.22), (880, dim), (899, dim)):
+                for f, v in ((690, 1.0), (f0, 1.0), (f1, dim + (1 - dim) * 0.30), (f2, dim), (899, dim)):
                     node.inputs[1].default_value = L["strength"] * v
                     key(node.inputs[1], "default_value", f)
             key_visibility(o, [(a, b)])

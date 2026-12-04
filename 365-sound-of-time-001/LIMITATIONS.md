@@ -3,13 +3,27 @@
 Read this before publishing. Items are ordered by how much they should change
 what you do with the film.
 
+## Not as specified
+
+- **The 365 Luxury logo is a derived white version, not the official white
+  file.** The brief names `365_Luxury_Logo_White.svg`. What arrived is one
+  file: the green logo (RGB 23, 76, 62) on a transparent 2600 × 3900 canvas.
+  On the black closing shot that green has about 2 : 1 contrast, which fails
+  "clearly legible". The film therefore uses the supplied artwork with every
+  pixel's colour set to white and the alpha channel left bit-identical
+  (`src/logo_prepare.py`, proof in `assets/brand/derived/*.json`). Nothing was
+  redrawn, re-typeset, cropped or stretched. If the official white logo
+  differs from the green one in anything but colour, this is wrong: put the
+  official file in `assets/brand/` and re-run
+  `python3 src/composite.py --quality final`.
+- **The logo sits on top of the watch.** The brief wants the watch visible as
+  a silhouette and the logo centred, so the retailer's mark is drawn over a
+  Rolex. The dial is taken down to near-black first, so the two wordmarks are
+  not readable together, but the layout itself is the brief's. See
+  `PUBLICATION_NOTES.md` on implying a partnership.
+
 ## Not in the film
 
-- **The 365 Luxury logo.** The brief names three logo files; none reached this
-  workspace. Frames 810–899 show the dimmed watch with nothing over it. The
-  logo was not recreated, approximated or replaced by text. Supplying
-  `assets/brand/365_Luxury_Logo_White.svg` and re-running
-  `python3 src/composite.py --quality final` adds it without re-rendering.
 - **Higgsfield sound.** No credits were available or approved, so none was
   generated. See `quality_control/higgsfield_credit_consumption.md`.
 

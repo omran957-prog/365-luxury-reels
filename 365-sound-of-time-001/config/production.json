@@ -105,9 +105,11 @@
   "logo": {
     "svg": "assets/brand/365_Luxury_Logo_White.svg",
     "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
+    "supplied_png": "assets/brand/365_Luxury_Logo.png",
+    "derived_white_png": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
     "rasterise_scale": 4,
     "max_width_px": 420,
-    "max_height_px": 520,
+    "max_height_px": 620,
     "centre_x_px": 540,
     "centre_y_px": 875,
     "note": "Horizontally centred on the frame (540), which lies inside the 100-900 safe band; vertically centred on the safe area (875)."

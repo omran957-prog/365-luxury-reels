@@ -22,7 +22,7 @@ frames as they came off the renderer.
 | 3 The Closure | Partly | The fold and the safety catch are legible; brushed links look right in the crop. | The clasp closes in mid-air with nothing holding it. It is a mechanism demo, not a wrist. The inside of the clasp is estimated geometry, not measured from a real Oysterlock. |
 | 4 The Heartbeat | Yes | Dial text is legible, the rack focus lands on the seconds hand, the hand steps on the beat grid. | At 8 beats a second each step is 0.75°, about 2 px at the tip. It may look like smooth sweep on a phone; whether the "tick" reads visually is unknown. |
 | 5 The Reveal | Yes | Proportions match the official front view; date is readable through the Cyclops; title is small and stays out of the way. | The orbit was cut to 10° (4°→14°) and kept shallow so the date stays inside the lens. It is the least dynamic move in the film. |
-| 6 The Signature | **No** | Light falls away to a silhouette as specified; the take is continuous from shot 5. | There is no logo. The supplied files never reached the workspace and the logo was not recreated. As it stands the film ends on an unbranded dim watch. |
+| 6 The Signature | Mostly | The front light fades out while rim strips fade in, so the dial goes dark as the logo arrives; the logo is clean white on near-black by frame 838 and holds for a second. The take is continuous from shot 5. | The logo is the green PNG recoloured to white, not the official white file. For about a third of a second (frames 810–830) the half-faded logo overlaps a dial that is still readable. A retailer's mark laid over a Rolex is the composition the brief asks for; whether it reads as "sold by" or "made with" is a judgement for the owner. |
 
 ## Overall
 
@@ -41,4 +41,4 @@ frames as they came off the renderer.
 1. Play it on a phone at arm's length. Does shot 3 make sense without a hand?
 2. Listen on the phone speaker, then headphones. Is the ticking audible at
    all in shots 5–6? Do the clicks sound like metal?
-3. Decide whether the ending works without the logo, or wait for the file.
+3. Compare the white logo in the last second with the official white file. If they differ in anything but colour, replace it.

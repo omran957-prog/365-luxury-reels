@@ -222,6 +222,38 @@ def analyse_video(path: str, tag: str):
         checks.append({"check": "title baseline inside safe area (y)", "measured": t["baseline_y_px"],
                        "required": [sa["y_min"], sa["y_max"]], "pass": sa["y_min"] <= t["baseline_y_px"] <= sa["y_max"]})
 
+    # ---- logo: present, inside the safe area, readable against the picture ----
+    import composite
+    layer, linfo = composite.logo_layer(prod, (W, H))
+    checks.append({"check": "logo artwork drawn from a supplied file", "measured": linfo["status"],
+                   "required": "a supplied file (never redrawn)", "pass": layer is not None,
+                   "note": f"file used: {linfo.get('used')}"})
+    if layer is not None:
+        al = np.asarray(layer)[..., 3]
+        ys, xs = np.nonzero(al > 16)
+        box = [int(xs.min() / scale), int(ys.min() / scale), int(xs.max() / scale), int(ys.max() / scale)]
+        checks.append({"check": "logo artwork inside safe area (x0, y0, x1, y1)", "measured": box,
+                       "required": [sa["x_min"], sa["y_min"], sa["x_max"], sa["y_max"]],
+                       "pass": box[0] >= sa["x_min"] and box[2] <= sa["x_max"] and box[1] >= sa["y_min"] and box[3] <= sa["y_max"]})
+
+        def lin(v):                                         # sRGB 0..255 -> linear 0..1
+            v = np.asarray(v, np.float64) / 255.0
+            return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+        ink = al > 200
+        near = np.zeros_like(ink)
+        near[ys.min():ys.max() + 1, xs.min():xs.max() + 1] = True
+        ground = near & (al < 4)
+        for f in (880, 899):
+            if f not in kept:
+                continue
+            y = np.asarray(kept[f]).astype(np.float32).mean(axis=2)
+            ink_l, bg95 = float(y[ink].mean()), float(np.percentile(y[ground], 95))
+            ratio = float((lin(ink_l) + 0.05) / (lin(bg95) + 0.05))
+            checks.append({"check": f"logo contrast at frame {f} (ink vs brightest 5 % of the picture around it)",
+                           "measured": {"ink_luma": round(ink_l, 1), "background_p95_luma": round(bg95, 1), "ratio": round(ratio, 1)},
+                           "required": "ratio >= 7", "pass": ratio >= 7.0})
+
     # ---- picture motion around the mechanical events -------------------------
     motion = []
     for eid, f in ev_frames.items():

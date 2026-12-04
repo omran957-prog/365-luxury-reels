@@ -13,10 +13,13 @@ sponsored by or endorsed by Rolex SA. See `PUBLICATION_NOTES.md`.
 
 Read `LIMITATIONS.md` before using the film. The three things that matter most:
 
-1. **The closing logo is not in the film.** The brief names
-   `365_Luxury_Logo_White.svg`; no logo file reached this workspace. Nothing
-   was drawn in its place. Put the file in `assets/brand/` and run
-   `python3 src/composite.py --quality final` (no re-render needed).
+1. **The closing logo is a white version made from the green PNG.** The brief
+   names `365_Luxury_Logo_White.svg`; the file that arrived is the green logo
+   on a transparent canvas. Dark green on black is about 2 : 1 contrast, so the
+   film uses the supplied artwork with its colour set to white and its alpha
+   channel untouched (`assets/brand/README.md`). Drop the official white file
+   in `assets/brand/` and run `python3 src/composite.py --quality final` to
+   replace it (no re-render needed).
 2. **The sound is procedural stand-in audio**, synthesised by
    `src/sound_design.py`. It is not Higgsfield output and not a recording of a
    Rolex. No Higgsfield credits were spent (`quality_control/higgsfield_credit_consumption.md`).
@@ -35,7 +38,7 @@ through `src/mechanisms.py`. 900 frames, zero-based; 800 audio samples per frame
 | 3 THE CLOSURE | 330–509 | Oysterlock: bracelet take-up, folding clasp, safety catch | 354, 414, 480 |
 | 4 THE HEARTBEAT | 510–689 | Dial macro, rack focus marker → seconds hand | tick every 7.5 frames |
 | 5 THE REVEAL | 690–809 | Full watch, 10° orbit, title at 720 | ticks, −7 dB |
-| 6 THE SIGNATURE | 810–899 | Same take: push-in, lights fall, logo slot | ticks, −9 dB, last at 885 |
+| 6 THE SIGNATURE | 810–899 | Same take: push-in, front light fades to rim light, logo fades in | ticks, −9 dB, last at 885 |
 
 The seconds hand advances 0.75° eight times a second, keyed at n × 7.5 frames
 (sub-frame keys, constant interpolation); each escapement tick sits on sample
@@ -48,7 +51,7 @@ seconds hand, hour and minute hands agree in every shot.
 config/            timeline.json (master timeline), production.json (render, title, logo, mastering)
 references/        sources.json: official Rolex image URLs, sizes, hashes. The images themselves are git-ignored
 assets/audio/      temporary/ (procedural stand-ins), higgsfield/ (empty), final/ (premaster, placement)
-assets/brand/      put the supplied logo files here
+assets/brand/      supplied logo, the derived white version, and how to swap in the official white file
 src/
   download_references.py   validates and downloads the official reference images
   watch_geometry.py        dimension table (measured / estimated), mesh builder, typography, coronet
