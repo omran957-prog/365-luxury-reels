@@ -1,0 +1,44 @@
+# Subjective review — still frames only
+
+**What this is.** Notes from looking at individual rendered frames and contact
+sheets. It is opinion, kept apart from the measured checks in
+`video_qc_*.md`, `sync_report.md` and `audio_loudness_report.json`.
+
+**What this is not.** Nobody played the film. Nobody heard the sound. Motion,
+pacing, the feel of the cuts, whether the sync *reads* as sync, and whether any
+click sounds like steel are all unjudged. Those need a person with a phone and
+headphones.
+
+Frames looked at: the animatic contact sheets (36 shot frames, 27 event
+frames, cut pairs), full-resolution crops of shots 2 and 3, and final-quality
+frames as they came off the renderer.
+
+## Shot by shot
+
+| Shot | Reads as intended? | What works | What does not |
+|------|--------------------|-----------|---------------|
+| 1 The Winding | Yes | Crown fills the frame; the coronet and three dots are crisp; the knurling catches light; rotation is visible between frames 10–14 and 70–74. | The case flank and lug are broad, even white bands. They read as "lit CG steel", not as a photograph of steel. No hand or fingers turn the crown, so it winds by itself. |
+| 2 The Precision | Yes | Engraved numerals, the pearl and the flutes hold up at full resolution; each detent is a visible 3° step with a small settle. | Top third of the frame is empty black. The dial behind is soft by design, so the "dial stays still" point is carried by blur shapes, not detail. |
+| 3 The Closure | Partly | The fold and the safety catch are legible; brushed links look right in the crop. | The clasp closes in mid-air with nothing holding it. It is a mechanism demo, not a wrist. The inside of the clasp is estimated geometry, not measured from a real Oysterlock. |
+| 4 The Heartbeat | Yes | Dial text is legible, the rack focus lands on the seconds hand, the hand steps on the beat grid. | At 8 beats a second each step is 0.75°, about 2 px at the tip. It may look like smooth sweep on a phone; whether the "tick" reads visually is unknown. |
+| 5 The Reveal | Yes | Proportions match the official front view; date is readable through the Cyclops; title is small and stays out of the way. | The orbit was cut to 10° (4°→14°) and kept shallow so the date stays inside the lens. It is the least dynamic move in the film. |
+| 6 The Signature | **No** | Light falls away to a silhouette as specified; the take is continuous from shot 5. | There is no logo. The supplied files never reached the workspace and the logo was not recreated. As it stands the film ends on an unbranded dim watch. |
+
+## Overall
+
+- It looks like a careful CG render. It does not look like macro photography.
+  The tells are the very clean metal (no micro-scratches, dust or fingerprints),
+  uniform softbox reflections, and perfectly black surroundings.
+- The watch model is recognisably a 126610LN at reel size. A collector
+  freezing a frame would find differences: clasp internals, bracelet link
+  profiles, the exact dial typeface (free fonts stand in for the real ones),
+  and a rehaut that carries no serial number (none was invented).
+- Nothing in the stills is broken: no missing geometry, no light leaks, no
+  flicker-prone noise at final settings in the frames inspected.
+
+## Needs a human
+
+1. Play it on a phone at arm's length. Does shot 3 make sense without a hand?
+2. Listen on the phone speaker, then headphones. Is the ticking audible at
+   all in shots 5–6? Do the clicks sound like metal?
+3. Decide whether the ending works without the logo, or wait for the file.
