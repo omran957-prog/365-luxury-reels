@@ -1,7 +1,7 @@
 {
   "file": "output/365_The_Sound_of_Time_001_Preview.mp4",
   "tag": "animatic",
-  "size_bytes": 2747730,
+  "size_bytes": 2754535,
   "method": "AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection). Nothing was watched or listened to.",
   "checks": [
     {
@@ -120,8 +120,8 @@
     {
       "check": "frame 810 is not a cut (continuous take)",
       "measured": {
-        "difference": 1.327,
-        "correlation": 0.992
+        "difference": 1.805,
+        "correlation": 0.989
       },
       "required": "correlation >= 0.6",
       "pass": true
@@ -160,6 +160,49 @@
       "pass": true
     },
     {
+      "check": "logo artwork drawn from a supplied file",
+      "measured": "DERIVED white: supplied green PNG, colour changed to white, alpha unchanged",
+      "required": "a supplied file (never redrawn)",
+      "pass": true,
+      "note": "file used: assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png"
+    },
+    {
+      "check": "logo artwork inside safe area (x0, y0, x1, y1)",
+      "measured": [
+        384,
+        602,
+        682,
+        1138
+      ],
+      "required": [
+        100,
+        250,
+        900,
+        1500
+      ],
+      "pass": true
+    },
+    {
+      "check": "logo contrast at frame 880 (ink vs brightest 5 % of the picture around it)",
+      "measured": {
+        "ink_luma": 251.7,
+        "background_p95_luma": 45.0,
+        "ratio": 13.4
+      },
+      "required": "ratio >= 7",
+      "pass": true
+    },
+    {
+      "check": "logo contrast at frame 899 (ink vs brightest 5 % of the picture around it)",
+      "measured": {
+        "ink_luma": 251.6,
+        "background_p95_luma": 46.0,
+        "ratio": 13.2
+      },
+      "required": "ratio >= 7",
+      "pass": true
+    },
+    {
       "check": "true peak of decoded AAC (dBTP)",
       "measured": -1.209,
       "required": "<= -1.0",
@@ -185,11 +228,11 @@
     "2": 77.98,
     "3": 65.52,
     "4": 59.77,
-    "5": 21.22,
-    "6": 17.27
+    "5": 21.21,
+    "6": 17.7
   },
   "frame_difference": {
-    "median": 0.118,
+    "median": 0.161,
     "cut_threshold": 6.0,
     "at_cuts": {
       "150": 88.94,

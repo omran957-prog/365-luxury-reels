@@ -13,8 +13,22 @@
     "logo": {
       "svg": "assets/brand/365_Luxury_Logo_White.svg",
       "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
-      "used": null,
-      "status": "MISSING"
+      "used": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
+      "status": "DERIVED white: supplied green PNG, colour changed to white, alpha unchanged",
+      "source_px": [
+        2600,
+        3900
+      ],
+      "derived_from": "assets/brand/365_Luxury_Logo.png",
+      "placed_px": [
+        207,
+        310
+      ],
+      "top_left_px": [
+        166,
+        282
+      ],
+      "uniform_scale": 0.07948717948717948
     },
     "audio": "output/365_The_Sound_of_Time_001_mix.wav",
     "title": {

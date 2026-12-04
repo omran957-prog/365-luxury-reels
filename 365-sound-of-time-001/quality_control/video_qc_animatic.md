@@ -21,11 +21,15 @@ AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection)
 | audio sample rate | 48000 | 48000 | PASS |
 | audio channels | 2 | 2 | PASS |
 | hard cuts found at frames | [150, 330, 510, 690] | [150, 330, 510, 690] | PASS |
-| frame 810 is not a cut (continuous take) | {'difference': 1.327, 'correlation': 0.992} | correlation >= 0.6 | PASS |
+| frame 810 is not a cut (continuous take) | {'difference': 1.805, 'correlation': 0.989} | correlation >= 0.6 | PASS |
 | black frames | 0 | 0 | PASS |
 | exactly repeated frames | 0 | 0 for the final (the animatic renders every 2nd frame, so ~450 is expected there) | PASS |
 | title bright pixels inside safe area (x) | [290, 788] | [100, 900] | PASS |
 | title baseline inside safe area (y) | 1492 | [250, 1500] | PASS |
+| logo artwork drawn from a supplied file | DERIVED white: supplied green PNG, colour changed to white, alpha unchanged | a supplied file (never redrawn) | PASS |
+| logo artwork inside safe area (x0, y0, x1, y1) | [384, 602, 682, 1138] | [100, 250, 900, 1500] | PASS |
+| logo contrast at frame 880 (ink vs brightest 5 % of the picture around it) | {'ink_luma': 251.7, 'background_p95_luma': 45.0, 'ratio': 13.4} | ratio >= 7 | PASS |
+| logo contrast at frame 899 (ink vs brightest 5 % of the picture around it) | {'ink_luma': 251.6, 'background_p95_luma': 46.0, 'ratio': 13.2} | ratio >= 7 | PASS |
 | true peak of decoded AAC (dBTP) | -1.209 | <= -1.0 | PASS |
 | audio events within one frame of the timeline (decoded AAC) | 64/64 | all | PASS |
 | integrated loudness (LUFS) vs -16 reference | -33.53 | about -16 (flexible reference) | FAIL |
