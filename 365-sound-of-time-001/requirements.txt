@@ -1,0 +1,12 @@
+# Python 3.13
+bpy==5.3.0            # Blender as a Python module (Cycles + OpenImageDenoise)
+numpy
+scipy
+shapely>=2.0
+fonttools
+Pillow
+pyloudnorm
+soundfile
+cairosvg              # rasterises the supplied logo SVG
+requests
+# system: ffmpeg >= 6, fonts-inter, fonts-urw-base35

@@ -1,0 +1,83 @@
+{
+  "title": "THE SOUND OF TIME — EPISODE 001",
+  "product": "Rolex Submariner Date, reference 126610LN (M126610LN-0001)",
+  "frame_indexing": "zero-based output frames",
+  "fps": 60,
+  "total_frames": 900,
+  "duration_seconds": 15.0,
+  "audio": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "samples_per_frame": 800,
+    "total_samples": 720000
+  },
+  "shots": [
+    {"id": 1, "name": "THE WINDING",   "start_frame": 0,   "end_frame": 149, "cut_in": "hard"},
+    {"id": 2, "name": "THE PRECISION", "start_frame": 150, "end_frame": 329, "cut_in": "hard"},
+    {"id": 3, "name": "THE CLOSURE",   "start_frame": 330, "end_frame": 509, "cut_in": "hard"},
+    {"id": 4, "name": "THE HEARTBEAT", "start_frame": 510, "end_frame": 689, "cut_in": "hard"},
+    {"id": 5, "name": "THE REVEAL",    "start_frame": 690, "end_frame": 809, "cut_in": "hard"},
+    {"id": 6, "name": "THE SIGNATURE", "start_frame": 810, "end_frame": 899, "cut_in": "continuous take from shot 5; studio light is reduced, no picture cut"}
+  ],
+  "watch_state": {
+    "time_at_frame_0": {"hours": 10, "minutes": 10, "seconds": 27.0},
+    "date": 8,
+    "seconds_hand": {
+      "beats_per_second": 8,
+      "vibrations_per_hour": 28800,
+      "degrees_per_beat": 0.75,
+      "beat_interval_seconds": 0.125,
+      "beat_interval_frames": 7.5,
+      "beat_interval_samples": 6000,
+      "note": "The hand advances at t = n * 0.125 s (sub-frame keys at n * 7.5 frames). Progression is continuous across all six shots."
+    },
+    "bezel": {
+      "detent_count_assumed": 120,
+      "detent_angle_deg": 3.0,
+      "start_offset_deg_clockwise": 12.0,
+      "direction": "counterclockwise viewed from the dial side",
+      "note": "Starts two minute-marks clockwise of 12 and is clicked four detents counterclockwise into alignment, so the hero shot shows the zero marker at 12."
+    },
+    "crown": {
+      "shots_unscrewed": [1],
+      "unscrewed_extension_mm": 1.45,
+      "ratchet_click_pitch_deg": 9.0,
+      "note": "Crown is out in the manual-winding position for shot 1 and screwed down from shot 2 on (state change happens between cuts)."
+    }
+  },
+  "mechanical_events": [
+    {"id": "wind_1", "kind": "crown_wind", "shot": 1, "frame": 12, "duration_frames": 24, "angle_deg": 108.0,
+     "sound_asset": "A_crown_winding", "sync": "sound onset = motion onset; each ratchet click follows the crown angle"},
+    {"id": "wind_2", "kind": "crown_wind", "shot": 1, "frame": 72, "duration_frames": 26, "angle_deg": 117.0,
+     "sound_asset": "A_crown_winding", "sync": "sound onset = motion onset; each ratchet click follows the crown angle"},
+
+    {"id": "bezel_1", "kind": "bezel_detent", "shot": 2, "frame": 180, "lead_frames": 5, "settle_frames": 3, "angle_deg": -3.0,
+     "sound_asset": "B_bezel_detent", "variant": 0, "sync": "transient = detent engagement"},
+    {"id": "bezel_2", "kind": "bezel_detent", "shot": 2, "frame": 210, "lead_frames": 5, "settle_frames": 3, "angle_deg": -3.0,
+     "sound_asset": "B_bezel_detent", "variant": 1, "sync": "transient = detent engagement"},
+    {"id": "bezel_3", "kind": "bezel_detent", "shot": 2, "frame": 240, "lead_frames": 5, "settle_frames": 3, "angle_deg": -3.0,
+     "sound_asset": "B_bezel_detent", "variant": 2, "sync": "transient = detent engagement"},
+    {"id": "bezel_4", "kind": "bezel_detent", "shot": 2, "frame": 282, "lead_frames": 6, "settle_frames": 3, "angle_deg": -3.0,
+     "sound_asset": "B_bezel_detent", "variant": 3, "sync": "transient = detent engagement"},
+
+    {"id": "bracelet_shift", "kind": "bracelet_articulation", "shot": 3, "frame": 354, "duration_frames": 14,
+     "sound_asset": "C_bracelet_articulation", "sync": "sound onset = first link movement"},
+    {"id": "clasp_fold", "kind": "clasp_fold", "shot": 3, "frame": 414, "motion_start_frame": 366, "snap_frames": 2,
+     "sound_asset": "D_clasp_fold", "sync": "transient = cover seats on the blades"},
+    {"id": "safety_catch", "kind": "safety_catch", "shot": 3, "frame": 480, "motion_start_frame": 450, "snap_frames": 2,
+     "sound_asset": "E_safety_catch", "sync": "transient = catch snaps shut; strongest transient of the film"},
+
+    {"id": "escapement", "kind": "escapement", "shot_start": 4, "first_beat_index": 68, "last_beat_index": 118,
+     "sound_asset": "F_escapement",
+     "sync": "tick n lands at sample n * 6000 (t = n * 0.125 s), the same instants at which the seconds hand advances",
+     "gain_db_by_shot": {"4": 0.0, "5": -7.0, "6": -9.0},
+     "note": "First audible tick n=68 at 8.500 s (frame 510, the cut). Final tick n=118 at 14.750 s (frame 885); 250 ms of silence follows."}
+  ],
+  "overlays": [
+    {"id": "title", "kind": "text", "text": "THE SOUND OF TIME", "start_frame": 720, "end_frame": 809,
+     "fade_in_frames": 14, "fade_out_frames": 0, "note": "Whole-line fade only; no per-letter animation."},
+    {"id": "logo", "kind": "image", "asset": "assets/brand/365_Luxury_Logo_White.svg", "start_frame": 810, "end_frame": 899,
+     "fade_in_frames": 20, "fade_out_frames": 0, "note": "Supplied artwork, unmodified, uniform scale only."}
+  ],
+  "safe_area_px": {"x_min": 100, "x_max": 900, "y_min": 250, "y_max": 1500}
+}

@@ -1,0 +1,120 @@
+{
+  "project": "365-sound-of-time-001",
+  "seed": 365001,
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "total_frames": 900,
+    "codec": "libx264",
+    "pix_fmt": "yuv420p",
+    "crf": 14,
+    "preset": "slow",
+    "colour": {
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "matrix": "bt709",
+      "range": "tv"
+    },
+    "audio_codec": "aac",
+    "audio_bitrate": "320k",
+    "audio_sample_rate": 48000,
+    "final_name": "365_The_Sound_of_Time_001_Submariner_Final.mp4",
+    "preview_name": "365_The_Sound_of_Time_001_Preview.mp4",
+    "blend_name": "365_The_Sound_of_Time_001.blend",
+    "wav_name": "365_The_Sound_of_Time_001_mix.wav"
+  },
+  "quality": {
+    "animatic": {
+      "resolution_scale": 0.5,
+      "samples": 12,
+      "adaptive_threshold": 0.1,
+      "frame_step": 2,
+      "max_bounces": 6,
+      "glossy_bounces": 4,
+      "transmission_bounces": 6,
+      "diffuse_bounces": 1,
+      "motion_blur": false,
+      "denoise": true,
+      "mesh_detail": 0.5
+    },
+    "preview": {
+      "resolution_scale": 0.5,
+      "samples": 24,
+      "adaptive_threshold": 0.05,
+      "frame_step": 1,
+      "max_bounces": 8,
+      "glossy_bounces": 5,
+      "transmission_bounces": 8,
+      "diffuse_bounces": 2,
+      "motion_blur": true,
+      "denoise": true,
+      "mesh_detail": 1.0
+    },
+    "final": {
+      "resolution_scale": 1.0,
+      "samples": 24,
+      "adaptive_threshold": 0.06,
+      "frame_step": 1,
+      "max_bounces": 6,
+      "glossy_bounces": 4,
+      "transmission_bounces": 6,
+      "diffuse_bounces": 1,
+      "motion_blur": true,
+      "denoise": true,
+      "mesh_detail": 1.0,
+      "note": "CPU-only budget: 24 samples + OpenImageDenoise. Raise samples / lower adaptive_threshold on a GPU machine."
+    }
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "shutter": 0.5,
+    "shutter_note": "0.5 of a frame = 180 degree shutter equivalent",
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "film_filter_width": 1.5,
+    "clamp_indirect": 8.0,
+    "clamp_direct": 0.0,
+    "frame_format": "PNG",
+    "colour_depth": 8
+  },
+  "fonts": {
+    "title": "/usr/share/fonts/opentype/inter/Inter-Light.otf",
+    "dial_wordmark": "/usr/share/fonts/opentype/urw-base35/C059-Bold.otf",
+    "dial_sans": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+    "dial_sans_bold": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf",
+    "dial_sans_narrow": "/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf",
+    "dial_italic": "/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf",
+    "date": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf",
+    "note": "Open-licence stand-ins chosen to approximate the dial typography; Rolex's own typefaces are proprietary and are not used."
+  },
+  "title": {
+    "text": "THE SOUND OF TIME",
+    "font_size_px": 30,
+    "tracking_em": 0.42,
+    "colour": [
+      236,
+      234,
+      228
+    ],
+    "centre_x_px": 540,
+    "baseline_y_px": 1492
+  },
+  "logo": {
+    "svg": "assets/brand/365_Luxury_Logo_White.svg",
+    "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
+    "rasterise_scale": 4,
+    "max_width_px": 420,
+    "max_height_px": 520,
+    "centre_x_px": 540,
+    "centre_y_px": 875,
+    "note": "Horizontally centred on the frame (540), which lies inside the 100-900 safe band; vertically centred on the safe area (875)."
+  },
+  "mastering": {
+    "target_lufs": -16.0,
+    "true_peak_dbtp_max": -1.0,
+    "note": "Short, sparse transients: loudness target is a flexible reference; true-peak ceiling is binding."
+  }
+}

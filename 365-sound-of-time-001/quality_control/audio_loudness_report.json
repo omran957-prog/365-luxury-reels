@@ -1,0 +1,154 @@
+{
+ "title": "THE SOUND OF TIME \u2014 EPISODE 001",
+ "label": "AUTOMATED MEASUREMENTS of the mastered file. Nothing was listened to.",
+ "input": "/home/user/365-luxury-reels/365-sound-of-time-001/assets/audio/final/mix_premaster.wav",
+ "output": "/home/user/365-luxury-reels/365-sound-of-time-001/output/365_The_Sound_of_Time_001_mix.wav",
+ "format": {
+  "sample_rate": 48000,
+  "bit_depth": 24,
+  "channels": 2,
+  "samples": 720000,
+  "duration_s": 15.0,
+  "length_is_exact": true
+ },
+ "targets": {
+  "true_peak_dbtp_max": -1.0,
+  "true_peak_aim_dbtp": -1.2,
+  "integrated_lufs_reference": -16.0,
+  "note": "Short, sparse transients: loudness target is a flexible reference; true-peak ceiling is binding."
+ },
+ "true_peak": {
+  "values_dbtp": {
+   "own_4x_polyphase": -1.243,
+   "own_8x_fft": -1.2,
+   "ffmpeg_ebur128": -1.2,
+   "ffmpeg_loudnorm": -1.24
+  },
+  "highest_dbtp": -1.2,
+  "ceiling_dbtp": -1.0,
+  "margin_db": 0.2,
+  "pass": true
+ },
+ "loudness_reference": {
+  "target_lufs": -16.0,
+  "integrated_lufs": -33.51,
+  "difference_lu": 17.51,
+  "met": false,
+  "statement": "The -16.0 LUFS reference is NOT met: integrated loudness is -33.51 LUFS, 17.51 LU below it. The programme is a handful of millisecond-scale mechanical transients separated by digital silence, so its peak-to-loudness ratio is 32.27 LU. With the true peak already at -1.243 dBTP (ceiling -1.0 dBTP), reaching -16.0 LUFS would take a further 17.51 dB of gain, i.e. about 17.51 dB of peak limiting on every transient, which would flatten exactly the dynamics the brief asks to preserve. The true-peak ceiling is binding; the loudness figure is reported, not chased."
+ },
+ "measurements": {
+  "integrated_lufs": -33.51,
+  "short_term_max_lufs": -30.7,
+  "momentary_max_lufs": -24.17,
+  "lra_lu": 8.08,
+  "sample_peak_dbfs": -1.746,
+  "true_peak_dbtp": -1.243,
+  "peak_to_loudness_ratio_lu": 32.27
+ },
+ "premaster": {
+  "true_peak_dbtp": -6.0
+ },
+ "processing": {
+  "chain": [
+   {
+    "stage": "high_pass",
+    "type": "Butterworth 2nd order, causal (no pre-ringing)",
+    "cutoff_hz": 80.0
+   },
+   {
+    "stage": "high_shelf",
+    "applied": false,
+    "frequency_hz": 10000.0,
+    "gain_db": 0.0,
+    "energy_fraction_above_10khz": 0.0324,
+    "trigger_fraction": 0.2,
+    "decision": "not applied: 3.2 % of the energy lies above 10 kHz (rule: shelf only above 20 %). A measured proxy, not a listening judgement."
+   },
+   {
+    "stage": "static_gain",
+    "gain_db": 4.893,
+    "true_peak_before_dbtp": -6.093,
+    "target_true_peak_dbtp": -1.2
+   },
+   {
+    "stage": "true_peak_limiter",
+    "ceiling_dbtp": -1.2,
+    "engaged": false,
+    "passes": 0,
+    "max_gain_reduction_db": -0.0,
+    "samples_with_gain_reduction": 0,
+    "lookahead_ms": 1.5,
+    "release_ms": 60.0
+   }
+  ],
+  "dither": "none (digital silence between events is preserved); 24-bit round-to-nearest",
+  "post_write_trims_db": []
+ },
+ "detail": {
+  "path": "/home/user/365-luxury-reels/365-sound-of-time-001/output/365_The_Sound_of_Time_001_mix.wav",
+  "sample_rate": 48000,
+  "channels": 2,
+  "samples": 720000,
+  "duration_s": 15.0,
+  "method": "automated measurement (no listening)",
+  "integrated_lufs": -33.51,
+  "momentary_max_lufs": -24.17,
+  "short_term_max_lufs": -30.7,
+  "lra_lu": 8.08,
+  "sample_peak_dbfs": -1.746,
+  "true_peak_dbtp": -1.243,
+  "peak_to_loudness_ratio_lu": 32.27,
+  "pyloudnorm": {
+   "integrated_lufs": -33.51,
+   "lra_lu": 11.29
+  },
+  "own_bs1770": {
+   "integrated_lufs": -33.47,
+   "momentary_max_lufs_100ms_hop": -24.17,
+   "momentary_max_lufs_1ms_hop": -24.17,
+   "short_term_max_lufs_100ms_hop": -30.7,
+   "short_term_max_lufs_1ms_hop": -30.7,
+   "lra_lu": 8.08,
+   "gated_blocks_used": 104,
+   "blocks_total": 147,
+   "true_peak_dbtp_4x_polyphase": -1.243,
+   "true_peak_dbtp_8x_fft": -1.2
+  },
+  "ffmpeg_ebur128": {
+   "available": true,
+   "momentary_max_lufs": -24.2,
+   "short_term_max_lufs": -30.7,
+   "integrated_lufs": -33.5,
+   "lra_lu": 8.1,
+   "lra_low_lufs": -39.1,
+   "lra_high_lufs": -31.0,
+   "sample_peak_dbfs": -1.7,
+   "true_peak_dbtp": -1.2
+  },
+  "ffmpeg_loudnorm": {
+   "available": true,
+   "integrated_lufs": -34.42,
+   "true_peak_dbtp": -1.24,
+   "lra_lu": 10.5,
+   "gate_threshold_lufs": -44.73
+  },
+  "disagreements": {
+   "integrated_lu_pyloudnorm_minus_ffmpeg_ebur128": -0.01,
+   "integrated_lu_pyloudnorm_minus_ffmpeg_loudnorm": 0.91,
+   "integrated_lu_pyloudnorm_minus_own": -0.04,
+   "true_peak_db_own4x_minus_ffmpeg_ebur128": -0.043,
+   "true_peak_db_own4x_minus_ffmpeg_loudnorm": -0.003,
+   "lra_lu_own_minus_ffmpeg_ebur128": -0.02,
+   "lra_lu_own_minus_pyloudnorm": -3.21,
+   "momentary_max_lu_own_minus_ffmpeg": 0.03,
+   "short_term_max_lu_own_minus_ffmpeg": -0.0
+  },
+  "true_peak_dbtp_highest_of_all_estimators": -1.2,
+  "notes": [
+   "ffmpeg ebur128 prints one decimal; loudnorm prints two.",
+   "ffmpeg loudnorm is a normaliser whose input statistics are a by-product; on short sparse material its integrated value can sit apart from the three BS.1770 meters (pyloudnorm, own code, ffmpeg ebur128). Where they differ, the three meters are the reference; the cause of loudnorm's offset was not established.",
+   "Momentary/short-term maxima depend on where the 100 ms measurement grid falls; the 1 ms-hop values are the grid-independent maxima of the same windows.",
+   "LRA: EBU Tech 3342 on 3 s blocks at a 100 ms hop (own code, same schedule as ffmpeg ebur128). pyloudnorm uses a 1 s hop, i.e. about a dozen blocks for 15 s, so its LRA can differ by several LU on this programme; LRA is poorly conditioned for a 15 s sparse file whichever schedule is used."
+  ]
+ }
+}

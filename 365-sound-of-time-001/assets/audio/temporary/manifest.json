@@ -1,0 +1,714 @@
+{
+ "label": "PROCEDURAL TEMPORARY STAND-INS: synthesised in src/sound_design.py (damped partials + noise bursts). Not recordings, not AI-generated, not auditioned by anyone. To be replaced by generated assets in assets/audio/higgsfield/.",
+ "seed": 365001,
+ "sample_rate": 48000,
+ "bit_depth": 24,
+ "channels": 1,
+ "file_peak_dbfs": -3.0,
+ "note": "onset_sample = index of the sync transient in the file. 'measured' values are computed from the samples; nothing was auditioned.",
+ "assets": [
+  {
+   "file": "A_crown_winding.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 20160,
+   "duration_s": 0.42,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.95,
+   "description": "RENDERED EXAMPLE of winding stroke 1: 12 ratchet clicks at crown_click_times over a fine friction bed. onset_sample = stroke (motion) onset; the mix does not use this file, it places each click individually.",
+   "measured": {
+    "spectral_centroid_hz": 4984.0,
+    "energy_fraction_below_500hz": 2e-06,
+    "energy_fraction_500_2000hz": 0.0122,
+    "energy_fraction_2000_9000hz": 0.9234,
+    "energy_fraction_above_9000hz": 0.0644,
+    "time_to_minus40db_ms": 390.25,
+    "time_to_minus60db_ms": 397.85,
+    "samples_from_onset_to_25pct_of_peak": 1337
+   },
+   "synthesis": {
+    "click_offsets_samples": [
+     1336,
+     3058,
+     4012,
+     4795,
+     5519,
+     6247,
+     7061,
+     8195,
+     9527,
+     10991,
+     12678,
+     14841
+    ],
+    "click_levels_db": [
+     -1.19,
+     0.68,
+     0.9,
+     1.32,
+     0.97,
+     1.16,
+     0.55,
+     0.23,
+     -0.02,
+     -0.23,
+     -0.38,
+     -0.59
+    ],
+    "bed": "band-passed noise 2.8-9 kHz with slow grain, envelope follows crown speed",
+    "bed_level_db_re_mean_click": -18.0
+   }
+  },
+  {
+   "file": "A_ratchet_click.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 288,
+   "duration_s": 0.006,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.74,
+   "description": "single ratchet click at mean stroke speed (the generator's reference output): 5 damped partials 3.35-8.9 kHz + 0.22 ms noise burst, 6 ms",
+   "measured": {
+    "spectral_centroid_hz": 5916.0,
+    "energy_fraction_below_500hz": 0.0,
+    "energy_fraction_500_2000hz": 0.009,
+    "energy_fraction_2000_9000hz": 0.8233,
+    "energy_fraction_above_9000hz": 0.1677,
+    "time_to_minus40db_ms": 3.65,
+    "time_to_minus60db_ms": 5.25,
+    "samples_from_onset_to_25pct_of_peak": 1
+   },
+   "synthesis": {
+    "partials_hz_amp_tau_ms": [
+     [
+      3350,
+      0.75,
+      0.9
+     ],
+     [
+      4700,
+      1.0,
+      0.8
+     ],
+     [
+      6200,
+      0.8,
+      0.6
+     ],
+     [
+      7700,
+      0.45,
+      0.45
+     ],
+     [
+      8900,
+      0.18,
+      0.3
+     ]
+    ],
+    "high_pass_hz": 2000,
+    "per_click_variation": "partials +/-1.5 %, level +/-0.3 dB, tilt and level follow stroke speed"
+   }
+  },
+  {
+   "file": "B_bezel_detent_v0.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 2160,
+   "duration_s": 0.045,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.68,
+   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 0)",
+   "measured": {
+    "spectral_centroid_hz": 4382.0,
+    "energy_fraction_below_500hz": 8e-06,
+    "energy_fraction_500_2000hz": 0.195,
+    "energy_fraction_2000_9000hz": 0.6754,
+    "energy_fraction_above_9000hz": 0.1297,
+    "time_to_minus40db_ms": 21.54,
+    "time_to_minus60db_ms": 33.5,
+    "samples_from_onset_to_25pct_of_peak": 1
+   },
+   "synthesis": {
+    "level_db": -0.046,
+    "decay_scale": 1.1179,
+    "partials_hz": [
+     1831.9,
+     2598.5,
+     3318.1,
+     4443.3,
+     5190.7,
+     6748.0,
+     9320.7
+    ],
+    "base_partials_hz_amp_tau_ms": [
+     [
+      1840,
+      0.55,
+      5.5
+     ],
+     [
+      2630,
+      1.0,
+      5.0
+     ],
+     [
+      3420,
+      0.8,
+      4.2
+     ],
+     [
+      4380,
+      0.65,
+      3.4
+     ],
+     [
+      5300,
+      0.5,
+      2.6
+     ],
+     [
+      6750,
+      0.4,
+      1.9
+     ],
+     [
+      9200,
+      0.22,
+      0.6
+     ]
+    ],
+    "high_pass_hz": 1000
+   }
+  },
+  {
+   "file": "B_bezel_detent_v1.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 2160,
+   "duration_s": 0.045,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.98,
+   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 1)",
+   "measured": {
+    "spectral_centroid_hz": 3498.0,
+    "energy_fraction_below_500hz": 9e-06,
+    "energy_fraction_500_2000hz": 0.2184,
+    "energy_fraction_2000_9000hz": 0.7404,
+    "energy_fraction_above_9000hz": 0.0411,
+    "time_to_minus40db_ms": 17.67,
+    "time_to_minus60db_ms": 29.21,
+    "samples_from_onset_to_25pct_of_peak": 1
+   },
+   "synthesis": {
+    "level_db": 0.089,
+    "decay_scale": 0.9341,
+    "partials_hz": [
+     1865.0,
+     2638.5,
+     3438.4,
+     4383.3,
+     5206.7,
+     6568.4,
+     9187.4
+    ],
+    "base_partials_hz_amp_tau_ms": [
+     [
+      1840,
+      0.55,
+      5.5
+     ],
+     [
+      2630,
+      1.0,
+      5.0
+     ],
+     [
+      3420,
+      0.8,
+      4.2
+     ],
+     [
+      4380,
+      0.65,
+      3.4
+     ],
+     [
+      5300,
+      0.5,
+      2.6
+     ],
+     [
+      6750,
+      0.4,
+      1.9
+     ],
+     [
+      9200,
+      0.22,
+      0.6
+     ]
+    ],
+    "high_pass_hz": 1000
+   }
+  },
+  {
+   "file": "B_bezel_detent_v2.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 2160,
+   "duration_s": 0.045,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.76,
+   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 2)",
+   "measured": {
+    "spectral_centroid_hz": 3921.0,
+    "energy_fraction_below_500hz": 1e-05,
+    "energy_fraction_500_2000hz": 0.1446,
+    "energy_fraction_2000_9000hz": 0.8073,
+    "energy_fraction_above_9000hz": 0.0481,
+    "time_to_minus40db_ms": 19.15,
+    "time_to_minus60db_ms": 31.23,
+    "samples_from_onset_to_25pct_of_peak": 1
+   },
+   "synthesis": {
+    "level_db": 0.404,
+    "decay_scale": 0.9955,
+    "partials_hz": [
+     1874.5,
+     2688.4,
+     3506.5,
+     4290.6,
+     5210.2,
+     6891.5,
+     9311.6
+    ],
+    "base_partials_hz_amp_tau_ms": [
+     [
+      1840,
+      0.55,
+      5.5
+     ],
+     [
+      2630,
+      1.0,
+      5.0
+     ],
+     [
+      3420,
+      0.8,
+      4.2
+     ],
+     [
+      4380,
+      0.65,
+      3.4
+     ],
+     [
+      5300,
+      0.5,
+      2.6
+     ],
+     [
+      6750,
+      0.4,
+      1.9
+     ],
+     [
+      9200,
+      0.22,
+      0.6
+     ]
+    ],
+    "high_pass_hz": 1000
+   }
+  },
+  {
+   "file": "B_bezel_detent_v3.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 2160,
+   "duration_s": 0.045,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.94,
+   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 3)",
+   "measured": {
+    "spectral_centroid_hz": 3780.0,
+    "energy_fraction_below_500hz": 1.1e-05,
+    "energy_fraction_500_2000hz": 0.1992,
+    "energy_fraction_2000_9000hz": 0.7225,
+    "energy_fraction_above_9000hz": 0.0782,
+    "time_to_minus40db_ms": 19.48,
+    "time_to_minus60db_ms": 30.42,
+    "samples_from_onset_to_25pct_of_peak": 0
+   },
+   "synthesis": {
+    "level_db": -0.657,
+    "decay_scale": 0.9642,
+    "partials_hz": [
+     1823.2,
+     2562.2,
+     3456.9,
+     4475.2,
+     5423.6,
+     6834.6,
+     9165.2
+    ],
+    "base_partials_hz_amp_tau_ms": [
+     [
+      1840,
+      0.55,
+      5.5
+     ],
+     [
+      2630,
+      1.0,
+      5.0
+     ],
+     [
+      3420,
+      0.8,
+      4.2
+     ],
+     [
+      4380,
+      0.65,
+      3.4
+     ],
+     [
+      5300,
+      0.5,
+      2.6
+     ],
+     [
+      6750,
+      0.4,
+      1.9
+     ],
+     [
+      9200,
+      0.22,
+      0.6
+     ]
+    ],
+    "high_pass_hz": 1000
+   }
+  },
+  {
+   "file": "C_bracelet_articulation.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 11040,
+   "duration_s": 0.23,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -3.0,
+   "description": "7 soft, irregularly spaced link contacts over ~200 ms",
+   "measured": {
+    "spectral_centroid_hz": 3292.0,
+    "energy_fraction_below_500hz": 5.4e-05,
+    "energy_fraction_500_2000hz": 0.0493,
+    "energy_fraction_2000_9000hz": 0.9473,
+    "energy_fraction_above_9000hz": 0.0033,
+    "time_to_minus40db_ms": 192.25,
+    "time_to_minus60db_ms": 200.46,
+    "samples_from_onset_to_25pct_of_peak": 2
+   },
+   "synthesis": {
+    "contacts": 7,
+    "contact_times_ms": [
+     0.0,
+     30.0,
+     63.38,
+     92.24,
+     135.78,
+     161.63,
+     180.18
+    ],
+    "contact_levels_db": [
+     -2.0,
+     -8.8,
+     -3.28,
+     -1.93,
+     -2.62,
+     0.0,
+     -6.88
+    ],
+    "link_partials_hz_amp_tau_ms": [
+     [
+      2350,
+      1.0,
+      3.8
+     ],
+     [
+      3180,
+      0.8,
+      3.2
+     ],
+     [
+      4120,
+      0.7,
+      2.6
+     ],
+     [
+      5400,
+      0.45,
+      2.0
+     ],
+     [
+      6900,
+      0.25,
+      1.4
+     ]
+    ],
+    "high_pass_hz": 1400
+   }
+  },
+  {
+   "file": "D_clasp_fold.wav",
+   "source": "procedural",
+   "onset_sample": 1008,
+   "duration_samples": 5568,
+   "duration_s": 0.116,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.57,
+   "description": "faint pre-contact tick, then main click (partials 1.2-5.3 kHz); onset_sample = MAIN click",
+   "measured": {
+    "spectral_centroid_hz": 2724.0,
+    "energy_fraction_below_500hz": 0.000539,
+    "energy_fraction_500_2000hz": 0.4312,
+    "energy_fraction_2000_9000hz": 0.5405,
+    "energy_fraction_above_9000hz": 0.0278,
+    "time_to_minus40db_ms": 41.56,
+    "time_to_minus60db_ms": 63.96,
+    "samples_from_onset_to_25pct_of_peak": 0
+   },
+   "synthesis": {
+    "pre_tick_lead_ms": 21.0,
+    "pre_tick_level_db_re_main": -19.0,
+    "partials_hz_amp_tau_ms": [
+     [
+      1230,
+      0.7,
+      10.0
+     ],
+     [
+      1720,
+      1.0,
+      11.0
+     ],
+     [
+      2260,
+      0.85,
+      9.0
+     ],
+     [
+      2840,
+      0.7,
+      7.5
+     ],
+     [
+      3350,
+      0.55,
+      6.0
+     ],
+     [
+      3980,
+      0.5,
+      5.0
+     ],
+     [
+      4650,
+      0.35,
+      4.0
+     ],
+     [
+      5300,
+      0.2,
+      3.0
+     ],
+     [
+      7000,
+      0.2,
+      0.9
+     ],
+     [
+      9500,
+      0.12,
+      0.5
+     ]
+    ],
+    "high_pass_hz": 600
+   }
+  },
+  {
+   "file": "E_safety_catch.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 7920,
+   "duration_s": 0.165,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.48,
+   "description": "dense snap: sharp strike + 11 ring partials 0.93-5.9 kHz, 3 fast edge partials",
+   "measured": {
+    "spectral_centroid_hz": 3288.0,
+    "energy_fraction_below_500hz": 0.001089,
+    "energy_fraction_500_2000hz": 0.4487,
+    "energy_fraction_2000_9000hz": 0.4579,
+    "energy_fraction_above_9000hz": 0.0923,
+    "time_to_minus40db_ms": 65.04,
+    "time_to_minus60db_ms": 113.42,
+    "samples_from_onset_to_25pct_of_peak": 0
+   },
+   "synthesis": {
+    "micro_bounces_ms": [
+     0.85,
+     1.9
+    ],
+    "lowest_partial_hz": 930,
+    "partials_hz_amp_tau_ms": [
+     [
+      930,
+      0.45,
+      18.0
+     ],
+     [
+      1410,
+      0.75,
+      20.5
+     ],
+     [
+      1985,
+      1.0,
+      18.5
+     ],
+     [
+      2022,
+      0.45,
+      17.0
+     ],
+     [
+      2470,
+      0.7,
+      15.0
+     ],
+     [
+      3120,
+      0.85,
+      12.5
+     ],
+     [
+      3168,
+      0.35,
+      11.5
+     ],
+     [
+      3650,
+      0.45,
+      10.0
+     ],
+     [
+      4380,
+      0.6,
+      8.5
+     ],
+     [
+      5150,
+      0.4,
+      6.5
+     ],
+     [
+      5900,
+      0.3,
+      5.5
+     ],
+     [
+      7600,
+      0.3,
+      1.4
+     ],
+     [
+      9800,
+      0.2,
+      0.8
+     ],
+     [
+      12400,
+      0.12,
+      0.45
+     ]
+    ],
+    "high_pass_hz": 500
+   }
+  },
+  {
+   "file": "F_escapement_tick.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 1440,
+   "duration_s": 0.03,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.7,
+   "description": "single escapement beat (tick): unlock, impulse, drop within ~6 ms; sample 0 = unlock. Reference output; the mix resynthesises each of the 51 beats with micro-variation.",
+   "measured": {
+    "spectral_centroid_hz": 4906.0,
+    "energy_fraction_below_500hz": 1.2e-05,
+    "energy_fraction_500_2000hz": 0.0123,
+    "energy_fraction_2000_9000hz": 0.933,
+    "energy_fraction_above_9000hz": 0.0546,
+    "time_to_minus40db_ms": 13.88,
+    "time_to_minus60db_ms": 20.5,
+    "samples_from_onset_to_25pct_of_peak": 1
+   },
+   "synthesis": {
+    "micro_impact_offsets_ms": [
+     0.0,
+     2.35,
+     5.6
+    ],
+    "micro_impact_amplitudes": [
+     0.45,
+     0.62,
+     1.0
+    ],
+    "frequency_scale": 1.0,
+    "high_pass_hz": 2200,
+    "per_beat_variation": "level +/-0.4 dB, partials +/-1.2 %, inner spacing +/-0.08 ms"
+   }
+  },
+  {
+   "file": "F_escapement_tock.wav",
+   "source": "procedural",
+   "onset_sample": 0,
+   "duration_samples": 1440,
+   "duration_s": 0.03,
+   "peak_dbfs": -3.0,
+   "true_peak_dbtp": -2.89,
+   "description": "single escapement beat (tock): unlock, impulse, drop within ~6 ms; sample 0 = unlock. Reference output; the mix resynthesises each of the 51 beats with micro-variation.",
+   "measured": {
+    "spectral_centroid_hz": 5150.0,
+    "energy_fraction_below_500hz": 1.1e-05,
+    "energy_fraction_500_2000hz": 0.0126,
+    "energy_fraction_2000_9000hz": 0.9471,
+    "energy_fraction_above_9000hz": 0.0402,
+    "time_to_minus40db_ms": 13.79,
+    "time_to_minus60db_ms": 20.19,
+    "samples_from_onset_to_25pct_of_peak": 1
+   },
+   "synthesis": {
+    "micro_impact_offsets_ms": [
+     0.0,
+     2.65,
+     6.1
+    ],
+    "micro_impact_amplitudes": [
+     0.42,
+     0.66,
+     0.92
+    ],
+    "frequency_scale": 1.06,
+    "high_pass_hz": 2200,
+    "per_beat_variation": "level +/-0.4 dB, partials +/-1.2 %, inner spacing +/-0.08 ms"
+   }
+  }
+ ]
+}
