@@ -202,10 +202,15 @@ def analyse_video(path: str, tag: str):
                    "required": f"correlation >= {NCC_CUT}", "pass": bool(n > 810 and ncc[810] >= NCC_CUT)})
     black = [i for i, l in enumerate(luma) if l < 0.6]
     checks.append({"check": "black frames", "measured": len(black), "required": 0, "pass": len(black) == 0})
-    frozen = [int(i) for i in np.nonzero(diff[1:] < 1e-4)[0] + 1]
-    checks.append({"check": "exactly repeated frames", "measured": len(frozen),
-                   "required": "0 for the final (the animatic renders every 2nd frame, so ~450 is expected there)",
-                   "pass": len(frozen) == 0 or tag == "animatic"})
+    # A held (repeated) frame is never bit-identical after H.264, so "difference == 0" cannot find one.
+    # It shows up as a frame that is far closer to its predecessor than both of its neighbours are.
+    held = [i for i in range(2, n - 1)
+            if min(diff[i - 1], diff[i + 1]) > 0.08 and diff[i] < 0.4 * min(diff[i - 1], diff[i + 1])]
+    checks.append({"check": "held frames (a frame much closer to its predecessor than both neighbours are)",
+                   "measured": len(held), "first": held[:12],
+                   "required": "0 for the final (about 450 where only every 2nd frame was rendered)",
+                   "pass": len(held) == 0 or tag in ("animatic", "interim"),
+                   "note": "passages with no motion at all cannot be judged this way; the composite report counts source frames"})
     # safe area / overlays
     ov = {o["id"]: o for o in tl["overlays"]}
     sa = tl.get("safe_area_px", {"x_min": 100, "x_max": 900, "y_min": 250, "y_max": 1500})
