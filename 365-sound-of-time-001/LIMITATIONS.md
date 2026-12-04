@@ -25,6 +25,22 @@ what you do with the film.
   separated by digital silence, so it cannot reach −16 LUFS without limiting
   every transient by roughly 17 dB. The ticking under shots 5–6 peaks near
   −19 to −21 dBFS and will be faint on a phone speaker.
+- The brief's audio rules conflict with each other, and that was measured, not
+  assumed. Re-gaining the finished mix shot by shot (no compression) gives:
+
+  | balance                                             | integrated LUFS |
+  |-----------------------------------------------------|-----------------|
+  | delivered (catch 0 dB, ticks −11 to −20 dB below)   | −33.5           |
+  | crown +4, bezel +2, ticks +4 / +5                   | −31.2           |
+  | crown +8, bezel +4, ticks +8 / +12                  | −27.6           |
+  | every event as loud as the safety catch             | −24.4           |
+
+  So −24 LUFS is the ceiling for these sounds with silence between events and
+  a −1 dBTP peak, and reaching it removes the hierarchy ("safety catch is the
+  strongest transient", "ticking continues quietly"). Getting to −16 needs
+  8 dB more: heavy limiting, or a continuous bed, both of which the brief
+  forbids. The loudness figure is a consequence of the concept, not a
+  mastering setting.
 
 ## Picture
 

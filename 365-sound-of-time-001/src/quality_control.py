@@ -164,13 +164,19 @@ def analyse_video(path: str, tag: str):
         keep.update((f - 2, f, f + 2))
     keep.update((0, 899, 720, 733, 780, 829, 880))
     kept = {}
-    luma, diff = [], []
+    luma, diff, ncc = [], [], []
     prev = None
     for i, fr in enumerate(stream_frames(path, W, H)):
         y = fr.astype(np.float32).mean(axis=2)
         luma.append(float(y.mean()))
         small = y[::4, ::4]
-        diff.append(0.0 if prev is None else float(np.abs(small - prev).mean()))
+        if prev is None:
+            diff.append(0.0)
+            ncc.append(1.0)
+        else:
+            diff.append(float(np.abs(small - prev).mean()))
+            a0, b0 = small - small.mean(), prev - prev.mean()
+            ncc.append(float((a0 * b0).sum() / (np.sqrt((a0 * a0).sum() * (b0 * b0).sum()) + 1e-9)))
         prev = small
         if i in keep:
             kept[i] = Image.fromarray(fr)
@@ -180,12 +186,20 @@ def analyse_video(path: str, tag: str):
     # ---- cut detection -------------------------------------------------------
     med = float(np.median(diff[1:])) if n > 1 else 0.0
     thr = max(6.0, 12.0 * med)
-    detected = [int(i) for i in np.nonzero(diff > thr)[0]]
+    # A cut replaces the picture (structural correlation collapses); a mechanical
+    # snap such as a bezel detent moves most pixels but keeps the picture (NCC ~0.9).
+    ncc = np.array(ncc)
+    NCC_CUT = 0.6
+    detected = [int(i) for i in np.nonzero((diff > thr) & (ncc < NCC_CUT))[0]]
+    fast_motion = [int(i) for i in np.nonzero((diff > thr) & (ncc >= NCC_CUT))[0]]
     expected = cuts
     cut_ok = detected == expected
-    checks.append({"check": "hard cuts found at frames", "measured": detected, "required": expected, "pass": cut_ok})
-    checks.append({"check": "frame 810 is not a cut (continuous take)", "measured": round(float(diff[810]), 3) if n > 810 else None,
-                   "required": f"< {thr:.2f}", "pass": bool(n > 810 and diff[810] < thr)})
+    checks.append({"check": "hard cuts found at frames", "measured": detected, "required": expected, "pass": cut_ok,
+                   "note": f"cut = frame difference > {thr:.1f} and structural correlation < {NCC_CUT}; "
+                           f"large in-shot motion (not cuts) at frames {fast_motion}"})
+    checks.append({"check": "frame 810 is not a cut (continuous take)",
+                   "measured": {"difference": round(float(diff[810]), 3), "correlation": round(float(ncc[810]), 3)} if n > 810 else None,
+                   "required": f"correlation >= {NCC_CUT}", "pass": bool(n > 810 and ncc[810] >= NCC_CUT)})
     black = [i for i, l in enumerate(luma) if l < 0.6]
     checks.append({"check": "black frames", "measured": len(black), "required": 0, "pass": len(black) == 0})
     frozen = [int(i) for i in np.nonzero(diff[1:] < 1e-4)[0] + 1]
