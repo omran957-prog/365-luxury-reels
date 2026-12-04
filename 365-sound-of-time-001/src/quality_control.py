@@ -269,8 +269,7 @@ def analyse_video(path: str, tag: str):
         checks.append({"check": "true peak of decoded AAC (dBTP)", "measured": audio["true_peak_dbtp"], "required": "<= -1.0",
                        "pass": audio["true_peak_dbtp"] <= ceil})
         s = sy["summary"]
-        npass = s.get("passed", s.get("n_pass"))
-        ntot = s.get("events", s.get("n_events", s.get("total")))
+        npass, ntot = s["events_passed"], s["events_checked"]
         checks.append({"check": "audio events within one frame of the timeline (decoded AAC)", "measured": f"{npass}/{ntot}",
                        "required": "all", "pass": npass == ntot})
         checks.append({"check": "integrated loudness (LUFS) vs -16 reference", "measured": audio["integrated_lufs"],

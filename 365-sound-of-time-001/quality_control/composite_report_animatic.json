@@ -1,0 +1,28 @@
+[
+  {
+    "output": "output/365_The_Sound_of_Time_001_Preview.mp4",
+    "quality": "animatic",
+    "size": [
+      540,
+      960
+    ],
+    "frames_written": 900,
+    "rendered_frames_available": 450,
+    "frames_held_from_previous": 450,
+    "frames_missing_unexpectedly": [],
+    "logo": {
+      "svg": "assets/brand/365_Luxury_Logo_White.svg",
+      "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
+      "used": null,
+      "status": "MISSING"
+    },
+    "audio": "output/365_The_Sound_of_Time_001_mix.wav",
+    "title": {
+      "text": "THE SOUND OF TIME",
+      "frames": [
+        720,
+        809
+      ]
+    }
+  }
+]

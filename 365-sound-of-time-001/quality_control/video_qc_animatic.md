@@ -1,0 +1,38 @@
+# Video QC (animatic) - output/365_The_Sound_of_Time_001_Preview.mp4
+
+AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection). Nothing was watched or listened to.
+
+| Check | Measured | Required | Result |
+|---|---|---|---|
+| width | 540 | 540 | PASS |
+| height | 960 | 960 | PASS |
+| frame rate | 60.0 | 60.0 | PASS |
+| frame count (decoded) | 900 | 900 | PASS |
+| video duration s | 15.0 | 15.0 | PASS |
+| video codec | h264 | h264 | PASS |
+| pixel format | yuv420p | yuv420p | PASS |
+| colour primaries | bt709 | bt709 | PASS |
+| transfer | bt709 | bt709 | PASS |
+| matrix | bt709 | bt709 | PASS |
+| colour range | tv | tv | PASS |
+| container | True | True | PASS |
+| container duration s | 15.0 | 15.0 | PASS |
+| audio codec | aac | aac | PASS |
+| audio sample rate | 48000 | 48000 | PASS |
+| audio channels | 2 | 2 | PASS |
+| hard cuts found at frames | [150, 330, 510, 690] | [150, 330, 510, 690] | PASS |
+| frame 810 is not a cut (continuous take) | {'difference': 1.327, 'correlation': 0.992} | correlation >= 0.6 | PASS |
+| black frames | 0 | 0 | PASS |
+| exactly repeated frames | 0 | 0 for the final (the animatic renders every 2nd frame, so ~450 is expected there) | PASS |
+| title bright pixels inside safe area (x) | [290, 788] | [100, 900] | PASS |
+| title baseline inside safe area (y) | 1492 | [250, 1500] | PASS |
+| true peak of decoded AAC (dBTP) | -1.209 | <= -1.0 | PASS |
+| audio events within one frame of the timeline (decoded AAC) | 64/64 | all | PASS |
+| integrated loudness (LUFS) vs -16 reference | -33.53 | about -16 (flexible reference) | FAIL |
+
+## Not verified by any tool
+
+- perceived smoothness and realism of motion
+- whether the sounds are convincing or pleasant
+- perceived picture/sound sync (only sample/frame positions were measured)
+- appearance on a phone screen and through phone speakers
