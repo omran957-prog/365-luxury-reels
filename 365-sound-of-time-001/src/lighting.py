@@ -23,12 +23,16 @@ TABLE_ORIGIN = (1000.0, 0.0, 0.0)
 # name, loc, target, size (u = soft axis, v), up-hint (direction of v), strength, falloff, optional motion
 RIGS = {
     1: [
-        dict(name="top", loc=(-150, 30, 250), target=(22, 0, 0), size=(120, 420), up=(0, 1, 0), strength=9.0, falloff=2.0,
-             to=(-110, 30, 270)),
+        # crown teeth and crystal share this mirror direction: one large soft source over the dial side
+        dict(name="top", loc=(-229, 32, 193), target=(22, 0, 0), size=(210, 420), up=(0, 1, 0), strength=5.5, falloff=1.6,
+             to=(-200, 32, 220)),
         dict(name="cap", loc=(260, 60, -150), target=(24, 0, -2), size=(260, 300), up=(0, 1, 0), strength=1.2, falloff=1.2,
              to=(250, -30, -175)),
-        dict(name="rim12", loc=(70, 330, 60), target=(22, 0, 0), size=(70, 300), up=(1, 0, 0), strength=7.0, falloff=2.0),
-        dict(name="rim6", loc=(120, -330, 20), target=(22, 0, 0), size=(60, 260), up=(1, 0, 0), strength=4.0, falloff=2.0),
+        # the polished case flank either side of the crown guards looks down and outwards
+        dict(name="under12", loc=(112, 252, -213), target=(22, 6, -2), size=(170, 320), up=(1, 0, 0), strength=2.2, falloff=1.4,
+             to=(140, 240, -200)),
+        dict(name="under6", loc=(171, -217, -213), target=(22, -6, -2), size=(170, 320), up=(1, 0, 0), strength=1.7, falloff=1.4),
+        dict(name="rim12", loc=(70, 330, 60), target=(22, 0, 0), size=(70, 300), up=(1, 0, 0), strength=4.0, falloff=2.0),
     ],
     2: [
         dict(name="sheen", loc=(-150, -190, 380), target=(0, 15, 3), size=(210, 420), up=(1, -0.6, 0), strength=5.0,

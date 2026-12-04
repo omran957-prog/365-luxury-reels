@@ -76,8 +76,8 @@ DIM = {
     "cyclops_x": 9.33,          # centre of the Cyclops from dial centre     (measured)
     "cyclops_w": 7.3,           # (measured)
     "cyclops_h": 5.9,           # (measured)
-    "cyclops_sag": 1.25,        # height of the lens above the crystal       (estimated)
-    "cyclops_R": 5.6,           # radius of curvature -> ~2.5x on the date   (derived, see README)
+    "cyclops_sag": 1.10,        # height of the lens above the crystal       (estimated)
+    "cyclops_R": 6.1,           # radius of curvature -> 2.5x on the date    (thin-lens estimate, see README)
     # --- dial ---------------------------------------------------------------
     "dial_r": 13.84,            # visible dial radius                        (measured)
     "rehaut_r_top": 14.50,      # (measured)

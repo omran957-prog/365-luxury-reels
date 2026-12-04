@@ -37,7 +37,7 @@ def build_dial(fonts: dict, date: int = 8, parent=None, collection=None, detail:
     mb = MeshBuilder()
     mb.flat_cap(box(DIM["date_x_in"] - 1.2, -2.4, DIM["date_x_out"] + 1.2, 2.4), zd, up=True)
     objs.append(mb.to_object("date_disc", materials=[M.date_disc()], collection=collection, parent=parent))
-    num = text_line(str(date), fonts["date"], 1.42, x_scale=1.22, centre=(cxw, 0.0))
+    num = text_line(str(date), fonts["date"], 1.22, x_scale=1.10, centre=(cxw, 0.0))
     mb = MeshBuilder()
     mb.flat_cap(num, zd + 0.006, up=True)
     objs.append(mb.to_object("date_numeral", materials=[M.print_black()], collection=collection, parent=parent))

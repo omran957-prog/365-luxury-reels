@@ -101,14 +101,14 @@ def shot_camera(tl: dict, shot_id: int, frame: float) -> dict:
     t = frame - 690
     v0 = 10.0 / 120.0                                  # deg per frame: 10 degrees of orbit across shot 5
     if t <= 120:
-        az = 19.0 + v0 * t
+        az = 4.0 + v0 * t
         push = 0.0
     else:
         s = t - 120
-        az = 29.0 + v0 * (s - 0.45 * s * s / 90.0)     # the orbit eases off under the logo
+        az = 14.0 + v0 * (s - 0.45 * s * s / 90.0)     # the orbit eases off under the logo
         push = mech.smoothstep(s / 89.0)
     target = (1.0, -7.0, 0.0)
-    d = _sph(az, 11.0, "Y")
+    d = _sph(az, 7.0, "Y")
     dist = 286.0 - 18.0 * push
     loc = tuple(tg + dist * c for tg, c in zip(target, d))
     return dict(loc=loc, target=target, up=(0, 1, 0), lens=100.0, fstop=11.0, focus=(0.0, 0.0, 1.0))

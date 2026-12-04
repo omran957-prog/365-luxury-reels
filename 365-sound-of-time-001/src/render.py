@@ -109,7 +109,7 @@ def build_scene(quality: str = "final", verbose: bool = True):
     c.diffuse_bounces = q["diffuse_bounces"]
     c.transparent_max_bounces = 8
     c.caustics_reflective = False
-    c.caustics_refractive = False
+    c.caustics_refractive = True        # light reaching the dial through the sapphire is a refractive caustic path
     c.sample_clamp_indirect = r["clamp_indirect"]
     c.seed = prod["seed"]
     c.use_animated_seed = False          # a fixed pattern keeps the denoised result stable from frame to frame
