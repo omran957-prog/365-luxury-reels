@@ -98,17 +98,19 @@ def shot_camera(tl: dict, shot_id: int, frame: float) -> dict:
         focus = tuple(a + (b - a) * w for a, b in zip(f_marker, f_hand))
         return dict(loc=loc, target=target, up=(0, 0, 1), lens=100.0, fstop=9.0, focus=focus)
     # shots 5 and 6: one continuous take (THE REVEAL -> THE SIGNATURE)
+    # The Cyclops is a real lens with the date about 6 mm behind it, so the date slides out of the lens
+    # once the view is more than ~9 degrees off its axis.  The orbit and the elevation are kept inside that.
     t = frame - 690
-    v0 = 10.0 / 120.0                                  # deg per frame: 10 degrees of orbit across shot 5
+    v0 = 8.0 / 120.0                                   # deg per frame: 8 degrees of orbit across shot 5
     if t <= 120:
-        az = 4.0 + v0 * t
+        az = 1.5 + v0 * t
         push = 0.0
     else:
         s = t - 120
-        az = 14.0 + v0 * (s - 0.45 * s * s / 90.0)     # the orbit eases off under the logo
+        az = 9.5 + v0 * (s - 0.45 * s * s / 90.0)      # the orbit eases off under the logo
         push = mech.smoothstep(s / 89.0)
     target = (1.0, -7.0, 0.0)
-    d = _sph(az, 7.0, "Y")
+    d = _sph(az, 2.0, "Y")
     dist = 286.0 - 18.0 * push
     loc = tuple(tg + dist * c for tg, c in zip(target, d))
     return dict(loc=loc, target=target, up=(0, 1, 0), lens=100.0, fstop=11.0, focus=(0.0, 0.0, 1.0))

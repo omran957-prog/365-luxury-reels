@@ -98,14 +98,15 @@ def logo_layer(prod: dict, size: tuple[int, int]):
 
 
 def overlay_alpha(ov: dict, frame: int) -> float:
+    """Opacity of an overlay on one frame.  fade_in_power > 1 holds the fade-in back at its start."""
     if frame < ov["start_frame"] or frame > ov["end_frame"]:
         return 0.0
-    a = 1.0
+    a_in = a_out = 1.0
     if ov.get("fade_in_frames"):
-        a = min(a, (frame - ov["start_frame"] + 1) / ov["fade_in_frames"])
+        a_in = mech.smoothstep(min(1.0, (frame - ov["start_frame"] + 1) / ov["fade_in_frames"])) ** ov.get("fade_in_power", 1.0)
     if ov.get("fade_out_frames"):
-        a = min(a, (ov["end_frame"] - frame + 1) / ov["fade_out_frames"])
-    return max(0.0, min(1.0, mech.smoothstep(a)))
+        a_out = mech.smoothstep(min(1.0, (ov["end_frame"] - frame + 1) / ov["fade_out_frames"]))
+    return max(0.0, min(1.0, a_in, a_out))
 
 
 def blend(base: np.ndarray, layer: np.ndarray, alpha: float) -> np.ndarray:

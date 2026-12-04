@@ -68,8 +68,12 @@ what you do with the film.
 - **Shot 3 is stylised.** The bracelet floats on black, lying on its side, and
   the clasp closes with no hand in frame. That is not how a clasp is closed.
 - **Shot 5 is flatter than "three-quarter".** The Cyclops is modelled as a
-  real lens and, like the real one, only shows the date near its axis. The
-  orbit was set to 4°–14° so the date reads at the start of the reveal.
+  real lens and, like the real one, only shows the date near its axis. A first
+  full-resolution pass with a 4°–14° orbit seen from 7° below pushed the
+  numeral half out of the lens by the end of the reveal. The take was
+  re-rendered with a 1.5°–9.5° orbit from 2° below, which keeps the date whole
+  in every frame. The price is a near-frontal view: less of the case flank and
+  crown than a true three-quarter angle would show.
 - Frames are rendered through Blender's AgX view transform for an sRGB display
   and encoded with BT.709 tags. The sRGB and BT.709 transfer curves differ
   slightly, so a strictly BT.709 display will show marginally different

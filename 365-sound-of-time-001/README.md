@@ -37,8 +37,8 @@ through `src/mechanisms.py`. 900 frames, zero-based; 800 audio samples per frame
 | 2 THE PRECISION | 150–329 | Bezel macro, 100 mm, four detents anticlockwise | 180, 210, 240, 282 |
 | 3 THE CLOSURE | 330–509 | Oysterlock: bracelet take-up, folding clasp, safety catch | 354, 414, 480 |
 | 4 THE HEARTBEAT | 510–689 | Dial macro, rack focus marker → seconds hand | tick every 7.5 frames |
-| 5 THE REVEAL | 690–809 | Full watch, 10° orbit, title at 720 | ticks, −7 dB |
-| 6 THE SIGNATURE | 810–899 | Same take: push-in, front light fades to rim light, logo fades in | ticks, −9 dB, last at 885 |
+| 5 THE REVEAL | 690–809 | Full watch, 8° orbit, title at 720 (fades out 798–809) | ticks, −7 dB |
+| 6 THE SIGNATURE | 810–899 | Same take: push-in, front light fades to rim light, logo fades in from 810, opaque from 841 | ticks, −9 dB, last at 885 |
 
 The seconds hand advances 0.75° eight times a second, keyed at n × 7.5 frames
 (sub-frame keys, constant interpolation); each escapement tick sits on sample
@@ -98,7 +98,8 @@ and f-numbers give real macro depth of field.
   text set in open-licence fonts chosen to approximate the originals.
 - Cyclops: a real refracting lens (thin-lens estimate 2.5×). Like the real
   one it only shows the date near the viewing axis, which is why the reveal
-  orbit runs from 4° to 14° rather than a steeper three-quarter angle.
+  orbit runs from 1.5° to 9.5°, 2° below the dial axis, rather than a steeper
+  three-quarter angle.
 - Bracelet: rigid links at an exact 3.2 mm pin pitch; the closed loop is
   solved so a whole number of links closes on the clasp.
 - Clasp: a working planar linkage (cover, fork blade, centre blade, end piece,

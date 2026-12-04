@@ -75,10 +75,10 @@
   ],
   "overlays": [
     {"id": "title", "kind": "text", "text": "THE SOUND OF TIME", "start_frame": 720, "end_frame": 809,
-     "fade_in_frames": 14, "fade_out_frames": 0, "note": "Whole-line fade only; no per-letter animation."},
+     "fade_in_frames": 14, "fade_out_frames": 12, "note": "Whole-line fade only; no per-letter animation. Fades out over frames 798-809 so it does not pop off inside the continuous take."},
     {"id": "logo", "kind": "image", "asset": "see config/production.json \"logo\"", "start_frame": 810, "end_frame": 899,
-     "fade_in_frames": 28, "fade_out_frames": 0,
-     "note": "Supplied artwork, uniform scale only. Fades in over 28 frames while the front lighting fades out (lighting.SHOT6_KEYS)."}
+     "fade_in_frames": 32, "fade_in_power": 2.0, "fade_out_frames": 0,
+     "note": "Supplied artwork, uniform scale only. Starts at frame 810 and is fully opaque from 841. The fade is held back at its start (fade_in_power) so the mark stays faint while the dial text is still lit (lighting.SHOT6_KEYS)."}
   ],
   "safe_area_px": {"x_min": 100, "x_max": 900, "y_min": 250, "y_max": 1500}
 }
