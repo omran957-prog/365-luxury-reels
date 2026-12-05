@@ -102,7 +102,7 @@ python3 src/render.py blend                          # writes the .blend (all si
 
 The bezel click has four selectable characters (`config/production.json` →
 `sound_design.bezel_style`); changing it needs only the sound, master and
-composite steps.
+composite steps. The film uses `dry`, chosen by the owner by ear.
 
 `render.py frames` skips frames that already exist, so it can be stopped and
 restarted, or time-boxed with `--budget-min`.

@@ -1,7 +1,7 @@
 {
   "file": "output/365_The_Sound_of_Time_001_Submariner_Final.mp4",
   "tag": "final",
-  "size_bytes": 10176070,
+  "size_bytes": 10174945,
   "method": "AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection). Nothing was watched or listened to.",
   "checks": [
     {
@@ -204,7 +204,7 @@
     },
     {
       "check": "true peak of decoded AAC (dBTP)",
-      "measured": -1.2,
+      "measured": -1.249,
       "required": "<= -1.0",
       "pass": true
     },
@@ -216,7 +216,7 @@
     },
     {
       "check": "integrated loudness (LUFS) vs -16 reference",
-      "measured": -30.17,
+      "measured": -30.16,
       "required": "about -16 (flexible reference)",
       "pass": false,
       "note": "sparse transient programme; see audio_loudness_report.json"
@@ -284,9 +284,9 @@
     }
   ],
   "audio": {
-    "integrated_lufs": -30.17,
-    "true_peak_dbtp": -1.2,
-    "sample_peak_dbfs": -1.454,
+    "integrated_lufs": -30.16,
+    "true_peak_dbtp": -1.249,
+    "sample_peak_dbfs": -1.512,
     "decoded_samples": 576512,
     "sync_summary": {
       "events_checked": 61,
@@ -294,13 +294,13 @@
       "events_passed": 61,
       "all_pass": true,
       "tolerance_samples": 800,
-      "worst_abs_error_samples": 0,
-      "worst_event": "wind_1_onset",
-      "worst_abs_error_ms": 0.0,
-      "worst_abs_error_frames": 0.0,
-      "mean_abs_error_samples": 0.0,
-      "worst_abs_threshold_crossing_error_samples": 19,
-      "events_with_zero_error": 61
+      "worst_abs_error_samples": 1,
+      "worst_event": "wind_1_last_click",
+      "worst_abs_error_ms": 0.0208,
+      "worst_abs_error_frames": 0.00125,
+      "mean_abs_error_samples": 0.016,
+      "worst_abs_threshold_crossing_error_samples": 11,
+      "events_with_zero_error": 60
     },
     "escapement": {
       "ticks_expected": 51,

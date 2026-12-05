@@ -6,7 +6,8 @@ checked: 0 credits, free plan.
 **Decision, 5 December 2026:** the owner played the film, reported that the
 procedural clicks sound fine, and did not approve any spend. Every sound in
 the film is procedural synthesis (`assets/audio/temporary/`, labelled as such
-in `assets/audio/final/event_placement.json`). Nothing below was generated.
+in `assets/audio/final/event_placement.json`). The owner later picked a different procedural bezel click ("dry") from four
+options; that is still synthesis, not Higgsfield. Nothing below was generated.
 
 ## What is available
 

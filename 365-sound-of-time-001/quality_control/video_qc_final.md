@@ -30,9 +30,9 @@ AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection)
 | logo artwork inside safe area (x0, y0, x1, y1) | [387, 603, 684, 1139] | [100, 250, 900, 1500] | PASS |
 | logo contrast at frame 700 (ink vs brightest 5 % of the picture around it) | {'ink_luma': 253.4, 'background_p95_luma': 46.0, 'ratio': 13.4} | ratio >= 7 | PASS |
 | logo contrast at frame 719 (ink vs brightest 5 % of the picture around it) | {'ink_luma': 253.4, 'background_p95_luma': 46.0, 'ratio': 13.4} | ratio >= 7 | PASS |
-| true peak of decoded AAC (dBTP) | -1.2 | <= -1.0 | PASS |
+| true peak of decoded AAC (dBTP) | -1.249 | <= -1.0 | PASS |
 | audio events within one frame of the timeline (decoded AAC) | 61/61 | all | PASS |
-| integrated loudness (LUFS) vs -16 reference | -30.17 | about -16 (flexible reference) | FAIL |
+| integrated loudness (LUFS) vs -16 reference | -30.16 | about -16 (flexible reference) | FAIL |
 
 ## Not verified by any tool
 

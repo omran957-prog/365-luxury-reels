@@ -19,10 +19,10 @@
  },
  "true_peak": {
   "values_dbtp": {
-   "own_4x_polyphase": -1.2,
+   "own_4x_polyphase": -1.214,
    "own_8x_fft": -1.2,
    "ffmpeg_ebur128": -1.2,
-   "ffmpeg_loudnorm": -1.2
+   "ffmpeg_loudnorm": -1.21
   },
   "highest_dbtp": -1.2,
   "ceiling_dbtp": -1.0,
@@ -31,19 +31,19 @@
  },
  "loudness_reference": {
   "target_lufs": -16.0,
-  "integrated_lufs": -30.14,
-  "difference_lu": 14.14,
+  "integrated_lufs": -30.13,
+  "difference_lu": 14.13,
   "met": false,
-  "statement": "The -16.0 LUFS reference is NOT met: integrated loudness is -30.14 LUFS, 14.14 LU below it. The programme is a handful of millisecond-scale mechanical transients separated by digital silence, so its peak-to-loudness ratio is 28.94 LU. With the true peak already at -1.2 dBTP (ceiling -1.0 dBTP), reaching -16.0 LUFS would take a further 14.14 dB of gain, i.e. about 14.14 dB of peak limiting on every transient, which would flatten exactly the dynamics the brief asks to preserve. The true-peak ceiling is binding; the loudness figure is reported, not chased."
+  "statement": "The -16.0 LUFS reference is NOT met: integrated loudness is -30.13 LUFS, 14.13 LU below it. The programme is a handful of millisecond-scale mechanical transients separated by digital silence, so its peak-to-loudness ratio is 28.92 LU. With the true peak already at -1.214 dBTP (ceiling -1.0 dBTP), reaching -16.0 LUFS would take a further 14.13 dB of gain, i.e. about 14.13 dB of peak limiting on every transient, which would flatten exactly the dynamics the brief asks to preserve. The true-peak ceiling is binding; the loudness figure is reported, not chased."
  },
  "measurements": {
-  "integrated_lufs": -30.14,
-  "short_term_max_lufs": -28.59,
-  "momentary_max_lufs": -25.81,
+  "integrated_lufs": -30.13,
+  "short_term_max_lufs": -28.75,
+  "momentary_max_lufs": -25.96,
   "lra_lu": 4.49,
-  "sample_peak_dbfs": -1.41,
-  "true_peak_dbtp": -1.2,
-  "peak_to_loudness_ratio_lu": 28.94
+  "sample_peak_dbfs": -1.461,
+  "true_peak_dbtp": -1.214,
+  "peak_to_loudness_ratio_lu": 28.92
  },
  "premaster": {
   "true_peak_dbtp": -11.596
@@ -60,14 +60,14 @@
     "applied": false,
     "frequency_hz": 10000.0,
     "gain_db": 0.0,
-    "energy_fraction_above_10khz": 0.033,
+    "energy_fraction_above_10khz": 0.0238,
     "trigger_fraction": 0.2,
-    "decision": "not applied: 3.3 % of the energy lies above 10 kHz (rule: shelf only above 20 %). A measured proxy, not a listening judgement."
+    "decision": "not applied: 2.4 % of the energy lies above 10 kHz (rule: shelf only above 20 %). A measured proxy, not a listening judgement."
    },
    {
     "stage": "static_gain",
-    "gain_db": 10.33,
-    "true_peak_before_dbtp": -11.53,
+    "gain_db": 10.174,
+    "true_peak_before_dbtp": -11.374,
     "target_true_peak_dbtp": -1.2
    },
    {
@@ -91,57 +91,57 @@
   "samples": 576000,
   "duration_s": 12.0,
   "method": "automated measurement (no listening)",
-  "integrated_lufs": -30.14,
-  "momentary_max_lufs": -25.81,
-  "short_term_max_lufs": -28.59,
+  "integrated_lufs": -30.13,
+  "momentary_max_lufs": -25.96,
+  "short_term_max_lufs": -28.75,
   "lra_lu": 4.49,
-  "sample_peak_dbfs": -1.41,
-  "true_peak_dbtp": -1.2,
-  "peak_to_loudness_ratio_lu": 28.94,
+  "sample_peak_dbfs": -1.461,
+  "true_peak_dbtp": -1.214,
+  "peak_to_loudness_ratio_lu": 28.92,
   "pyloudnorm": {
-   "integrated_lufs": -30.14,
+   "integrated_lufs": -30.13,
    "lra_lu": 8.51
   },
   "own_bs1770": {
-   "integrated_lufs": -30.1,
-   "momentary_max_lufs_100ms_hop": -25.81,
-   "momentary_max_lufs_1ms_hop": -25.81,
-   "short_term_max_lufs_100ms_hop": -28.59,
-   "short_term_max_lufs_1ms_hop": -28.59,
+   "integrated_lufs": -30.09,
+   "momentary_max_lufs_100ms_hop": -25.96,
+   "momentary_max_lufs_1ms_hop": -25.96,
+   "short_term_max_lufs_100ms_hop": -28.75,
+   "short_term_max_lufs_1ms_hop": -28.75,
    "lra_lu": 4.49,
-   "gated_blocks_used": 94,
+   "gated_blocks_used": 93,
    "blocks_total": 117,
-   "true_peak_dbtp_4x_polyphase": -1.2,
+   "true_peak_dbtp_4x_polyphase": -1.214,
    "true_peak_dbtp_8x_fft": -1.2
   },
   "ffmpeg_ebur128": {
    "available": true,
-   "momentary_max_lufs": -25.8,
-   "short_term_max_lufs": -28.6,
+   "momentary_max_lufs": -26.0,
+   "short_term_max_lufs": -28.7,
    "integrated_lufs": -30.1,
    "lra_lu": 4.9,
-   "lra_low_lufs": -33.9,
-   "lra_high_lufs": -29.0,
-   "sample_peak_dbfs": -1.4,
+   "lra_low_lufs": -34.0,
+   "lra_high_lufs": -29.1,
+   "sample_peak_dbfs": -1.5,
    "true_peak_dbtp": -1.2
   },
   "ffmpeg_loudnorm": {
    "available": true,
-   "integrated_lufs": -31.02,
-   "true_peak_dbtp": -1.2,
+   "integrated_lufs": -31.06,
+   "true_peak_dbtp": -1.21,
    "lra_lu": 6.9,
-   "gate_threshold_lufs": -41.19
+   "gate_threshold_lufs": -41.23
   },
   "disagreements": {
-   "integrated_lu_pyloudnorm_minus_ffmpeg_ebur128": -0.04,
-   "integrated_lu_pyloudnorm_minus_ffmpeg_loudnorm": 0.88,
+   "integrated_lu_pyloudnorm_minus_ffmpeg_ebur128": -0.03,
+   "integrated_lu_pyloudnorm_minus_ffmpeg_loudnorm": 0.93,
    "integrated_lu_pyloudnorm_minus_own": -0.04,
-   "true_peak_db_own4x_minus_ffmpeg_ebur128": -0.0,
-   "true_peak_db_own4x_minus_ffmpeg_loudnorm": -0.0,
+   "true_peak_db_own4x_minus_ffmpeg_ebur128": -0.014,
+   "true_peak_db_own4x_minus_ffmpeg_loudnorm": -0.004,
    "lra_lu_own_minus_ffmpeg_ebur128": -0.41,
    "lra_lu_own_minus_pyloudnorm": -4.02,
-   "momentary_max_lu_own_minus_ffmpeg": -0.01,
-   "short_term_max_lu_own_minus_ffmpeg": 0.01
+   "momentary_max_lu_own_minus_ffmpeg": 0.04,
+   "short_term_max_lu_own_minus_ffmpeg": -0.05
   },
   "true_peak_dbtp_highest_of_all_estimators": -1.2,
   "notes": [

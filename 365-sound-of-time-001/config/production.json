@@ -2,7 +2,7 @@
   "project": "365-sound-of-time-001",
   "seed": 365001,
   "sound_design": {
-    "bezel_style": "original",
+    "bezel_style": "dry",
     "note": "Character of the bezel click: original (bright), solid (lower, heavier), dry (tight tick, little ring) or two_stage (faint pre-click, then the seat click). After changing it run sound_design.py, master.py and composite.py; no re-render."
   },
   "output": {

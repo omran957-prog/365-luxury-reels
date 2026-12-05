@@ -40,16 +40,19 @@ what you do with the film.
   It is not a recording of a Rolex and not AI-generated.
 - **The pipeline never heard it.** Timing, levels and spectra were measured.
   The owner played the 15-second version and reported that the clicks sound
-  fine. The delivered 12-second mix is that same audio with shot 3 cut out and
-  everything 5.4 dB louder (difference measured at −112 dB), because the level
-  is set by the loudest event and the loudest event left with shot 3. Nobody
-  has reported on the mix at the new level.
+  fine, then asked for a different bezel click and chose the "dry" one (a
+  tight tick with almost no ring) from four labelled options. The delivered
+  12-second mix is the approved audio with shot 3 cut out, that bezel click
+  swapped in, and everything about 5.3 dB louder, because the level is set by
+  the loudest event and the loudest event left with shot 3. The owner heard
+  the new bezel click at that level in the audition clip; nobody has reported
+  on the whole 12-second mix.
 - Integrated loudness is −30.1 LUFS against the −16 LUFS reference, with true
   peak at −1.2 dBTP. The programme is a few millisecond-long clicks separated
   by digital silence (79 % of the file is exactly zero), so it cannot reach
   −16 LUFS without about 14 dB of limiting on every transient, or a continuous
-  bed. The brief forbids both. Peaks by shot: crown −6.0 dBFS, bezel −1.4,
-  ticks −6.3 under the dial macro, −13.6 under the reveal and −15.8 under the
+  bed. The brief forbids both. Peaks by shot: crown −6.2 dBFS, bezel −1.5,
+  ticks −6.5 under the dial macro, −13.7 under the reveal and −16.0 under the
   logo.
 - In a feed this film will play far quieter than clips mastered to normal
   loudness. On a phone speaker at ordinary volume the ticking under the reveal

@@ -18,32 +18,32 @@ AUTOMATED MEASUREMENT, not a listening test. Envelope = max(|L|, |R|) per sample
 | Escapement ticks detected | 51 of 51 |
 | Inter-tick interval min / mean / max | 6000 / 6000.0 / 6000 samples (expected 6000) |
 | All intervals exactly 6000 samples | yes |
-| Global sample peak | -1.41 dBFS at sample 192006 (bezel_3) |
-| Global true peak | -1.2 dBTP (bezel_3) |
+| Global sample peak | -1.461 dBFS at sample 192009 (bezel_3) |
+| Global true peak | -1.214 dBTP (bezel_3) |
 | Safety catch | not in this cut (shot 3 removed); the strongest transient is bezel_3 |
 | Length | 576000 samples at 48000 Hz, 2 ch (exact: yes) |
-| Max abs sample | 0.8501844 (below full scale: yes) |
+| Max abs sample | 0.8451751 (below full scale: yes) |
 | First non-zero sample | 9600 = frame 12.0 (not before the first stroke: yes) |
 | First ratchet click | 0.227833 s (before 0.250 s: yes) |
 | Last non-zero sample | 565422 = 11.779625 s, 29.625 ms after the final tick |
 | Only decay after the final tick | yes |
 | Last 100 ms digitally silent | yes |
-| Digital silence between events | yes (78.9 % of the file is exactly zero) |
-| Inter-channel correlation | 0.99199 |
+| Digital silence between events | yes (79.3 % of the file is exactly zero) |
+| Inter-channel correlation | 0.99216 |
 
 ## Peak level per event
 
 | Event | Sample peak dBFS | True peak dBTP |
 |---|---:|---:|
-| wind_1 | -5.998 | -5.983 |
-| wind_2 | -6.467 | -6.339 |
-| bezel_1 | -2.018 | -1.729 |
-| bezel_2 | -1.688 | -1.634 |
-| bezel_3 | -1.41 | -1.2 |
-| bezel_4 | -2.391 | -2.364 |
-| escapement_shot_4 | -6.326 | -6.258 |
-| escapement_shot_5 | -13.559 | -13.424 |
-| escapement_shot_6 | -15.841 | -15.489 |
+| wind_1 | -6.153 | -6.139 |
+| wind_2 | -6.623 | -6.494 |
+| bezel_1 | -2.409 | -2.133 |
+| bezel_2 | -1.686 | -1.563 |
+| bezel_3 | -1.461 | -1.214 |
+| bezel_4 | -2.43 | -2.43 |
+| escapement_shot_4 | -6.482 | -6.414 |
+| escapement_shot_5 | -13.714 | -13.579 |
+| escapement_shot_6 | -15.996 | -15.645 |
 
 ## Every synced event
 
