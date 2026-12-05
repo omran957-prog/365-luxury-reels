@@ -20,6 +20,7 @@ Outputs
 """
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import math
@@ -270,17 +271,64 @@ def synth_friction_bed(tl: dict, event: dict, rng: np.random.Generator) -> np.nd
     return _unit(w * env)
 
 
-def synth_bezel_detent(seed: int, variant: int) -> tuple[np.ndarray, dict]:
+# Bezel click characters.  "original" is the first version; the others are alternatives to audition.
+BEZEL_STYLES = {
+    "original": "dry, bright click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst",
+    "solid": "low, heavy click: body partials 0.56-4.6 kHz with short decay, little energy above 5 kHz",
+    "dry": "tight ratchet tick: mostly a 1.2 ms band-limited contact burst, almost no ring",
+    "two_stage": "spring detent: a faint pre-click as the pawl rides over the tooth, then the seat click 8-10 ms later",
+}
+BEZEL_SOLID_MODES = [(560, 0.55, 7.0), (840, 0.90, 6.5), (1270, 1.00, 5.5), (1730, 0.75, 4.5),
+                     (2380, 0.55, 3.4), (3150, 0.35, 2.4), (4600, 0.15, 1.2)]
+BEZEL_DRY_MODES = [(900, 0.35, 2.2), (2100, 0.30, 1.2), (3300, 0.20, 0.8)]
+BEZEL_SEAT_MODES = [(1150, 0.70, 4.2), (1680, 1.00, 4.0), (2350, 0.80, 3.4), (3050, 0.55, 2.6),
+                    (4100, 0.35, 1.8), (5600, 0.18, 1.0)]
+BEZEL_PRECLICK_MODES = [(2900, 1.00, 0.9), (4300, 0.60, 0.7)]
+BEZEL_PRECLICK_DB = -20.0
+
+
+def bezel_style() -> str:
+    """Which bezel click to synthesise: SOT_BEZEL_STYLE (for auditions), else production.json, else the original."""
+    style = os.environ.get("SOT_BEZEL_STYLE") or mech.load_production().get("sound_design", {}).get("bezel_style", "original")
+    if style not in BEZEL_STYLES:
+        raise ValueError(f"unknown bezel style {style!r}; choose from {sorted(BEZEL_STYLES)}")
+    return style
+
+
+def synth_bezel_detent(seed: int, variant: int, style: str | None = None) -> tuple[np.ndarray, dict]:
+    style = style or bezel_style()
     rng = rng_for(seed, "B_bezel_detent", variant)
     n = int(round(0.045 * SR))
     decay_scale = float(rng.uniform(0.85, 1.15))
     level_db = float(rng.uniform(-1.0, 1.0))
-    modes = [(f * (1.0 + rng.uniform(-0.03, 0.03)), a * (1.0 + rng.uniform(-0.10, 0.10)), tau * decay_scale)
-             for f, a, tau in BEZEL_MODES]
-    y = _unit(modal_ring(n, modes)) + 0.80 * contact_burst(n, rng, tau_ms=0.45, band=(2000.0, 13000.0))
-    y = _lp(_hp(y, 1000.0, 4), 16000.0, 2)
-    meta = {"level_db": round(level_db, 3), "decay_scale": round(decay_scale, 4),
-            "partials_hz": [round(m[0], 1) for m in modes]}
+
+    def jitter(base):
+        return [(f * (1.0 + rng.uniform(-0.03, 0.03)), a * (1.0 + rng.uniform(-0.10, 0.10)), tau * decay_scale)
+                for f, a, tau in base]
+
+    onset = 0
+    if style == "original":
+        modes = jitter(BEZEL_MODES)
+        y = _unit(modal_ring(n, modes)) + 0.80 * contact_burst(n, rng, tau_ms=0.45, band=(2000.0, 13000.0))
+        y = _lp(_hp(y, 1000.0, 4), 16000.0, 2)
+    elif style == "solid":
+        modes = jitter(BEZEL_SOLID_MODES)
+        y = _unit(modal_ring(n, modes)) + 0.55 * contact_burst(n, rng, tau_ms=0.60, band=(900.0, 6000.0))
+        y = _lp(_hp(y, 300.0, 2), 9000.0, 2)
+    elif style == "dry":
+        modes = jitter(BEZEL_DRY_MODES)
+        y = 0.45 * _unit(modal_ring(n, modes)) + contact_burst(n, rng, tau_ms=1.2, band=(1200.0, 7000.0))
+        y = _lp(_hp(y, 600.0, 2), 11000.0, 2)
+    else:                                               # two_stage
+        modes = jitter(BEZEL_SEAT_MODES)
+        onset = int(round(rng.uniform(8.0, 10.0) * 1e-3 * SR))
+        main = _unit(_unit(modal_ring(n, modes)) + 0.70 * contact_burst(n, rng, tau_ms=0.50, band=(1500.0, 9000.0)))
+        pre = _unit(_unit(modal_ring(onset, BEZEL_PRECLICK_MODES))
+                    + 0.80 * contact_burst(onset, rng, tau_ms=0.30, band=(2500.0, 10000.0)))
+        pre = _fade_out(pre, 2.0) * lin(BEZEL_PRECLICK_DB)
+        y = np.concatenate([_lp(_hp(pre, 700.0, 2), 13000.0, 2), _lp(_hp(main, 700.0, 2), 13000.0, 2)])
+    meta = {"style": style, "level_db": round(level_db, 3), "decay_scale": round(decay_scale, 4),
+            "partials_hz": [round(m[0], 1) for m in modes], "onset_sample": onset}
     return _unit(_fade_out(y, 6.0)), meta
 
 
@@ -634,9 +682,8 @@ class AssetBank:
         self.bezel: list[OneShot] = []
         for v in range(4):
             y, meta = synth_bezel_detent(seed, v)
-            self.bezel.append(OneShot(f"B_bezel_detent_v{v}", y, 0, PROCEDURAL,
-                                      "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst",
-                                      meta))
+            self.bezel.append(OneShot(f"B_bezel_detent_v{v}", y, int(meta["onset_sample"]), PROCEDURAL,
+                                      "bezel detent, " + BEZEL_STYLES[meta["style"]], meta))
         y, meta = synth_bracelet_articulation(seed)
         self.bracelet = OneShot("C_bracelet_articulation", y, 0, PROCEDURAL,
                                 "7 soft, irregularly spaced link contacts over ~200 ms", meta)

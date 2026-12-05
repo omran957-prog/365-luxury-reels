@@ -100,6 +100,10 @@ python3 src/quality_control.py video output/365_The_Sound_of_Time_001_Submariner
 python3 src/render.py blend                          # writes the .blend (all six shots, render timeline)
 ```
 
+The bezel click has four selectable characters (`config/production.json` →
+`sound_design.bezel_style`); changing it needs only the sound, master and
+composite steps.
+
 `render.py frames` skips frames that already exist, so it can be stopped and
 restarted, or time-boxed with `--budget-min`.
 

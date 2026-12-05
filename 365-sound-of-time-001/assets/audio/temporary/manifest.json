@@ -118,7 +118,7 @@
    "duration_s": 0.045,
    "peak_dbfs": -3.0,
    "true_peak_dbtp": -2.68,
-   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 0)",
+   "description": "bezel detent, dry, bright click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 0)",
    "measured": {
     "spectral_centroid_hz": 4382.0,
     "energy_fraction_below_500hz": 8e-06,
@@ -130,6 +130,7 @@
     "samples_from_onset_to_25pct_of_peak": 1
    },
    "synthesis": {
+    "style": "original",
     "level_db": -0.046,
     "decay_scale": 1.1179,
     "partials_hz": [
@@ -141,6 +142,7 @@
      6748.0,
      9320.7
     ],
+    "onset_sample": 0,
     "base_partials_hz_amp_tau_ms": [
      [
       1840,
@@ -189,7 +191,7 @@
    "duration_s": 0.045,
    "peak_dbfs": -3.0,
    "true_peak_dbtp": -2.98,
-   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 1)",
+   "description": "bezel detent, dry, bright click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 1)",
    "measured": {
     "spectral_centroid_hz": 3498.0,
     "energy_fraction_below_500hz": 9e-06,
@@ -201,6 +203,7 @@
     "samples_from_onset_to_25pct_of_peak": 1
    },
    "synthesis": {
+    "style": "original",
     "level_db": 0.089,
     "decay_scale": 0.9341,
     "partials_hz": [
@@ -212,6 +215,7 @@
      6568.4,
      9187.4
     ],
+    "onset_sample": 0,
     "base_partials_hz_amp_tau_ms": [
      [
       1840,
@@ -260,7 +264,7 @@
    "duration_s": 0.045,
    "peak_dbfs": -3.0,
    "true_peak_dbtp": -2.76,
-   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 2)",
+   "description": "bezel detent, dry, bright click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 2)",
    "measured": {
     "spectral_centroid_hz": 3921.0,
     "energy_fraction_below_500hz": 1e-05,
@@ -272,6 +276,7 @@
     "samples_from_onset_to_25pct_of_peak": 1
    },
    "synthesis": {
+    "style": "original",
     "level_db": 0.404,
     "decay_scale": 0.9955,
     "partials_hz": [
@@ -283,6 +288,7 @@
      6891.5,
      9311.6
     ],
+    "onset_sample": 0,
     "base_partials_hz_amp_tau_ms": [
      [
       1840,
@@ -331,7 +337,7 @@
    "duration_s": 0.045,
    "peak_dbfs": -3.0,
    "true_peak_dbtp": -2.94,
-   "description": "dry bezel detent click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 3)",
+   "description": "bezel detent, dry, bright click: 7 damped inharmonic partials 1.8-9.2 kHz + 0.45 ms noise burst (variation 3)",
    "measured": {
     "spectral_centroid_hz": 3780.0,
     "energy_fraction_below_500hz": 1.1e-05,
@@ -343,6 +349,7 @@
     "samples_from_onset_to_25pct_of_peak": 0
    },
    "synthesis": {
+    "style": "original",
     "level_db": -0.657,
     "decay_scale": 0.9642,
     "partials_hz": [
@@ -354,6 +361,7 @@
      6834.6,
      9165.2
     ],
+    "onset_sample": 0,
     "base_partials_hz_amp_tau_ms": [
      [
       1840,
