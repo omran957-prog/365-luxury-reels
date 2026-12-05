@@ -515,7 +515,7 @@ def analyse_sync(mix_path: str | Path, timeline: dict | str | Path | None = None
     ms and frames, pass), summary, escapement interval statistics, peak
     ownership (which event holds the file's maximum) and file-level checks.
     """
-    tl = timeline if isinstance(timeline, dict) else mech.load_timeline(timeline)
+    tl = timeline if isinstance(timeline, dict) else (mech.delivery_timeline() if timeline is None else mech.load_timeline(timeline))
     x, sr = read_audio(mix_path)
     n = x.shape[0]
     au = tl["audio"]
@@ -595,7 +595,8 @@ def analyse_sync(mix_path: str | Path, timeline: dict | str | Path | None = None
         "global_sample_peak_event": owner,
         "global_true_peak_dbtp": round(_db(max(ov.max(), env.max())), 3), "global_true_peak_at_sample": tmax,
         "global_true_peak_event": owner_tp,
-        "safety_catch_holds_maximum": bool(owner == "safety_catch" and owner_tp == "safety_catch"),
+        "safety_catch_in_this_cut": bool(safety),
+        "safety_catch_holds_maximum": bool(owner == "safety_catch" and owner_tp == "safety_catch") if safety else None,
         "next_strongest_event": runner["id"] if runner else None,
         "safety_catch_margin_db_true_peak": round(safety["true_peak_dbtp"] - runner["true_peak_dbtp"], 3)
         if safety and runner else None,
@@ -681,9 +682,11 @@ def write_sync_reports(res: dict, json_path: Path, md_path: Path) -> None:
          f"| Global sample peak | {p['global_sample_peak_dbfs']} dBFS at sample {p['global_sample_peak_at_sample']} "
          f"({p['global_sample_peak_event']}) |",
          f"| Global true peak | {p['global_true_peak_dbtp']} dBTP ({p['global_true_peak_event']}) |",
-         f"| Safety catch holds the maximum | {yn(p['safety_catch_holds_maximum'])} |",
-         f"| Margin over next strongest ({p['next_strongest_event']}) | {p['safety_catch_margin_db_true_peak']} dB "
-         f"true peak, {p['safety_catch_margin_db_sample_peak']} dB sample peak |",
+         *([f"| Safety catch holds the maximum | {yn(p['safety_catch_holds_maximum'])} |",
+            f"| Margin over next strongest ({p['next_strongest_event']}) | {p['safety_catch_margin_db_true_peak']} dB "
+            f"true peak, {p['safety_catch_margin_db_sample_peak']} dB sample peak |"] if p.get("safety_catch_in_this_cut", True)
+           else ["| Safety catch | not in this cut (shot 3 removed); the strongest transient is "
+                 f"{p['global_true_peak_event']} |"]),
          f"| Length | {c['samples']} samples at {c['sample_rate']} Hz, {c['channels']} ch (exact: {yn(c['length_is_exact'])}) |",
          f"| Max abs sample | {c['max_abs_sample']} (below full scale: {yn(c['no_sample_at_or_above_full_scale'])}) |",
          f"| First non-zero sample | {c['first_nonzero_sample']} = frame {c['first_nonzero_frame']} "
@@ -712,7 +715,7 @@ def write_sync_reports(res: dict, json_path: Path, md_path: Path) -> None:
 # command line
 # --------------------------------------------------------------------------- #
 def run(in_path: Path, out_path: Path, qc_dir: Path = QC_DIR, log=print) -> int:
-    tl = mech.load_timeline()
+    tl = mech.delivery_timeline()
     prod = mech.load_production()
     ceiling = float(prod["mastering"]["true_peak_dbtp_max"])
     target_lufs = float(prod["mastering"]["target_lufs"])
@@ -808,8 +811,9 @@ def run(in_path: Path, out_path: Path, qc_dir: Path = QC_DIR, log=print) -> int:
     log(f"  length {c['samples']}, first non-zero sample {c['first_nonzero_sample']}, last {c['last_nonzero_sample']}, "
         f"max |x| {c['max_abs_sample']}")
     log(f"  reports -> {qc_dir / 'audio_loudness_report.json'}, {qc_dir / 'sync_report.json'}, {qc_dir / 'sync_report.md'}")
-    ok = (tp_pass and s["all_pass"] and pk["safety_catch_holds_maximum"] and pk.get("margin_at_least_3db", False)
-          and c["length_is_exact"] and c["no_sample_at_or_above_full_scale"])
+    catch_ok = (not pk.get("safety_catch_in_this_cut", True)
+                or (pk["safety_catch_holds_maximum"] and pk.get("margin_at_least_3db", False)))
+    ok = (tp_pass and s["all_pass"] and catch_ok and c["length_is_exact"] and c["no_sample_at_or_above_full_scale"])
     return 0 if ok else 1
 
 

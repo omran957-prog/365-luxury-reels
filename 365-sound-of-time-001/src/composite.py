@@ -116,9 +116,10 @@ def blend(base: np.ndarray, layer: np.ndarray, alpha: float) -> np.ndarray:
 
 
 def encode(quality: str, out_path: str, size: tuple[int, int] | None = None, crf: int | None = None, log=print) -> dict:
-    tl, prod = mech.load_timeline(), mech.load_production()
+    tl, prod = mech.delivery_timeline(), mech.load_production()      # output frames; the edit is applied here
     o = prod["output"]
-    total = o["total_frames"]
+    total = tl["total_frames"]
+    src_of = mech.source_frames(tl)                                  # render frame behind every output frame
     frames_dir = os.path.join(ROOT, "renders", quality)
     have = sorted(int(f[6:10]) for f in os.listdir(frames_dir) if f.startswith("frame_") and f.endswith(".png"))
     if not have:
@@ -144,11 +145,12 @@ def encode(quality: str, out_path: str, size: tuple[int, int] | None = None, crf
     cur, cur_idx = None, None
     import bisect
     for f in range(total):
-        i = bisect.bisect_right(have, f) - 1
+        want = src_of[f]
+        i = bisect.bisect_right(have, want) - 1
         src = have[max(i, 0)]
-        if src != f:
+        if src != want:
             held += 1
-            if not (quality == "animatic" and f - src < 2):
+            if not (quality == "animatic" and want - src < 2):
                 missing.append(f)
         if src != cur_idx:
             im = Image.open(os.path.join(frames_dir, f"frame_{src:04d}.png")).convert("RGB")
@@ -167,6 +169,9 @@ def encode(quality: str, out_path: str, size: tuple[int, int] | None = None, crf
     if p.wait() != 0:
         raise SystemExit("ffmpeg failed")
     rep = {"output": os.path.relpath(out_path, ROOT), "quality": quality, "size": [W, H], "frames_written": total,
+           "edit": tl["edit_applied"],
+           "shots": [{"id": s["id"], "output_frames": [s["start_frame"], s["end_frame"]],
+                      "render_frames": [s["source_start_frame"], s["source_end_frame"]]} for s in tl["shots"]],
            "rendered_frames_available": len(have), "frames_held_from_previous": held,
            "frames_missing_unexpectedly": missing[:50], "logo": logo_info, "audio": os.path.relpath(wav, ROOT),
            "title": {"text": prod["title"]["text"], "frames": [ov["title"]["start_frame"], ov["title"]["end_frame"]]}}

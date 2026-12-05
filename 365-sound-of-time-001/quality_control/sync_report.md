@@ -10,44 +10,40 @@ AUTOMATED MEASUREMENT, not a listening test. Envelope = max(|L|, |R|) per sample
 
 | Check | Result |
 |---|---|
-| Events checked / detected / passed | 64 / 64 / 64 |
+| Events checked / detected / passed | 61 / 61 / 61 |
 | All within 800 samples (1 frame) | yes |
 | Worst error | 1 samples = 0.0208 ms = 0.00125 frames (wind_1_last_click) |
 | Worst threshold-crossing error | 11 samples |
-| Events with zero error | 62 of 64 |
+| Events with zero error | 60 of 61 |
 | Escapement ticks detected | 51 of 51 |
 | Inter-tick interval min / mean / max | 6000 / 6000.0 / 6000 samples (expected 6000) |
 | All intervals exactly 6000 samples | yes |
-| Global sample peak | -1.746 dBFS at sample 384001 (safety_catch) |
-| Global true peak | -1.243 dBTP (safety_catch) |
-| Safety catch holds the maximum | yes |
-| Margin over next strongest (clasp_fold) | 3.645 dB true peak, 3.499 dB sample peak |
-| Length | 720000 samples at 48000 Hz, 2 ch (exact: yes) |
-| Max abs sample | 0.8179102 (below full scale: yes) |
+| Global sample peak | -1.41 dBFS at sample 192006 (bezel_3) |
+| Global true peak | -1.2 dBTP (bezel_3) |
+| Safety catch | not in this cut (shot 3 removed); the strongest transient is bezel_3 |
+| Length | 576000 samples at 48000 Hz, 2 ch (exact: yes) |
+| Max abs sample | 0.8501844 (below full scale: yes) |
 | First non-zero sample | 9600 = frame 12.0 (not before the first stroke: yes) |
 | First ratchet click | 0.227833 s (before 0.250 s: yes) |
-| Last non-zero sample | 709421 = 14.779604 s, 29.604 ms after the final tick |
+| Last non-zero sample | 565422 = 11.779625 s, 29.625 ms after the final tick |
 | Only decay after the final tick | yes |
 | Last 100 ms digitally silent | yes |
-| Digital silence between events | yes (79.9 % of the file is exactly zero) |
-| Inter-channel correlation | 0.99379 |
+| Digital silence between events | yes (78.9 % of the file is exactly zero) |
+| Inter-channel correlation | 0.99199 |
 
 ## Peak level per event
 
 | Event | Sample peak dBFS | True peak dBTP |
 |---|---:|---:|
-| wind_1 | -11.435 | -11.42 |
-| wind_2 | -11.904 | -11.776 |
-| bezel_1 | -7.455 | -7.166 |
-| bezel_2 | -7.125 | -7.071 |
-| bezel_3 | -6.847 | -6.637 |
-| bezel_4 | -7.829 | -7.801 |
-| bracelet_shift | -17.02 | -17.019 |
-| clasp_fold | -5.245 | -4.888 |
-| safety_catch | -1.746 | -1.243 |
-| escapement_shot_4 | -11.763 | -11.695 |
-| escapement_shot_5 | -18.996 | -18.861 |
-| escapement_shot_6 | -21.278 | -20.926 |
+| wind_1 | -5.998 | -5.983 |
+| wind_2 | -6.467 | -6.339 |
+| bezel_1 | -2.018 | -1.729 |
+| bezel_2 | -1.688 | -1.634 |
+| bezel_3 | -1.41 | -1.2 |
+| bezel_4 | -2.391 | -2.364 |
+| escapement_shot_4 | -6.326 | -6.258 |
+| escapement_shot_5 | -13.559 | -13.424 |
+| escapement_shot_6 | -15.841 | -15.489 |
 
 ## Every synced event
 
@@ -63,9 +59,30 @@ AUTOMATED MEASUREMENT, not a listening test. Envelope = max(|L|, |R|) per sample
 | bezel_2 | 168000 | 210.0 | 168000 | 0 | 0.0 | 0.0 | pass |
 | bezel_3 | 192000 | 240.0 | 192000 | 0 | 0.0 | 0.0 | pass |
 | bezel_4 | 225600 | 282.0 | 225600 | 0 | 0.0 | 0.0 | pass |
-| bracelet_shift | 283200 | 354.0 | 283201 | 1 | 0.0208 | 0.00125 | pass |
-| clasp_fold | 331200 | 414.0 | 331200 | 0 | 0.0 | 0.0 | pass |
-| safety_catch | 384000 | 480.0 | 384000 | 0 | 0.0 | 0.0 | pass |
+| tick_044 | 264000 | 330.0 | 264000 | 0 | 0.0 | 0.0 | pass |
+| tick_045 | 270000 | 337.5 | 270000 | 0 | 0.0 | 0.0 | pass |
+| tick_046 | 276000 | 345.0 | 276000 | 0 | 0.0 | 0.0 | pass |
+| tick_047 | 282000 | 352.5 | 282000 | 0 | 0.0 | 0.0 | pass |
+| tick_048 | 288000 | 360.0 | 288000 | 0 | 0.0 | 0.0 | pass |
+| tick_049 | 294000 | 367.5 | 294000 | 0 | 0.0 | 0.0 | pass |
+| tick_050 | 300000 | 375.0 | 300000 | 0 | 0.0 | 0.0 | pass |
+| tick_051 | 306000 | 382.5 | 306000 | 0 | 0.0 | 0.0 | pass |
+| tick_052 | 312000 | 390.0 | 312000 | 0 | 0.0 | 0.0 | pass |
+| tick_053 | 318000 | 397.5 | 318000 | 0 | 0.0 | 0.0 | pass |
+| tick_054 | 324000 | 405.0 | 324000 | 0 | 0.0 | 0.0 | pass |
+| tick_055 | 330000 | 412.5 | 330000 | 0 | 0.0 | 0.0 | pass |
+| tick_056 | 336000 | 420.0 | 336000 | 0 | 0.0 | 0.0 | pass |
+| tick_057 | 342000 | 427.5 | 342000 | 0 | 0.0 | 0.0 | pass |
+| tick_058 | 348000 | 435.0 | 348000 | 0 | 0.0 | 0.0 | pass |
+| tick_059 | 354000 | 442.5 | 354000 | 0 | 0.0 | 0.0 | pass |
+| tick_060 | 360000 | 450.0 | 360000 | 0 | 0.0 | 0.0 | pass |
+| tick_061 | 366000 | 457.5 | 366000 | 0 | 0.0 | 0.0 | pass |
+| tick_062 | 372000 | 465.0 | 372000 | 0 | 0.0 | 0.0 | pass |
+| tick_063 | 378000 | 472.5 | 378000 | 0 | 0.0 | 0.0 | pass |
+| tick_064 | 384000 | 480.0 | 384000 | 0 | 0.0 | 0.0 | pass |
+| tick_065 | 390000 | 487.5 | 390000 | 0 | 0.0 | 0.0 | pass |
+| tick_066 | 396000 | 495.0 | 396000 | 0 | 0.0 | 0.0 | pass |
+| tick_067 | 402000 | 502.5 | 402000 | 0 | 0.0 | 0.0 | pass |
 | tick_068 | 408000 | 510.0 | 408000 | 0 | 0.0 | 0.0 | pass |
 | tick_069 | 414000 | 517.5 | 414000 | 0 | 0.0 | 0.0 | pass |
 | tick_070 | 420000 | 525.0 | 420000 | 0 | 0.0 | 0.0 | pass |
@@ -93,27 +110,3 @@ AUTOMATED MEASUREMENT, not a listening test. Envelope = max(|L|, |R|) per sample
 | tick_092 | 552000 | 690.0 | 552000 | 0 | 0.0 | 0.0 | pass |
 | tick_093 | 558000 | 697.5 | 558000 | 0 | 0.0 | 0.0 | pass |
 | tick_094 | 564000 | 705.0 | 564000 | 0 | 0.0 | 0.0 | pass |
-| tick_095 | 570000 | 712.5 | 570000 | 0 | 0.0 | 0.0 | pass |
-| tick_096 | 576000 | 720.0 | 576000 | 0 | 0.0 | 0.0 | pass |
-| tick_097 | 582000 | 727.5 | 582000 | 0 | 0.0 | 0.0 | pass |
-| tick_098 | 588000 | 735.0 | 588000 | 0 | 0.0 | 0.0 | pass |
-| tick_099 | 594000 | 742.5 | 594000 | 0 | 0.0 | 0.0 | pass |
-| tick_100 | 600000 | 750.0 | 600000 | 0 | 0.0 | 0.0 | pass |
-| tick_101 | 606000 | 757.5 | 606000 | 0 | 0.0 | 0.0 | pass |
-| tick_102 | 612000 | 765.0 | 612000 | 0 | 0.0 | 0.0 | pass |
-| tick_103 | 618000 | 772.5 | 618000 | 0 | 0.0 | 0.0 | pass |
-| tick_104 | 624000 | 780.0 | 624000 | 0 | 0.0 | 0.0 | pass |
-| tick_105 | 630000 | 787.5 | 630000 | 0 | 0.0 | 0.0 | pass |
-| tick_106 | 636000 | 795.0 | 636000 | 0 | 0.0 | 0.0 | pass |
-| tick_107 | 642000 | 802.5 | 642000 | 0 | 0.0 | 0.0 | pass |
-| tick_108 | 648000 | 810.0 | 648000 | 0 | 0.0 | 0.0 | pass |
-| tick_109 | 654000 | 817.5 | 654000 | 0 | 0.0 | 0.0 | pass |
-| tick_110 | 660000 | 825.0 | 660000 | 0 | 0.0 | 0.0 | pass |
-| tick_111 | 666000 | 832.5 | 666000 | 0 | 0.0 | 0.0 | pass |
-| tick_112 | 672000 | 840.0 | 672000 | 0 | 0.0 | 0.0 | pass |
-| tick_113 | 678000 | 847.5 | 678000 | 0 | 0.0 | 0.0 | pass |
-| tick_114 | 684000 | 855.0 | 684000 | 0 | 0.0 | 0.0 | pass |
-| tick_115 | 690000 | 862.5 | 690000 | 0 | 0.0 | 0.0 | pass |
-| tick_116 | 696000 | 870.0 | 696000 | 0 | 0.0 | 0.0 | pass |
-| tick_117 | 702000 | 877.5 | 702000 | 0 | 0.0 | 0.0 | pass |
-| tick_118 | 708000 | 885.0 | 708000 | 0 | 0.0 | 0.0 | pass |

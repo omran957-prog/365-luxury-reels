@@ -25,4 +25,7 @@ level. Frames 690-899 were all rendered after the last camera change (file
 times checked); the earlier versions of those frames were set aside and are
 not in the film.
 
+Frame numbers on this page are render frames. Shot 3 was rendered and is
+measured here, but it is not in the delivered 12-second film.
+
 This is a measurement, not a viewing. Nobody watched the film for flicker.

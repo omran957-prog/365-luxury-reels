@@ -90,8 +90,9 @@ def ffprobe(path: str) -> dict:
     return json.loads(out)
 
 
-def spec_checks(info: dict, prod: dict, scale: float) -> list[dict]:
+def spec_checks(info: dict, prod: dict, scale: float, tl: dict) -> list[dict]:
     o = prod["output"]
+    want_frames, want_s = tl["total_frames"], float(tl["duration_seconds"])
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
     num, den = (int(x) for x in v["r_frame_rate"].split("/"))
@@ -103,9 +104,9 @@ def spec_checks(info: dict, prod: dict, scale: float) -> list[dict]:
     add("width", int(v["width"]), int(o["width"] * scale))
     add("height", int(v["height"]), int(o["height"] * scale))
     add("frame rate", num / den, float(o["fps"]))
-    add("frame count (decoded)", int(v.get("nb_read_frames", v.get("nb_frames", 0))), o["total_frames"])
+    add("frame count (decoded)", int(v.get("nb_read_frames", v.get("nb_frames", 0))), want_frames)
     dur = float(v.get("duration", info["format"]["duration"]))
-    add("video duration s", round(dur, 4), 15.0, abs(dur - 15.0) < 1e-3)
+    add("video duration s", round(dur, 4), want_s, abs(dur - want_s) < 1e-3)
     add("video codec", v["codec_name"], "h264")
     add("pixel format", v["pix_fmt"], o["pix_fmt"])
     add("colour primaries", v.get("color_primaries"), "bt709")
@@ -114,7 +115,7 @@ def spec_checks(info: dict, prod: dict, scale: float) -> list[dict]:
     add("colour range", v.get("color_range"), "tv")
     add("container", "mp4" in info["format"]["format_name"], True)
     fdur = float(info["format"]["duration"])
-    add("container duration s", round(fdur, 4), 15.0, abs(fdur - 15.0) < 0.03)
+    add("container duration s", round(fdur, 4), want_s, abs(fdur - want_s) < 0.03)
     if a is None:
         add("audio stream", None, "aac")
     else:
@@ -137,12 +138,12 @@ def stream_frames(path: str, w: int, h: int):
 
 
 def analyse_video(path: str, tag: str):
-    tl, prod = mech.load_timeline(), mech.load_production()
+    tl, prod = mech.delivery_timeline(), mech.load_production()      # output frame numbers (edit applied)
     info = ffprobe(path)
     v = next(s for s in info["streams"] if s["codec_type"] == "video")
     W, H = int(v["width"]), int(v["height"])
     scale = W / prod["output"]["width"]
-    checks = spec_checks(info, prod, scale)
+    checks = spec_checks(info, prod, scale, tl)
 
     shots = tl["shots"]
     cuts = [s["start_frame"] for s in shots if s["start_frame"] > 0 and s.get("cut_in", "hard") == "hard"]
@@ -157,12 +158,18 @@ def analyse_video(path: str, tag: str):
         fr = [round(a + (b - a) * k / 5) for k in range(6)]
         per_shot[s["id"]] = fr
         keep.update(fr)
-    cut_pairs = [(c - 1, c) for c in cuts] + [(809, 810)]
+    last = tl["total_frames"] - 1
+    ovs = {o["id"]: o for o in tl["overlays"]}
+    cont = [s["start_frame"] for s in shots if s["start_frame"] > 0 and s.get("cut_in", "hard") != "hard"]   # continuous hand-overs
+    title_f = ovs["title"]["start_frame"] + 60                      # a frame with the title fully up
+    logo_fs = (ovs["logo"]["start_frame"] + 70, last)               # two frames with the logo fully up
+    cut_pairs = [(c - 1, c) for c in cuts] + [(c - 1, c) for c in cont]
     for a, b in cut_pairs:
         keep.update((a, b))
     for f in ev_frames.values():
         keep.update((f - 2, f, f + 2))
-    keep.update((0, 899, 720, 733, 780, 829, 880))
+    keep.update((0, last, ovs["title"]["start_frame"], ovs["title"]["start_frame"] + 13, title_f,
+                 ovs["logo"]["start_frame"] + 19, *logo_fs))
     kept = {}
     luma, diff, ncc = [], [], []
     prev = None
@@ -197,9 +204,10 @@ def analyse_video(path: str, tag: str):
     checks.append({"check": "hard cuts found at frames", "measured": detected, "required": expected, "pass": cut_ok,
                    "note": f"cut = frame difference > {thr:.1f} and structural correlation < {NCC_CUT}; "
                            f"large in-shot motion (not cuts) at frames {fast_motion}"})
-    checks.append({"check": "frame 810 is not a cut (continuous take)",
-                   "measured": {"difference": round(float(diff[810]), 3), "correlation": round(float(ncc[810]), 3)} if n > 810 else None,
-                   "required": f"correlation >= {NCC_CUT}", "pass": bool(n > 810 and ncc[810] >= NCC_CUT)})
+    for c in cont:
+        checks.append({"check": f"frame {c} is not a cut (continuous take)",
+                       "measured": {"difference": round(float(diff[c]), 3), "correlation": round(float(ncc[c]), 3)} if n > c else None,
+                       "required": f"correlation >= {NCC_CUT}", "pass": bool(n > c and ncc[c] >= NCC_CUT)})
     black = [i for i, l in enumerate(luma) if l < 0.6]
     checks.append({"check": "black frames", "measured": len(black), "required": 0, "pass": len(black) == 0})
     # A held (repeated) frame is never bit-identical after H.264, so "difference == 0" cannot find one.
@@ -214,8 +222,8 @@ def analyse_video(path: str, tag: str):
     # safe area / overlays
     ov = {o["id"]: o for o in tl["overlays"]}
     sa = tl.get("safe_area_px", {"x_min": 100, "x_max": 900, "y_min": 250, "y_max": 1500})
-    if 780 in kept and 719 in range(n):
-        a = np.asarray(kept[780]).astype(np.int16)
+    if title_f in kept:
+        a = np.asarray(kept[title_f]).astype(np.int16)
         t = prod["title"]
         y0, y1 = int((t["baseline_y_px"] - 40) * scale), int((t["baseline_y_px"] + 8) * scale)
         band = a[y0:y1].max(axis=2)
@@ -249,7 +257,7 @@ def analyse_video(path: str, tag: str):
         near = np.zeros_like(ink)
         near[ys.min():ys.max() + 1, xs.min():xs.max() + 1] = True
         ground = near & (al < 4)
-        for f in (880, 899):
+        for f in logo_fs:
             if f not in kept:
                 continue
             y = np.asarray(kept[f]).astype(np.float32).mean(axis=2)
@@ -280,7 +288,7 @@ def analyse_video(path: str, tag: str):
     for a, b in cut_pairs:
         for f in (a, b):
             if f in kept:
-                tiles.append((kept[f], f"f{f}" + ("  (continuous)" if (a, b) == (809, 810) else "  last" if f == a else "  first")))
+                tiles.append((kept[f], f"f{f}" + ("  (continuous)" if b in cont else "  last" if f == a else "  first")))
     sheet(tiles, 10, 216, os.path.join(QC, f"contact_sheet_cuts_{tag}.jpg"))
     tiles = []
     for eid, f in ev_frames.items():
@@ -345,9 +353,10 @@ def detail_crops(quality: str = "final"):
     wanted = [("01_crown", 40), ("02_bezel_zero_marker", 300), ("03_clasp_fold", 404), ("04_safety_catch", 486),
               ("05_dial_seconds_hand", 640), ("06_reveal", 760), ("07_signature", 880)]
     made = []
+    kept_src = set(mech.source_frames(mech.delivery_timeline()))     # crops are cut from render frames
     for name, f in wanted:
         p = os.path.join(d, f"frame_{f:04d}.png")
-        if not os.path.exists(p):
+        if not os.path.exists(p) or f not in kept_src:              # skip shots removed by the edit
             continue
         im = Image.open(p).convert("RGB")
         W, H = im.size

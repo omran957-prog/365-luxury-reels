@@ -5,6 +5,13 @@ what you do with the film.
 
 ## Not as specified
 
+- **The film is 12 seconds, not 15.** Shot 3 (the Oysterlock clasp closing)
+  was removed at the owner's request because it looked fake: a clasp closing
+  in mid-air with no hand. No real footage was available to replace it, and
+  the brief rules out stock footage. The delivered film is shots 1, 2, 4, 5, 6:
+  720 frames. With it went the three clasp sounds, including the safety catch
+  that the brief names as the film's strongest transient; the strongest sound
+  is now the third bezel detent.
 - **The 365 Luxury logo is a derived white version, not the official white
   file.** The brief names `365_Luxury_Logo_White.svg`. What arrived is one
   file: the green logo (RGB 23, 76, 62) on a transparent 2600 × 3900 canvas.
@@ -29,44 +36,35 @@ what you do with the film.
 
 ## Sound
 
-- All audio is procedural synthesis (damped sine partials and noise bursts)
-  written to stand in until real sound effects exist. It is not a recording of
-  a Rolex and not AI-generated.
-- **Nobody has heard it.** Timing, levels and spectra were measured. Whether a
-  click sounds like steel, or like a synthesiser, is unknown.
-- Integrated loudness is about −33.5 LUFS against the −16 LUFS reference, with
-  true peak at −1.2 dBTP. The programme is a few millisecond-long clicks
-  separated by digital silence, so it cannot reach −16 LUFS without limiting
-  every transient by roughly 17 dB. The ticking under shots 5–6 peaks near
-  −19 to −21 dBFS and will be faint on a phone speaker.
-- The brief's audio rules conflict with each other, and that was measured, not
-  assumed. Re-gaining the finished mix shot by shot (no compression) gives:
-
-  | balance                                             | integrated LUFS |
-  |-----------------------------------------------------|-----------------|
-  | delivered (catch 0 dB, ticks −11 to −20 dB below)   | −33.5           |
-  | crown +4, bezel +2, ticks +4 / +5                   | −31.2           |
-  | crown +8, bezel +4, ticks +8 / +12                  | −27.6           |
-  | every event as loud as the safety catch             | −24.4           |
-
-  So −24 LUFS is the ceiling for these sounds with silence between events and
-  a −1 dBTP peak, and reaching it removes the hierarchy ("safety catch is the
-  strongest transient", "ticking continues quietly"). Getting to −16 needs
-  8 dB more: heavy limiting, or a continuous bed, both of which the brief
-  forbids. The loudness figure is a consequence of the concept, not a
-  mastering setting.
+- All audio is procedural synthesis (damped sine partials and noise bursts).
+  It is not a recording of a Rolex and not AI-generated.
+- **The pipeline never heard it.** Timing, levels and spectra were measured.
+  The owner played the 15-second version and reported that the clicks sound
+  fine. The delivered 12-second mix is that same audio with shot 3 cut out and
+  everything 5.4 dB louder (difference measured at −112 dB), because the level
+  is set by the loudest event and the loudest event left with shot 3. Nobody
+  has reported on the mix at the new level.
+- Integrated loudness is −30.1 LUFS against the −16 LUFS reference, with true
+  peak at −1.2 dBTP. The programme is a few millisecond-long clicks separated
+  by digital silence (79 % of the file is exactly zero), so it cannot reach
+  −16 LUFS without about 14 dB of limiting on every transient, or a continuous
+  bed. The brief forbids both. Peaks by shot: crown −6.0 dBFS, bezel −1.4,
+  ticks −6.3 under the dial macro, −13.6 under the reveal and −15.8 under the
+  logo.
+- In a feed this film will play far quieter than clips mastered to normal
+  loudness. On a phone speaker at ordinary volume the ticking under the reveal
+  and the logo may be hard to hear.
 
 ## Picture
 
-- **Nobody has watched it.** The pipeline can render and measure, and still
-  frames were inspected, but motion was never seen in playback: pacing, the
-  feel of the camera moves, and any frame-to-frame flicker are unverified.
+- **The pipeline never watched it.** It can render and measure, and still
+  frames were inspected, but it cannot play video. The owner's own viewing is
+  the only judgement of motion, pacing and frame-to-frame flicker, and it was
+  made on the 15-second version before the edit.
 - Rendered on four CPU cores with no GPU: 24 samples per pixel plus
   OpenImageDenoise. Denoised low-sample frames can shimmer in out-of-focus
   areas when played back. `config/production.json` holds the settings; raise
   `samples` on a GPU machine.
-- **Shot 3 is stylised.** The bracelet floats on black, lying on its side, and
-  the clasp closes with no hand in frame. That is not how a clasp is closed.
 - **Shot 5 is flatter than "three-quarter".** The Cyclops is modelled as a
   real lens and, like the real one, only shows the date near its axis. A first
   full-resolution pass with a 4°–14° orbit seen from 7° below pushed the
@@ -94,8 +92,9 @@ Estimated, because no dimensioned drawing is published:
 - every height along the case axis (case, bezel, crystal, caseback, hands);
 - sapphire thickness and Cyclops curvature;
 - link pitch and thickness, bracelet taper;
-- **the clasp's internals** — a simplified working linkage, not a copy of the
-  Oysterlock: no Glidelock rack, no engraving, blade shapes invented;
+- **the clasp's internals** (in the model and the .blend, not in the delivered
+  film) — a simplified working linkage, not a copy of the Oysterlock: no
+  Glidelock rack, no engraving, blade shapes invented;
 - caseback flute count (90) and crown tooth count (24);
 - **the bezel's 120 detents**, which is widely reported but was not confirmed
   from an official source here. Each click in shot 2 is 3°.
@@ -121,6 +120,7 @@ and agree, so there is no pass-to-pass flicker
 Inspected as stills only: geometry against the official front view, each
 shot's framing and lighting, frames either side of every cut and event.
 
-Not verified by anything: how it looks in motion, how it sounds, how it plays
-on a phone, and whether showing Rolex's marks in a retailer's advertising is
-legally acceptable.
+Not verified by any tool: how it looks in motion, how it sounds, how it plays
+on a phone. Those rest on the owner's own viewing. Whether showing Rolex's
+marks in a retailer's advertising is legally acceptable has not been checked
+by anyone.

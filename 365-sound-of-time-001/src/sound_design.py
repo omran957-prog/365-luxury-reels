@@ -825,7 +825,7 @@ def build_mix(tl: dict | None = None, prod: dict | None = None, seed: int | None
               higgsfield_dir: Path | None = None, final_dir: Path | None = None, friction_bed: bool = True,
               write: bool = True, log=print) -> dict:
     """Assemble the pre-master mix.  Returns {"mix", "placement", "bank", "paths"}."""
-    tl = tl or mech.load_timeline()
+    tl = tl or mech.delivery_timeline()
     prod = prod or mech.load_production()
     seed = int(prod["seed"] if seed is None else seed)
     au = tl["audio"]
@@ -901,8 +901,8 @@ def build_mix(tl: dict | None = None, prod: dict | None = None, seed: int | None
     curve, bounds = escapement_gain_curve(tl, total)
     straddling = []
     for b in beats:
-        shot = bank.beat(b["index"], b["phase"])
-        jitter = float(rng_for(seed, "F_level", b["index"]).uniform(-0.4, 0.4))
+        shot = bank.beat(b["source_index"], b["phase"])
+        jitter = float(rng_for(seed, "F_level", b["source_index"]).uniform(-0.4, 0.4))
         lvl = (TOCK_OFFSET_DB if b["phase"] == "tock" else 0.0) + jitter
         pan = PAN[b["phase"]]
         g = _gain_for(shot.audio, pan, LEVEL_DB["escapement"] + lvl)
@@ -1285,7 +1285,7 @@ def main(argv=None) -> int:
     if args.selftest:
         return selftest()
 
-    tl = mech.load_timeline()
+    tl = mech.delivery_timeline()            # the film as delivered (config/timeline.json "edit")
     prod = mech.load_production()
     seed = int(prod["seed"] if args.seed is None else args.seed)
     manifest = write_temporary_assets(seed, tl)

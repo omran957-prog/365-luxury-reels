@@ -6,7 +6,70 @@
       1080,
       1920
     ],
-    "frames_written": 900,
+    "frames_written": 720,
+    "edit": {
+      "removed_shots": [
+        3
+      ],
+      "frames_removed": 180
+    },
+    "shots": [
+      {
+        "id": 1,
+        "output_frames": [
+          0,
+          149
+        ],
+        "render_frames": [
+          0,
+          149
+        ]
+      },
+      {
+        "id": 2,
+        "output_frames": [
+          150,
+          329
+        ],
+        "render_frames": [
+          150,
+          329
+        ]
+      },
+      {
+        "id": 4,
+        "output_frames": [
+          330,
+          509
+        ],
+        "render_frames": [
+          510,
+          689
+        ]
+      },
+      {
+        "id": 5,
+        "output_frames": [
+          510,
+          629
+        ],
+        "render_frames": [
+          690,
+          809
+        ]
+      },
+      {
+        "id": 6,
+        "output_frames": [
+          630,
+          719
+        ],
+        "render_frames": [
+          810,
+          899
+        ]
+      }
+    ],
     "rendered_frames_available": 900,
     "frames_held_from_previous": 0,
     "frames_missing_unexpectedly": [],
@@ -34,8 +97,8 @@
     "title": {
       "text": "THE SOUND OF TIME",
       "frames": [
-        720,
-        809
+        540,
+        629
       ]
     }
   },
@@ -46,7 +109,70 @@
       540,
       960
     ],
-    "frames_written": 900,
+    "frames_written": 720,
+    "edit": {
+      "removed_shots": [
+        3
+      ],
+      "frames_removed": 180
+    },
+    "shots": [
+      {
+        "id": 1,
+        "output_frames": [
+          0,
+          149
+        ],
+        "render_frames": [
+          0,
+          149
+        ]
+      },
+      {
+        "id": 2,
+        "output_frames": [
+          150,
+          329
+        ],
+        "render_frames": [
+          150,
+          329
+        ]
+      },
+      {
+        "id": 4,
+        "output_frames": [
+          330,
+          509
+        ],
+        "render_frames": [
+          510,
+          689
+        ]
+      },
+      {
+        "id": 5,
+        "output_frames": [
+          510,
+          629
+        ],
+        "render_frames": [
+          690,
+          809
+        ]
+      },
+      {
+        "id": 6,
+        "output_frames": [
+          630,
+          719
+        ],
+        "render_frames": [
+          810,
+          899
+        ]
+      }
+    ],
     "rendered_frames_available": 900,
     "frames_held_from_previous": 0,
     "frames_missing_unexpectedly": [],
@@ -74,8 +200,8 @@
     "title": {
       "text": "THE SOUND OF TIME",
       "frames": [
-        720,
-        809
+        540,
+        629
       ]
     }
   }

@@ -1,7 +1,11 @@
 {
   "title": "THE SOUND OF TIME — EPISODE 001",
   "product": "Rolex Submariner Date, reference 126610LN (M126610LN-0001)",
-  "frame_indexing": "zero-based output frames",
+  "frame_indexing": "zero-based render frames (this file is the render timeline; see \"edit\" for what is delivered)",
+  "edit": {
+    "removed_shots": [3],
+    "note": "Shot 3 (THE CLOSURE) was removed at the owner's request on 2026-12-05: the clasp closing with no hand read as fake. The delivered film is shots 1, 2, 4, 5, 6 = 720 frames = 12.0 s. Shot 3 stays in the scene and in renders/; set removed_shots to [] to restore the 15 s cut. mechanisms.delivery_timeline() applies the edit."
+  },
   "fps": 60,
   "total_frames": 900,
   "duration_seconds": 15.0,

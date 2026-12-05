@@ -1,7 +1,7 @@
 {
   "file": "output/365_The_Sound_of_Time_001_Submariner_Final.mp4",
   "tag": "final",
-  "size_bytes": 12295128,
+  "size_bytes": 10176070,
   "method": "AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection). Nothing was watched or listened to.",
   "checks": [
     {
@@ -24,14 +24,14 @@
     },
     {
       "check": "frame count (decoded)",
-      "measured": 900,
-      "required": 900,
+      "measured": 720,
+      "required": 720,
       "pass": true
     },
     {
       "check": "video duration s",
-      "measured": 15.0,
-      "required": 15.0,
+      "measured": 12.0,
+      "required": 12.0,
       "pass": true
     },
     {
@@ -78,8 +78,8 @@
     },
     {
       "check": "container duration s",
-      "measured": 15.0,
-      "required": 15.0,
+      "measured": 12.0,
+      "required": 12.0,
       "pass": true
     },
     {
@@ -105,20 +105,18 @@
       "measured": [
         150,
         330,
-        510,
-        690
+        510
       ],
       "required": [
         150,
         330,
-        510,
-        690
+        510
       ],
       "pass": true,
-      "note": "cut = frame difference > 6.8 and structural correlation < 0.6; large in-shot motion (not cuts) at frames [381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 413, 414]"
+      "note": "cut = frame difference > 6.6 and structural correlation < 0.6; large in-shot motion (not cuts) at frames []"
     },
     {
-      "check": "frame 810 is not a cut (continuous take)",
+      "check": "frame 630 is not a cut (continuous take)",
       "measured": {
         "difference": 0.869,
         "correlation": 0.998
@@ -185,7 +183,7 @@
       "pass": true
     },
     {
-      "check": "logo contrast at frame 880 (ink vs brightest 5 % of the picture around it)",
+      "check": "logo contrast at frame 700 (ink vs brightest 5 % of the picture around it)",
       "measured": {
         "ink_luma": 253.4,
         "background_p95_luma": 46.0,
@@ -195,7 +193,7 @@
       "pass": true
     },
     {
-      "check": "logo contrast at frame 899 (ink vs brightest 5 % of the picture around it)",
+      "check": "logo contrast at frame 719 (ink vs brightest 5 % of the picture around it)",
       "measured": {
         "ink_luma": 253.4,
         "background_p95_luma": 46.0,
@@ -206,19 +204,19 @@
     },
     {
       "check": "true peak of decoded AAC (dBTP)",
-      "measured": -1.209,
+      "measured": -1.2,
       "required": "<= -1.0",
       "pass": true
     },
     {
       "check": "audio events within one frame of the timeline (decoded AAC)",
-      "measured": "64/64",
+      "measured": "61/61",
       "required": "all",
       "pass": true
     },
     {
       "check": "integrated loudness (LUFS) vs -16 reference",
-      "measured": -33.53,
+      "measured": -30.17,
       "required": "about -16 (flexible reference)",
       "pass": false,
       "note": "sparse transient programme; see audio_loudness_report.json"
@@ -228,19 +226,17 @@
   "luma_mean_by_shot": {
     "1": 68.86,
     "2": 77.48,
-    "3": 65.38,
     "4": 59.67,
     "5": 20.57,
     "6": 16.51
   },
   "frame_difference": {
-    "median": 0.566,
-    "cut_threshold": 6.793,
+    "median": 0.549,
+    "cut_threshold": 6.586,
     "at_cuts": {
       "150": 88.6,
-      "330": 83.95,
-      "510": 73.6,
-      "690": 67.83
+      "330": 67.13,
+      "510": 67.83
     }
   },
   "picture_motion_near_events": [
@@ -284,48 +280,27 @@
       "event_frame": 282,
       "peak_motion_frame": 281,
       "motion_at_event": 5.069,
-      "window_median": 0.657
-    },
-    {
-      "event": "bracelet_shift",
-      "event_frame": 354,
-      "peak_motion_frame": 360,
-      "motion_at_event": 0.191,
-      "window_median": 0.199
-    },
-    {
-      "event": "clasp_fold",
-      "event_frame": 414,
-      "peak_motion_frame": 413,
-      "motion_at_event": 8.229,
-      "window_median": 0.759
-    },
-    {
-      "event": "safety_catch",
-      "event_frame": 480,
-      "peak_motion_frame": 468,
-      "motion_at_event": 1.649,
-      "window_median": 1.623
+      "window_median": 0.661
     }
   ],
   "audio": {
-    "integrated_lufs": -33.53,
-    "true_peak_dbtp": -1.209,
-    "sample_peak_dbfs": -1.754,
-    "decoded_samples": 720896,
+    "integrated_lufs": -30.17,
+    "true_peak_dbtp": -1.2,
+    "sample_peak_dbfs": -1.454,
+    "decoded_samples": 576512,
     "sync_summary": {
-      "events_checked": 64,
-      "events_detected": 64,
-      "events_passed": 64,
+      "events_checked": 61,
+      "events_detected": 61,
+      "events_passed": 61,
       "all_pass": true,
       "tolerance_samples": 800,
-      "worst_abs_error_samples": 1,
-      "worst_event": "wind_1_last_click",
-      "worst_abs_error_ms": 0.0208,
-      "worst_abs_error_frames": 0.00125,
-      "mean_abs_error_samples": 0.031,
-      "worst_abs_threshold_crossing_error_samples": 11,
-      "events_with_zero_error": 62
+      "worst_abs_error_samples": 0,
+      "worst_event": "wind_1_onset",
+      "worst_abs_error_ms": 0.0,
+      "worst_abs_error_frames": 0.0,
+      "mean_abs_error_samples": 0.0,
+      "worst_abs_threshold_crossing_error_samples": 19,
+      "events_with_zero_error": 61
     },
     "escapement": {
       "ticks_expected": 51,
@@ -336,8 +311,8 @@
       "interval_mean_samples": 6000.0,
       "interval_std_samples": 0.0,
       "all_intervals_exact": true,
-      "first_tick_detected_sample": 408000,
-      "last_tick_detected_sample": 708000,
+      "first_tick_detected_sample": 264000,
+      "last_tick_detected_sample": 564000,
       "all_ticks_on_n_times_interval": true
     }
   },

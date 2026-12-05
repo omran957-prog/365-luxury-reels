@@ -1,6 +1,6 @@
 # THE SOUND OF TIME — EPISODE 001
 
-A 15-second, 1080 × 1920, 60 fps product film of the Rolex Submariner Date
+A 12-second, 1080 × 1920, 60 fps product film of the Rolex Submariner Date
 ref. 126610LN, presented by 365 Luxury. **Every pixel is a digital rendering
 built from code** (Blender's Python API, Cycles). No footage, no stock, no
 generated video, no animated photographs. The sound is mechanical only: no
@@ -12,9 +12,16 @@ sponsored by or endorsed by Rolex SA. See `PUBLICATION_NOTES.md`.
 ## Status
 
 The final master is `output/365_The_Sound_of_Time_001_Submariner_Final.mp4`:
-900 rendered frames, none held or missing, 28 of 29 automated checks passed
-(`quality_control/video_qc_final.md`). The one miss is integrated loudness,
-which the concept itself rules out (see `LIMITATIONS.md`, "Sound").
+720 frames, 12.0 s, every frame rendered (none held or missing), 28 of 29
+automated checks passed (`quality_control/video_qc_final.md`). The one miss is
+integrated loudness, which the concept itself rules out (see `LIMITATIONS.md`,
+"Sound").
+
+**It is 12 seconds, not the 15 of the brief.** Shot 3 (THE CLOSURE, the
+Oysterlock clasp) was removed on 5 December 2026 at the owner's request: the
+clasp closing with no hand in frame read as fake. The shot is still modelled,
+animated and rendered; `config/timeline.json` → `"edit": {"removed_shots": [3]}`
+takes it out of the delivered film, and `[]` puts it back.
 
 Read `LIMITATIONS.md` before using the film. The three things that matter most:
 
@@ -25,30 +32,37 @@ Read `LIMITATIONS.md` before using the film. The three things that matter most:
    channel untouched (`assets/brand/README.md`). Drop the official white file
    in `assets/brand/` and run `python3 src/composite.py --quality final` to
    replace it (no re-render needed).
-2. **The sound is procedural stand-in audio**, synthesised by
-   `src/sound_design.py`. It is not Higgsfield output and not a recording of a
-   Rolex. No Higgsfield credits were spent (`quality_control/higgsfield_credit_consumption.md`).
-3. **Nobody has watched or listened to it.** QC is ffprobe, pixel statistics,
-   onset detection and still frames.
+2. **The sound is procedural audio**, synthesised by `src/sound_design.py`. It
+   is not Higgsfield output and not a recording of a Rolex. The owner played
+   the film and reported that the clicks sound fine, so no Higgsfield credits
+   were spent (`quality_control/higgsfield_credit_consumption.md`).
+3. **The pipeline never watched or listened to it.** QC is ffprobe, pixel
+   statistics, onset detection and still frames. The only viewing and listening
+   was the owner's own.
 
 ## Timeline
 
-One master timeline, `config/timeline.json`, drives both picture and sound
-through `src/mechanisms.py`. 900 frames, zero-based; 800 audio samples per frame.
+`config/timeline.json` is the **render** timeline: 900 frames, six shots. It
+drives the scene, the animation and `renders/<quality>/frame_####.png`.
+`mechanisms.delivery_timeline()` applies the `"edit"` block and gives the
+**delivered** film, which sound, compositing and QC use: 720 frames, 800 audio
+samples per frame.
 
-| Shot | Frames | Content | Sound events (frame) |
-|---|---|---|---|
-| 1 THE WINDING | 0–149 | Crown macro, 120 mm, crown unscrewed, two winding strokes | 12, 72 |
-| 2 THE PRECISION | 150–329 | Bezel macro, 100 mm, four detents anticlockwise | 180, 210, 240, 282 |
-| 3 THE CLOSURE | 330–509 | Oysterlock: bracelet take-up, folding clasp, safety catch | 354, 414, 480 |
-| 4 THE HEARTBEAT | 510–689 | Dial macro, rack focus marker → seconds hand | tick every 7.5 frames |
-| 5 THE REVEAL | 690–809 | Full watch, 8° orbit, title at 720 (fades out 798–809) | ticks, −7 dB |
-| 6 THE SIGNATURE | 810–899 | Same take: push-in, front light fades to rim light, logo fades in from 810, opaque from 841 | ticks, −9 dB, last at 885 |
+| Shot | Delivered frames | Render frames | Content | Sound events (delivered frame) |
+|---|---|---|---|---|
+| 1 THE WINDING | 0–149 | 0–149 | Crown macro, 120 mm, crown unscrewed, two winding strokes | 12, 72 |
+| 2 THE PRECISION | 150–329 | 150–329 | Bezel macro, 100 mm, four detents anticlockwise | 180, 210, 240, 282 |
+| 3 THE CLOSURE | removed | 330–509 | Oysterlock: bracelet take-up, folding clasp, safety catch | none |
+| 4 THE HEARTBEAT | 330–509 | 510–689 | Dial macro, rack focus marker → seconds hand | tick every 7.5 frames |
+| 5 THE REVEAL | 510–629 | 690–809 | Full watch, 8° orbit, title at 540 (fades out 618–629) | ticks, −7 dB |
+| 6 THE SIGNATURE | 630–719 | 810–899 | Same take: push-in, front light fades to rim light, logo fades in from 630, opaque from 661 | ticks, −9 dB, last at 705 |
 
-The seconds hand advances 0.75° eight times a second, keyed at n × 7.5 frames
-(sub-frame keys, constant interpolation); each escapement tick sits on sample
-n × 6000. The watch reads 10:10:27 at frame 0 and runs continuously, so the
-seconds hand, hour and minute hands agree in every shot.
+The seconds hand advances 0.75° eight times a second (sub-frame keys, constant
+interpolation) and each escapement tick sits on a multiple of 6000 samples. The
+removed shot is 180 frames, exactly 24 beats, so picture and sound stay on the
+same beat grid across the edit. The watch reads 10:10:27 at render frame 0; the
+edit makes it jump three seconds between shots 2 and 4, where the dial is out
+of focus on one side of the cut.
 
 ## Layout
 
@@ -69,7 +83,7 @@ src/
   composite.py             frames + title + logo + mix → MP4 (FFmpeg)
   quality_control.py       contact sheets, ffprobe, cut / sync / loudness checks
 output/            Final and Preview MP4, mix WAV, .blend
-quality_control/   reports, contact sheets, detail crops
+quality_control/   reports, contact sheets, detail crops (the *_animatic files are the earlier 15-second animatic)
 ```
 
 ## Rebuild
@@ -83,7 +97,7 @@ python3 src/composite.py --quality animatic
 python3 src/render.py frames --quality final         # 1080 × 1920, 900 frames, resumable, ~7 h on 4 CPU cores
 python3 src/composite.py --quality final
 python3 src/quality_control.py video output/365_The_Sound_of_Time_001_Submariner_Final.mp4 --tag final
-python3 src/render.py blend                          # writes the .blend
+python3 src/render.py blend                          # writes the .blend (all six shots, render timeline)
 ```
 
 `render.py frames` skips frames that already exist, so it can be stopped and

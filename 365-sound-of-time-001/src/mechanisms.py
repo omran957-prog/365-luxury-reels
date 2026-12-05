@@ -9,6 +9,7 @@ seen from the dial side.
 """
 from __future__ import annotations
 
+import copy
 import json
 import math
 from pathlib import Path
@@ -22,6 +23,72 @@ CONFIG = ROOT / "config"
 # --------------------------------------------------------------------------- #
 def load_timeline(path: str | Path | None = None) -> dict:
     return json.loads(Path(path or CONFIG / "timeline.json").read_text())
+
+
+def delivery_timeline(tl: dict | None = None) -> dict:
+    """The film as delivered: the master timeline with the shots listed in
+    tl["edit"]["removed_shots"] cut out and everything after them moved earlier.
+
+    The master timeline (config/timeline.json) stays the RENDER timeline: the
+    scene, the animation and renders/<quality>/frame_####.png use its frame
+    numbers.  Sound, compositing and QC use this delivery timeline instead.
+    Its frame numbers are OUTPUT frames; every shot carries source_start_frame /
+    source_end_frame, the render frames it is made of.  With no "edit" block the
+    result equals the master timeline.
+    """
+    src = tl or load_timeline()
+    removed = set((src.get("edit") or {}).get("removed_shots", []))
+    out = copy.deepcopy(src)
+    beat = src["watch_state"]["seconds_hand"]["beat_interval_frames"]
+    shift, shots, cursor = {}, [], 0
+    for s in src["shots"]:
+        if s["id"] in removed:
+            continue
+        n = s["end_frame"] - s["start_frame"] + 1
+        d = dict(s, source_start_frame=s["start_frame"], source_end_frame=s["end_frame"],
+                 start_frame=cursor, end_frame=cursor + n - 1)
+        shift[s["id"]] = s["start_frame"] - cursor
+        cursor += n
+        shots.append(d)
+    out["shots"] = shots
+    out["total_frames"] = cursor
+    out["duration_seconds"] = cursor / src["fps"]
+    out["audio"]["total_samples"] = cursor * src["audio"]["samples_per_frame"]
+    out["frame_indexing"] = "zero-based OUTPUT frames (after the edit); source_start_frame is the render frame"
+    evs = []
+    for e in src["mechanical_events"]:
+        e = dict(e)
+        if e["kind"] == "escapement":
+            d = {shift[s["id"]] for s in shots if s["id"] >= e["shot_start"]}
+            if len(d) != 1 or (next(iter(d)) / beat) % 1:
+                raise ValueError("the edit must move the ticking shots together, by a whole number of beats")
+            k = int(round(next(iter(d)) / beat))
+            e["first_beat_index"] -= k
+            e["last_beat_index"] -= k
+            e["source_beat_index_offset"] = k
+        elif e["shot"] in removed:
+            continue
+        else:
+            for key in ("frame", "motion_start_frame"):
+                if key in e:
+                    e["source_" + key] = e[key]
+                    e[key] -= shift[e["shot"]]
+        evs.append(e)
+    out["mechanical_events"] = evs
+    ovs = []
+    for o in src["overlays"]:
+        sid = shot_of(src, o["start_frame"])["id"]
+        if sid in removed:
+            continue
+        ovs.append(dict(o, start_frame=o["start_frame"] - shift[sid], end_frame=o["end_frame"] - shift[sid]))
+    out["overlays"] = ovs
+    out["edit_applied"] = {"removed_shots": sorted(removed), "frames_removed": src["total_frames"] - cursor}
+    return out
+
+
+def source_frames(tl_delivery: dict) -> list[int]:
+    """Render frame number for every output frame of a delivery timeline."""
+    return [s["source_start_frame"] + i for s in tl_delivery["shots"] for i in range(s["end_frame"] - s["start_frame"] + 1)]
 
 
 def load_production(path: str | Path | None = None) -> dict:
@@ -132,6 +199,7 @@ def escapement_beats(tl: dict) -> list[dict]:
         shot = shot_of(tl, frame)
         out.append({
             "index": n,
+            "source_index": n + ev.get("source_beat_index_offset", 0),      # beat number on the render timeline
             "time_s": n * sh["beat_interval_seconds"],
             "sample": n * sh["beat_interval_samples"],
             "frame": frame,

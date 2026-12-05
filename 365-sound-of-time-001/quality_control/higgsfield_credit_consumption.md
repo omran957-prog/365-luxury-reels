@@ -3,9 +3,10 @@
 **Credits spent: 0.** No generation was submitted. Account balance when
 checked: 0 credits, free plan.
 
-The brief requires approval before any spend, and the account cannot pay for a
-generation at present, so every sound in the film is a procedural stand-in
-(`assets/audio/temporary/`, labelled as such in `assets/audio/final/event_placement.json`).
+**Decision, 5 December 2026:** the owner played the film, reported that the
+procedural clicks sound fine, and did not approve any spend. Every sound in
+the film is procedural synthesis (`assets/audio/temporary/`, labelled as such
+in `assets/audio/final/event_placement.json`). Nothing below was generated.
 
 ## What is available
 
@@ -14,7 +15,7 @@ connector: **`mirelo_text_to_audio`**. The other audio models are music or
 speech. Price quoted by the connector's own cost estimator (no job submitted):
 **0.25 credits per second** — 2 s = 0.5, 3 s = 0.75, 5 s = 1.25 credits.
 
-## Proposed assets (awaiting approval)
+## Assets that were proposed (not generated)
 
 | # | Asset | File expected by the pipeline | Duration | Quoted cost |
 |---|---|---|---|---|
@@ -25,6 +26,8 @@ speech. Price quoted by the connector's own cost estimator (no job submitted):
 | E | Oysterlock safety catch | `E_safety_catch.wav` | 2 s | 0.50 |
 | F | Escapement ticking | `F_escapement.wav` | 5 s | 1.25 |
 | | **Total, one take each** | | 19 s | **4.75 credits** |
+
+Assets C, D and E belong to shot 3, which is no longer in the delivered film.
 
 Text-to-audio output varies from take to take, and a take cannot be judged
 without listening. Allow for two or three takes per asset: roughly 10–14
