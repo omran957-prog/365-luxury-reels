@@ -1,0 +1,82 @@
+[
+  {
+    "output": "output/365_The_Sound_of_Time_001_Submariner_Final.mp4",
+    "quality": "final",
+    "size": [
+      1080,
+      1920
+    ],
+    "frames_written": 900,
+    "rendered_frames_available": 900,
+    "frames_held_from_previous": 0,
+    "frames_missing_unexpectedly": [],
+    "logo": {
+      "svg": "assets/brand/365_Luxury_Logo_White.svg",
+      "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
+      "used": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
+      "status": "DERIVED white: supplied green PNG, colour changed to white, alpha unchanged",
+      "source_px": [
+        2600,
+        3900
+      ],
+      "derived_from": "assets/brand/365_Luxury_Logo.png",
+      "placed_px": [
+        413,
+        620
+      ],
+      "top_left_px": [
+        334,
+        565
+      ],
+      "uniform_scale": 0.15897435897435896
+    },
+    "audio": "output/365_The_Sound_of_Time_001_mix.wav",
+    "title": {
+      "text": "THE SOUND OF TIME",
+      "frames": [
+        720,
+        809
+      ]
+    }
+  },
+  {
+    "output": "output/365_The_Sound_of_Time_001_Preview.mp4",
+    "quality": "final",
+    "size": [
+      540,
+      960
+    ],
+    "frames_written": 900,
+    "rendered_frames_available": 900,
+    "frames_held_from_previous": 0,
+    "frames_missing_unexpectedly": [],
+    "logo": {
+      "svg": "assets/brand/365_Luxury_Logo_White.svg",
+      "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
+      "used": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
+      "status": "DERIVED white: supplied green PNG, colour changed to white, alpha unchanged",
+      "source_px": [
+        2600,
+        3900
+      ],
+      "derived_from": "assets/brand/365_Luxury_Logo.png",
+      "placed_px": [
+        207,
+        310
+      ],
+      "top_left_px": [
+        166,
+        282
+      ],
+      "uniform_scale": 0.07948717948717948
+    },
+    "audio": "output/365_The_Sound_of_Time_001_mix.wav",
+    "title": {
+      "text": "THE SOUND OF TIME",
+      "frames": [
+        720,
+        809
+      ]
+    }
+  }
+]

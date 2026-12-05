@@ -11,6 +11,11 @@ sponsored by or endorsed by Rolex SA. See `PUBLICATION_NOTES.md`.
 
 ## Status
 
+The final master is `output/365_The_Sound_of_Time_001_Submariner_Final.mp4`:
+900 rendered frames, none held or missing, 28 of 29 automated checks passed
+(`quality_control/video_qc_final.md`). The one miss is integrated loudness,
+which the concept itself rules out (see `LIMITATIONS.md`, "Sound").
+
 Read `LIMITATIONS.md` before using the film. The three things that matter most:
 
 1. **The closing logo is a white version made from the green PNG.** The brief

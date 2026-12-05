@@ -111,8 +111,12 @@ Other departures:
 ## Verification
 
 Automated: container and stream properties, frame count, cut positions, black
-or frozen frames, title position, true peak, loudness, and the sample position
-of every sound event against the timeline (`quality_control/`).
+or held frames, title and logo position, logo contrast, true peak, loudness,
+and the sample position of every sound event against the timeline
+(`quality_control/`). The film was rendered in two passes (even frames, then
+odd frames, across several restarts); the two sets were compared shot by shot
+and agree, so there is no pass-to-pass flicker
+(`quality_control/render_pass_consistency.md`).
 
 Inspected as stills only: geometry against the official front view, each
 shot's framing and lighting, frames either side of every cut and event.

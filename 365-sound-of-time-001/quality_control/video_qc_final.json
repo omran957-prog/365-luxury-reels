@@ -1,0 +1,350 @@
+{
+  "file": "output/365_The_Sound_of_Time_001_Submariner_Final.mp4",
+  "tag": "final",
+  "size_bytes": 12295128,
+  "method": "AUTOMATED MEASUREMENTS ONLY (ffprobe, decoded-pixel statistics, onset detection). Nothing was watched or listened to.",
+  "checks": [
+    {
+      "check": "width",
+      "measured": 1080,
+      "required": 1080,
+      "pass": true
+    },
+    {
+      "check": "height",
+      "measured": 1920,
+      "required": 1920,
+      "pass": true
+    },
+    {
+      "check": "frame rate",
+      "measured": 60.0,
+      "required": 60.0,
+      "pass": true
+    },
+    {
+      "check": "frame count (decoded)",
+      "measured": 900,
+      "required": 900,
+      "pass": true
+    },
+    {
+      "check": "video duration s",
+      "measured": 15.0,
+      "required": 15.0,
+      "pass": true
+    },
+    {
+      "check": "video codec",
+      "measured": "h264",
+      "required": "h264",
+      "pass": true
+    },
+    {
+      "check": "pixel format",
+      "measured": "yuv420p",
+      "required": "yuv420p",
+      "pass": true
+    },
+    {
+      "check": "colour primaries",
+      "measured": "bt709",
+      "required": "bt709",
+      "pass": true
+    },
+    {
+      "check": "transfer",
+      "measured": "bt709",
+      "required": "bt709",
+      "pass": true
+    },
+    {
+      "check": "matrix",
+      "measured": "bt709",
+      "required": "bt709",
+      "pass": true
+    },
+    {
+      "check": "colour range",
+      "measured": "tv",
+      "required": "tv",
+      "pass": true
+    },
+    {
+      "check": "container",
+      "measured": true,
+      "required": true,
+      "pass": true
+    },
+    {
+      "check": "container duration s",
+      "measured": 15.0,
+      "required": 15.0,
+      "pass": true
+    },
+    {
+      "check": "audio codec",
+      "measured": "aac",
+      "required": "aac",
+      "pass": true
+    },
+    {
+      "check": "audio sample rate",
+      "measured": 48000,
+      "required": 48000,
+      "pass": true
+    },
+    {
+      "check": "audio channels",
+      "measured": 2,
+      "required": 2,
+      "pass": true
+    },
+    {
+      "check": "hard cuts found at frames",
+      "measured": [
+        150,
+        330,
+        510,
+        690
+      ],
+      "required": [
+        150,
+        330,
+        510,
+        690
+      ],
+      "pass": true,
+      "note": "cut = frame difference > 6.8 and structural correlation < 0.6; large in-shot motion (not cuts) at frames [381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 413, 414]"
+    },
+    {
+      "check": "frame 810 is not a cut (continuous take)",
+      "measured": {
+        "difference": 0.869,
+        "correlation": 0.998
+      },
+      "required": "correlation >= 0.6",
+      "pass": true
+    },
+    {
+      "check": "black frames",
+      "measured": 0,
+      "required": 0,
+      "pass": true
+    },
+    {
+      "check": "held frames (a frame much closer to its predecessor than both neighbours are)",
+      "measured": 0,
+      "first": [],
+      "required": "0 for the final (about 450 where only every 2nd frame was rendered)",
+      "pass": true,
+      "note": "passages with no motion at all cannot be judged this way; the composite report counts source frames"
+    },
+    {
+      "check": "title bright pixels inside safe area (x)",
+      "measured": [
+        288,
+        790
+      ],
+      "required": [
+        100,
+        900
+      ],
+      "pass": true
+    },
+    {
+      "check": "title baseline inside safe area (y)",
+      "measured": 1492,
+      "required": [
+        250,
+        1500
+      ],
+      "pass": true
+    },
+    {
+      "check": "logo artwork drawn from a supplied file",
+      "measured": "DERIVED white: supplied green PNG, colour changed to white, alpha unchanged",
+      "required": "a supplied file (never redrawn)",
+      "pass": true,
+      "note": "file used: assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png"
+    },
+    {
+      "check": "logo artwork inside safe area (x0, y0, x1, y1)",
+      "measured": [
+        387,
+        603,
+        684,
+        1139
+      ],
+      "required": [
+        100,
+        250,
+        900,
+        1500
+      ],
+      "pass": true
+    },
+    {
+      "check": "logo contrast at frame 880 (ink vs brightest 5 % of the picture around it)",
+      "measured": {
+        "ink_luma": 253.4,
+        "background_p95_luma": 46.0,
+        "ratio": 13.4
+      },
+      "required": "ratio >= 7",
+      "pass": true
+    },
+    {
+      "check": "logo contrast at frame 899 (ink vs brightest 5 % of the picture around it)",
+      "measured": {
+        "ink_luma": 253.4,
+        "background_p95_luma": 46.0,
+        "ratio": 13.4
+      },
+      "required": "ratio >= 7",
+      "pass": true
+    },
+    {
+      "check": "true peak of decoded AAC (dBTP)",
+      "measured": -1.209,
+      "required": "<= -1.0",
+      "pass": true
+    },
+    {
+      "check": "audio events within one frame of the timeline (decoded AAC)",
+      "measured": "64/64",
+      "required": "all",
+      "pass": true
+    },
+    {
+      "check": "integrated loudness (LUFS) vs -16 reference",
+      "measured": -33.53,
+      "required": "about -16 (flexible reference)",
+      "pass": false,
+      "note": "sparse transient programme; see audio_loudness_report.json"
+    }
+  ],
+  "all_pass": false,
+  "luma_mean_by_shot": {
+    "1": 68.86,
+    "2": 77.48,
+    "3": 65.38,
+    "4": 59.67,
+    "5": 20.57,
+    "6": 16.51
+  },
+  "frame_difference": {
+    "median": 0.566,
+    "cut_threshold": 6.793,
+    "at_cuts": {
+      "150": 88.6,
+      "330": 83.95,
+      "510": 73.6,
+      "690": 67.83
+    }
+  },
+  "picture_motion_near_events": [
+    {
+      "event": "wind_1",
+      "event_frame": 12,
+      "peak_motion_frame": 21,
+      "motion_at_event": 0.266,
+      "window_median": 0.468
+    },
+    {
+      "event": "wind_2",
+      "event_frame": 72,
+      "peak_motion_frame": 77,
+      "motion_at_event": 0.418,
+      "window_median": 0.707
+    },
+    {
+      "event": "bezel_1",
+      "event_frame": 180,
+      "peak_motion_frame": 179,
+      "motion_at_event": 5.319,
+      "window_median": 0.641
+    },
+    {
+      "event": "bezel_2",
+      "event_frame": 210,
+      "peak_motion_frame": 209,
+      "motion_at_event": 5.718,
+      "window_median": 0.651
+    },
+    {
+      "event": "bezel_3",
+      "event_frame": 240,
+      "peak_motion_frame": 239,
+      "motion_at_event": 5.479,
+      "window_median": 0.661
+    },
+    {
+      "event": "bezel_4",
+      "event_frame": 282,
+      "peak_motion_frame": 281,
+      "motion_at_event": 5.069,
+      "window_median": 0.657
+    },
+    {
+      "event": "bracelet_shift",
+      "event_frame": 354,
+      "peak_motion_frame": 360,
+      "motion_at_event": 0.191,
+      "window_median": 0.199
+    },
+    {
+      "event": "clasp_fold",
+      "event_frame": 414,
+      "peak_motion_frame": 413,
+      "motion_at_event": 8.229,
+      "window_median": 0.759
+    },
+    {
+      "event": "safety_catch",
+      "event_frame": 480,
+      "peak_motion_frame": 468,
+      "motion_at_event": 1.649,
+      "window_median": 1.623
+    }
+  ],
+  "audio": {
+    "integrated_lufs": -33.53,
+    "true_peak_dbtp": -1.209,
+    "sample_peak_dbfs": -1.754,
+    "decoded_samples": 720896,
+    "sync_summary": {
+      "events_checked": 64,
+      "events_detected": 64,
+      "events_passed": 64,
+      "all_pass": true,
+      "tolerance_samples": 800,
+      "worst_abs_error_samples": 1,
+      "worst_event": "wind_1_last_click",
+      "worst_abs_error_ms": 0.0208,
+      "worst_abs_error_frames": 0.00125,
+      "mean_abs_error_samples": 0.031,
+      "worst_abs_threshold_crossing_error_samples": 11,
+      "events_with_zero_error": 62
+    },
+    "escapement": {
+      "ticks_expected": 51,
+      "ticks_detected": 51,
+      "expected_interval_samples": 6000,
+      "interval_min_samples": 6000,
+      "interval_max_samples": 6000,
+      "interval_mean_samples": 6000.0,
+      "interval_std_samples": 0.0,
+      "all_intervals_exact": true,
+      "first_tick_detected_sample": 408000,
+      "last_tick_detected_sample": 708000,
+      "all_ticks_on_n_times_interval": true
+    }
+  },
+  "not_verified": [
+    "perceived smoothness and realism of motion",
+    "whether the sounds are convincing or pleasant",
+    "perceived picture/sound sync (only sample/frame positions were measured)",
+    "appearance on a phone screen and through phone speakers"
+  ]
+}

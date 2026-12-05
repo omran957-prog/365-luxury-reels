@@ -9,9 +9,9 @@ pacing, the feel of the cuts, whether the sync *reads* as sync, and whether any
 click sounds like steel are all unjudged. Those need a person with a phone and
 headphones.
 
-Frames looked at: the animatic contact sheets (36 shot frames, 27 event
-frames, cut pairs), full-resolution crops of shots 2 and 3, and final-quality
-frames as they came off the renderer.
+Frames looked at: the final contact sheets (36 shot frames, 27 event frames,
+cut pairs), the seven full-resolution detail crops, the date window across the
+reveal, and the closing take frame by frame (`previews/closing_take_final.jpg`).
 
 ## Shot by shot
 
