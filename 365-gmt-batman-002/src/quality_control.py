@@ -10,7 +10,8 @@ Measured:
   * motion: mean change between rendered frames in each shot.  A shot whose
     picture hardly changes plays as a slide; this is the check that caught
     the first motion preview.
-  * loop: the last rendered frame against frame 0
+  * loop: the step from the last rendered frame to frame 0 against the
+    steps that follow it
   * sound: the three bezel clicks in the file's audio against the frames on
     which the bezel moves; true peak of the mix
   * text: how many Arabic characters a second each card asks for at full
@@ -111,12 +112,16 @@ def run(quality: str, hook: str | None = None, frames_dir: str | None = None, mp
             if m["reads_as_still"]:
                 fails.append(f"shot {sh['id']} hardly moves (mean change {m['mean_change']})")
         rep["motion_per_shot"] = motion
+        # the loop: the step from the last rendered frame to frame 0 against the steps that follow it.
+        # The camera is moving through the loop point, so the step is not zero; it must be an ordinary one.
         last = expected[-1]
         loop = float(np.abs(_frame(frames_dir, last) - _frame(frames_dir, 0)).mean())
+        nxt = [float(np.abs(_frame(frames_dir, f + gap) - _frame(frames_dir, f)).mean()) for f in range(0, 5 * gap, gap)]
         rep["loop"] = {"last_rendered_frame": last, "change_to_frame_0": round(loop, 2),
-                       "note": "of the order of the render noise when the loop is seamless"}
-        if loop > 3.0:
-            fails.append(f"loop point jumps (change {loop:.1f})")
+                       "next_steps_of_shot_1": [round(v, 2) for v in nxt],
+                       "note": "seamless when the step across the loop point is like the steps after it"}
+        if loop > 1.6 * max(nxt) + 0.3:
+            fails.append(f"loop point jumps (change {loop:.2f}, following steps {max(nxt):.2f} at most)")
 
     # sound: clicks in the file against the frames on which the bezel moves
     clicks = [e["frame"] for e in tl["mechanical_events"] if e["kind"] == "bezel_detent"]

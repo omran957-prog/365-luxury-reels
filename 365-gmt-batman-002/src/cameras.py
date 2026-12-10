@@ -5,9 +5,11 @@ Units: millimetres in the watch frame (origin = dial centre, +X = crown,
 side, portrait); the model is true scale, so focal lengths and f-numbers give
 physically meaningful macro depth of field.
 
-The film loops: the last frame of shot 6 and the first frame of shot 1 share
-one camera position (HOME).  The dolly comes to rest there, and the slow orbit
-runs through the loop point at a constant rate, so the picture never freezes.
+The film loops: the last frame of shot 6 leads into the first frame of shot 1
+at one camera position (HOME) and one speed.  The camera turns round under
+the closing card (frame TURN) and is already pushing in when the loop point
+comes, so the very first frame of the film is moving; the slow orbit runs
+through the loop point at a constant rate.
 
 Every shot is moving on its first frame.  The macro shots slide along the
 bezel and close in by about a quarter of their distance; with less than
@@ -30,6 +32,9 @@ from watch_geometry import DIM, MM
 
 HOME_TARGET = (1.0, 9.5, 0.0)      # the head sits below the middle of the frame; the text band is above it
 HOME_DIST = 286.0
+FAR_DIST = 306.0                   # the farthest point of the closing take
+TURN = 890                         # ... reached on this frame, under the closing card; from here the camera pushes in
+PUSH_RATE = 2.0 * (FAR_DIST - HOME_DIST) / (960 - TURN)     # mm per frame at the loop point and all through shot 1
 ORBIT_RATE = -0.012                # degrees per frame through the loop point (kept small and on the crown side
                                    # at close range: the Cyclops is a real lens and loses the date off-axis)
 TAKES = [(1, 0, 149), (2, 150, 329), (3, 330, 509), (4, 510, 689), (5, 690, 959)]
@@ -96,7 +101,7 @@ def shot_camera(tl: dict, shot_id: int, frame: float) -> dict:
         u = frame / 149.0
         s = mech.smoothstep(u)
         target = _lerp(HOME_TARGET, (-1.2, 1.2, 0.0), s)
-        dist = HOME_DIST - 84.0 * s
+        dist = HOME_DIST - PUSH_RATE * frame           # constant speed, carried over from the end of shot 6
         d = _sph(ORBIT_RATE * frame, 2.0)
         loc = tuple(t + dist * c for t, c in zip(target, d))
         return dict(loc=loc, target=target, up=(0, 1, 0), lens=100.0, fstop=11.0, focus=(0.0, 0.0, 1.0))
@@ -119,11 +124,14 @@ def shot_camera(tl: dict, shot_id: int, frame: float) -> dict:
     # shots 5 and 6: one continuous take, pulling back to HOME
     # The whole bezel is in view under the text band from the first frame (the line on screen is about its two
     # colours), and the camera is already moving when the cut lands.
-    t = frame - 690
-    p = _ease_out(t / 270.0)                           # fastest at the cut, still easing through the closing card,
-                                                       # at rest exactly at the loop point, where shot 1 starts from rest
-    target = _lerp((0.4, 6.4, 0.0), HOME_TARGET, p)
-    dist = 214.0 + (HOME_DIST - 214.0) * p
+    if frame <= TURN:
+        p = _ease_out((frame - 690) / (TURN - 690.0))  # fastest at the cut, at rest at the turn
+        target = _lerp((0.4, 6.4, 0.0), HOME_TARGET, p)
+        dist = 214.0 + (FAR_DIST - 214.0) * p
+    else:                                              # constant acceleration from rest: HOME_DIST at PUSH_RATE on frame 960
+        k = frame - TURN
+        target = HOME_TARGET
+        dist = FAR_DIST - 0.5 * PUSH_RATE / (960 - TURN) * k * k
     d = _sph(-ORBIT_RATE * (960 - frame), 2.0)         # reaches 0 at the loop point, where shot 1 carries on
     loc = tuple(tg + dist * c for tg, c in zip(target, d))
     return dict(loc=loc, target=target, up=(0, 1, 0), lens=100.0, fstop=11.0, focus=(0.0, 0.0, 1.0))
