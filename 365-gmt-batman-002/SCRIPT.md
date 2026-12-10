@@ -145,8 +145,13 @@ Without the episode 001 numbers there is nothing to compare against, and
 - Preview stills with the text as the viewer sees it: `previews/`.
 - Every shot moves from its first frame. The first motion preview showed the
   three macro shots almost still (mean change between rendered frames under
-  1/255, against 6 to 10 in the wide shots); they now slide and close in by
+  1/255, against 5 to 9 in the wide shots); they now slide and close in by
   about a quarter, fastest at the cut and at rest at the end of the shot.
+- The camera turns round as the last line comes up and is already pushing
+  in at the loop point, so frame 0 is moving. The seconds hand is the one
+  thing that does not loop: it steps back 16 seconds at the loop point.
+- `python3 src/quality_control.py` measures all of this and fails a shot
+  that plays as a still; `quality_control/qc_report_animatic.json`.
 - Reading speed: at full strength no card asks for more than about 20
   Arabic characters a second (`config/timeline.json`, `text_cards`). The
   line of beat 5 stays up a little past frame 840 for that reason.

@@ -1,0 +1,171 @@
+{
+  "quality": "animatic",
+  "file": "output/365_The_Pilots_Watch_002_Animatic_hook_B.mp4",
+  "video": {
+    "size": [
+      540,
+      960
+    ],
+    "frame_rate": "60/1",
+    "frames": 960,
+    "duration_s": 16.0,
+    "codec": "h264",
+    "pix_fmt": "yuv420p"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "duration_s": 16.0
+  },
+  "rendered_frames": {
+    "expected": 480,
+    "missing": [],
+    "missing_count": 0
+  },
+  "motion_per_shot": [
+    {
+      "shot": 1,
+      "name": "THE QUESTION",
+      "mean_change": 5.16,
+      "least_change": 2.48,
+      "reads_as_still": false
+    },
+    {
+      "shot": 2,
+      "name": "1959",
+      "mean_change": 1.58,
+      "least_change": 0.17,
+      "reads_as_still": false
+    },
+    {
+      "shot": 3,
+      "name": "TWO TIMES",
+      "mean_change": 2.16,
+      "least_change": 1.82,
+      "reads_as_still": false
+    },
+    {
+      "shot": 4,
+      "name": "THE ANSWER",
+      "mean_change": 1.61,
+      "least_change": 0.26,
+      "reads_as_still": false
+    },
+    {
+      "shot": 5,
+      "name": "TODAY",
+      "mean_change": 3.7,
+      "least_change": 0.24,
+      "reads_as_still": false
+    },
+    {
+      "shot": 6,
+      "name": "THE SIGNATURE",
+      "mean_change": 1.14,
+      "least_change": 0.14,
+      "reads_as_still": false
+    }
+  ],
+  "loop": {
+    "last_rendered_frame": 958,
+    "change_to_frame_0": 2.7,
+    "next_steps_of_shot_1": [
+      2.48,
+      2.53,
+      2.48,
+      2.52,
+      2.52
+    ],
+    "note": "seamless when the step across the loop point is like the steps after it"
+  },
+  "sound": {
+    "bezel_moves_on_frames": [
+      375,
+      420,
+      465
+    ],
+    "clicks_found_on_frames": [
+      375.0,
+      420.0,
+      465.1
+    ],
+    "worst_offset_frames": 0.1,
+    "mix_true_peak_dbtp": -1.0,
+    "ceiling_dbtp": -1.0
+  },
+  "text_cards": [
+    {
+      "id": "hook",
+      "frames": [
+        0,
+        146
+      ],
+      "arabic_characters": 34,
+      "full_strength_s": 2.33,
+      "characters_per_s": 14.6
+    },
+    {
+      "id": "1959",
+      "frames": [
+        152,
+        326
+      ],
+      "arabic_characters": 35,
+      "full_strength_s": 2.68,
+      "characters_per_s": 13.0
+    },
+    {
+      "id": "two_times",
+      "frames": [
+        332,
+        506
+      ],
+      "arabic_characters": 41,
+      "full_strength_s": 2.68,
+      "characters_per_s": 15.3
+    },
+    {
+      "id": "answer",
+      "frames": [
+        512,
+        611
+      ],
+      "arabic_characters": 31,
+      "full_strength_s": 1.53,
+      "characters_per_s": 20.2
+    },
+    {
+      "id": "one_turn",
+      "frames": [
+        614,
+        687
+      ],
+      "arabic_characters": 19,
+      "full_strength_s": 1.1,
+      "characters_per_s": 17.3
+    },
+    {
+      "id": "today",
+      "frames": [
+        692,
+        846
+      ],
+      "arabic_characters": 48,
+      "full_strength_s": 2.35,
+      "characters_per_s": 20.4
+    },
+    {
+      "id": "close",
+      "frames": [
+        850,
+        955
+      ],
+      "arabic_characters": 24,
+      "full_strength_s": 1.4,
+      "characters_per_s": 17.1
+    }
+  ],
+  "not_checked": "Whether the picture and the sound are good. The program that wrote this report cannot see or hear; the picture was inspected on extracted stills, the sound was not listened to.",
+  "failures": [],
+  "passed": true
+}

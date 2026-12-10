@@ -48,7 +48,7 @@
         "id": "answer",
         "frames": [
           512,
-          602
+          611
         ],
         "arabic_px": 64.0,
         "english_px": 31.0,
@@ -57,8 +57,8 @@
       {
         "id": "one_turn",
         "frames": [
-          608,
-          686
+          614,
+          687
         ],
         "arabic_px": 64.0,
         "english_px": 31.0,
@@ -68,7 +68,7 @@
         "id": "today",
         "frames": [
           692,
-          836
+          846
         ],
         "arabic_px": 64.0,
         "english_px": 31.0,
@@ -77,7 +77,7 @@
       {
         "id": "close",
         "frames": [
-          842,
+          850,
           955
         ],
         "arabic_px": 64.0,
