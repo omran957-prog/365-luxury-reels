@@ -1,0 +1,29 @@
+{
+  "source": "assets/brand/365_Luxury_Logo.png",
+  "source_sha256": "a799ba86e23744339f484f81445884400a7ef21c5215e1c72d22fb0df5cc881f",
+  "source_size_px": [
+    2600,
+    3900
+  ],
+  "source_ink_rgb": [
+    23,
+    76,
+    62
+  ],
+  "source_ink_is_one_flat_colour": true,
+  "output": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
+  "output_rgb": [
+    255,
+    255,
+    255
+  ],
+  "alpha_channel_identical": true,
+  "artwork_bbox_px": [
+    335,
+    241,
+    2207,
+    3614
+  ],
+  "change": "colour only (green -> white); geometry, proportions, spacing and canvas untouched",
+  "status": "DERIVED from the supplied green PNG. Not the official white file."
+}

@@ -1,0 +1,139 @@
+{
+  "project": "365-gmt-batman-002",
+  "seed": 365002,
+  "sound_design": {
+    "bezel_style": "dry",
+    "note": "Character of the bezel click: original (bright), solid (lower, heavier), dry (tight tick, little ring) or two_stage (faint pre-click, then the seat click). After changing it run sound_design.py, master.py and composite.py; no re-render."
+  },
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "total_frames": 960,
+    "codec": "libx264",
+    "pix_fmt": "yuv420p",
+    "crf": 14,
+    "preset": "slow",
+    "colour": {
+      "primaries": "bt709",
+      "transfer": "bt709",
+      "matrix": "bt709",
+      "range": "tv"
+    },
+    "audio_codec": "aac",
+    "audio_bitrate": "320k",
+    "audio_sample_rate": 48000,
+    "final_name": "365_The_Pilots_Watch_002_GMT_Final.mp4",
+    "preview_name": "365_The_Pilots_Watch_002_Preview.mp4",
+    "blend_name": "365_The_Pilots_Watch_002.blend",
+    "wav_name": "365_The_Pilots_Watch_002_mix.wav"
+  },
+  "quality": {
+    "animatic": {
+      "resolution_scale": 0.5,
+      "samples": 12,
+      "adaptive_threshold": 0.1,
+      "frame_step": 2,
+      "max_bounces": 6,
+      "glossy_bounces": 4,
+      "transmission_bounces": 6,
+      "diffuse_bounces": 1,
+      "motion_blur": false,
+      "denoise": true,
+      "mesh_detail": 0.5
+    },
+    "preview": {
+      "resolution_scale": 0.5,
+      "samples": 24,
+      "adaptive_threshold": 0.05,
+      "frame_step": 1,
+      "max_bounces": 8,
+      "glossy_bounces": 5,
+      "transmission_bounces": 8,
+      "diffuse_bounces": 2,
+      "motion_blur": true,
+      "denoise": true,
+      "mesh_detail": 1.0
+    },
+    "final": {
+      "resolution_scale": 1.0,
+      "samples": 24,
+      "adaptive_threshold": 0.06,
+      "frame_step": 1,
+      "max_bounces": 6,
+      "glossy_bounces": 4,
+      "transmission_bounces": 6,
+      "diffuse_bounces": 1,
+      "motion_blur": true,
+      "denoise": true,
+      "mesh_detail": 1.0,
+      "note": "CPU-only budget: 24 samples + OpenImageDenoise. Raise samples / lower adaptive_threshold on a GPU machine."
+    }
+  },
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "shutter": 0.5,
+    "shutter_note": "0.5 of a frame = 180 degree shutter equivalent",
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "film_filter_width": 1.5,
+    "clamp_indirect": 8.0,
+    "clamp_direct": 0.0,
+    "frame_format": "PNG",
+    "colour_depth": 8
+  },
+  "fonts": {
+    "title": "/usr/share/fonts/opentype/inter/Inter-Light.otf",
+    "dial_wordmark": "/usr/share/fonts/opentype/urw-base35/C059-Bold.otf",
+    "dial_sans": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+    "dial_sans_bold": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf",
+    "dial_sans_narrow": "/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf",
+    "dial_italic": "/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf",
+    "date": "/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf",
+    "note": "Open-licence stand-ins chosen to approximate the dial typography; Rolex's own typefaces are proprietary and are not used.",
+    "card_arabic": "assets/fonts/NotoKufiArabic-Bold.ttf",
+    "card_english": "assets/fonts/Inter-Regular.otf"
+  },
+  "logo": {
+    "svg": "assets/brand/365_Luxury_Logo_White.svg",
+    "png_fallback": "assets/brand/365_Luxury_Logo_White.png",
+    "supplied_png": "assets/brand/365_Luxury_Logo.png",
+    "derived_white_png": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
+    "rasterise_scale": 4,
+    "max_width_px": 150,
+    "max_height_px": 180,
+    "centre_x_px": 540,
+    "note": "A small signature under the closing line: scaled uniformly to an ink height of 180 px, centred on the frame. The artwork is never redrawn, cropped or stretched.",
+    "gap_above_px": 34
+  },
+  "mastering": {
+    "target_lufs": -16.0,
+    "true_peak_dbtp_max": -1.0,
+    "note": "Short, sparse transients: loudness target is a flexible reference; true-peak ceiling is binding."
+  },
+  "text_cards": {
+    "note": "Layout on the 1080 x 1920 frame. The band starts below Instagram's top interface and ends above the watch head; the scrim fades the upper bracelet into the black so the text never sits on bright steel.",
+    "top_y_px": 262,
+    "max_width_px": 930,
+    "arabic_size_px": 64,
+    "arabic_line_pitch_px": 98,
+    "arabic_colour": [
+      240,
+      238,
+      232
+    ],
+    "english_size_px": 31,
+    "english_gap_px": 14,
+    "english_colour": [
+      182,
+      182,
+      178
+    ],
+    "scrim_solid_to_y_px": 500,
+    "scrim_clear_at_y_px": 700,
+    "deep_scrim_solid_to_y_px": 655,
+    "deep_scrim_clear_at_y_px": 800
+  }
+}

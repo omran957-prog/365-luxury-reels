@@ -33,12 +33,17 @@ viewer reads "instrument", not a specific vintage model.
 
 | # | Time | Frames | Picture | عربي | English |
 |---|------|--------|---------|------|---------|
-| 1 | 0.0–2.5 s | 0–149 | **No fade-in.** The full dial is lit at frame 0; slow push towards the blue 24-hour hand. | **لماذا في هذه الساعة عقرب رابع؟** | **Why does this watch have a fourth hand?** |
-| 2 | 2.5–5.5 s | 150–329 | Light turns amber. Macro: the 24-hour hand against the bezel numerals. | **١٩٥٩. من نيويورك إلى موسكو… بلا توقف.** | **1959. New York to Moscow. Non-stop.** |
-| 3 | 5.5–8.5 s | 330–509 | The bezel turns, click by click. | **الطيار يعيش في وقتين: وقت بيته، ووقت هبوطه.** | **The pilot lives in two times: home, and where he lands.** |
-| 4 | 8.5–11.5 s | 510–689 | A light sweep crosses the bezel, one half lit, one in shadow; the 24-hour hand catches it. Two text cards. | **لهذا في ساعة الطيارين عقرب رابع.** ثم **دورة واحدة في اليوم.** | **That's why the pilots' watch has a fourth hand.** then **One turn a day.** |
-| 5 | 11.5–14.0 s | 690–839 | Light turns cool and clean. Pull back: the whole watch. | **بعد أكثر من ستين سنة: نفس الفكرة، بالأزرق والأسود.** | **More than sixty years later: same idea, in blue and black.** |
-| 6 | 14.0–16.0 s | 840–959 | The camera settles back to the opening framing. 365 Luxury logo fades in under the line. | **لكل من قلبه في توقيت آخر.** | **For everyone whose heart is in another time zone.** |
+| 1 | 0.0–2.5 s | 0–149 | **No fade-in.** The full dial is lit at frame 0; slow push towards the blue 24-hour hand. | **لماذا في هذه الساعة** / **عقرب رابع؟** | **Why does this watch have a fourth hand?** |
+| 2 | 2.5–5.5 s | 150–329 | Light turns amber. Macro: the 24-hour hand against the bezel numerals. | **١٩٥٩** / **من نيويورك إلى موسكو، بلا توقف** | **1959. New York to Moscow. Non-stop.** |
+| 3 | 5.5–8.5 s | 330–509 | The bezel turns three clicks under the hand; the black half arrives. | **الطيار يعيش في وقتين** / **وقت بيته، ووقت هبوطه** | **The pilot lives in two times: home, and where he lands.** |
+| 4 | 8.5–11.5 s | 510–689 | Closer still: the hand rests exactly where blue meets black; the amber gives way to daylight. Two text cards. | **لهذا في ساعة الطيارين** / **عقرب رابع** ثم **دورة واحدة في اليوم** | **That's why the pilots' watch has a fourth hand.** then **One turn a day.** |
+| 5 | 11.5–14.0 s | 690–839 | Light turns cool and clean. Pull back: the whole watch. | **بعد أكثر من ستين سنة** / **نفس الفكرة، بالأزرق والأسود** | **More than sixty years later: same idea, in blue and black.** |
+| 6 | 14.0–16.0 s | 840–959 | The camera settles back to the opening framing. 365 Luxury logo fades in under the line. | **لكل من قلبه في توقيت آخر** | **For everyone whose heart is in another time zone.** |
+
+A slash marks the line break on screen. The Arabic lines carry no full
+stops or colons: the line break does that work (and the display typeface,
+Noto Kufi Arabic Bold, has no glyphs for them; the build refuses to render
+a character the font lacks rather than draw an empty box).
 
 Every cut lands on an escapement beat (7.5 frames per beat) and the film
 is exactly 128 beats long, so the tick carries across the loop without a
@@ -101,12 +106,18 @@ hashtags, not on screen.
 | 3, 4 | The GMT-Master (1955) was made for airline pilots to read two time zones at once | Rolex plus secondary sources. Whether Pan Am *asked* Rolex for it is disputed, so nothing here says so. | [Sotheby's: history of the GMT](https://www.sothebys.com/en/articles/g-o-a-t-the-rolex-gmt-master), [Oracle of Time](https://oracleoftime.com/history-of-pilots-watch-gmts/) |
 | 5 | 126710BLNR: blue and black Cerachrom 24-hour bezel; "more than sixty years" is 1959 to today | Rolex product page | [Rolex: m126710blnr](https://www.rolex.com/en/watches/gmt-master-ii/m126710blnr-0002) |
 
-## Still to confirm before modelling
+## Settled while modelling
 
-- Which half of the bezel is blue and which is black: to be measured from
-  the official images when the references are pulled. A web search did not
-  settle it and rolex.com refused an automated page fetch.
-- Jubilee or Oyster bracelet (both exist for this reference).
+- **Bezel colours, measured from Rolex's own catalogue images:** black is
+  the upper half (18 through 24 to 6, the night hours) and blue the lower
+  half (6 through 12 to 18, the day hours). The model follows the
+  measurement.
+- **Bracelet:** Oyster, as on Rolex's catalogue images of 126710BLNR-0003
+  (polished centre links). The Jubilee version (-0002) is not modelled; say
+  so if the watch in stock is on Jubilee.
+- **The time shown:** 22:10 on the main hands and 15:10 on the 24-hour
+  hand, seven hours apart, as Moscow and New York were in July 1959. The
+  date wheel shows 23. None of this is stated on screen.
 
 ## How this one is judged (read at 72 hours, not on day one)
 
@@ -123,8 +134,12 @@ Without the episode 001 numbers there is nothing to compare against, and
 
 ## Production notes
 
-- 960 frames: roughly 8 hours of rendering on this machine (v3 was about 11).
-- Only one watch is modelled. The Submariner pipeline (case, crown,
-  Cyclops, lighting, sound, composite, QC) carries over; new parts are the
-  24-hour bezel, the 24-hour hand, the dial text and the bracelet if
-  Jubilee is chosen.
+- 960 frames: roughly 8 to 12 hours of rendering on this machine (the
+  macro shots take about a minute a frame at final quality, the wide shots
+  about half that).
+- Only one watch is modelled, from measurements of Rolex's catalogue images
+  (never committed: the repository is public). `tools/` holds the scripts
+  that took the measurements.
+- Text and logo are laid over the rendered frames by `src/text_cards.py`;
+  a second hook line costs a re-composite, not a re-render.
+- Preview stills with the text as the viewer sees it: `previews/`.

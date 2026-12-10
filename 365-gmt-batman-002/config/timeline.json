@@ -1,0 +1,254 @@
+{
+  "title": "365 LUXURY — EPISODE 002 — THE PILOTS' WATCH",
+  "product": "Rolex GMT-Master II, reference 126710BLNR (Oyster bracelet, M126710BLNR-0003)",
+  "frame_indexing": "zero-based; the film is 960 frames and is built to loop (frame 959 leads back into frame 0)",
+  "fps": 60,
+  "total_frames": 960,
+  "duration_seconds": 16.0,
+  "audio": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "samples_per_frame": 800,
+    "total_samples": 768000
+  },
+  "shots": [
+    {
+      "id": 1,
+      "name": "THE QUESTION",
+      "start_frame": 0,
+      "end_frame": 149,
+      "light": "today",
+      "cut_in": "loop from shot 6 (same camera position and light)"
+    },
+    {
+      "id": 2,
+      "name": "1959",
+      "start_frame": 150,
+      "end_frame": 329,
+      "light": "1959",
+      "cut_in": "hard"
+    },
+    {
+      "id": 3,
+      "name": "TWO TIMES",
+      "start_frame": 330,
+      "end_frame": 509,
+      "light": "1959",
+      "cut_in": "hard"
+    },
+    {
+      "id": 4,
+      "name": "THE ANSWER",
+      "start_frame": 510,
+      "end_frame": 689,
+      "light": "1959, then daylight sweeps in",
+      "cut_in": "hard"
+    },
+    {
+      "id": 5,
+      "name": "TODAY",
+      "start_frame": 690,
+      "end_frame": 839,
+      "light": "today",
+      "cut_in": "hard"
+    },
+    {
+      "id": 6,
+      "name": "THE SIGNATURE",
+      "start_frame": 840,
+      "end_frame": 959,
+      "light": "today",
+      "cut_in": "continuous take from shot 5; no picture cut"
+    }
+  ],
+  "watch_state": {
+    "time_at_frame_0": {
+      "hours": 22,
+      "minutes": 10,
+      "seconds": 20.0
+    },
+    "seconds_note": "Chosen so the seconds hand never crosses the 24-hour hand while it is the subject (shots 2 to 4).",
+    "reference_time_offset_hours": -7,
+    "reference_time_note": "Hour, minute and seconds hands show local time, 22:10 (Moscow). The 24-hour hand shows the reference time seven hours behind, 15:10 (New York): the difference between the two cities in July 1959 (UTC+3 and UTC-4).",
+    "date": 23,
+    "seconds_hand": {
+      "beats_per_second": 8,
+      "vibrations_per_hour": 28800,
+      "degrees_per_beat": 0.75,
+      "beat_interval_seconds": 0.125,
+      "beat_interval_frames": 7.5,
+      "beat_interval_samples": 6000,
+      "note": "The hand advances at t = n * 0.125 s (sub-frame keys at n * 7.5 frames). 960 frames = 128 beats exactly, so the tick is continuous across the loop."
+    },
+    "bezel": {
+      "detent_count_assumed": 24,
+      "detent_angle_deg": 15.0,
+      "start_offset_deg_clockwise": 0.0,
+      "turned_frames": [
+        330,
+        689
+      ],
+      "direction": "counterclockwise viewed from the dial side",
+      "note": "In the 1959 section (shots 3 and 4) the bezel is clicked three hours counterclockwise, which brings the 18 and the change from blue to black under the 24-hour hand. In the present-day shots (1, 5, 6) the triangle is at 12 o'clock, so the film loops cleanly."
+    }
+  },
+  "mechanical_events": [
+    {
+      "id": "bezel_1",
+      "kind": "bezel_detent",
+      "shot": 3,
+      "frame": 375,
+      "lead_frames": 12,
+      "settle_frames": 3,
+      "angle_deg": -15.0,
+      "sound_asset": "B_bezel_detent",
+      "variant": 0,
+      "sync": "transient = detent engagement"
+    },
+    {
+      "id": "bezel_2",
+      "kind": "bezel_detent",
+      "shot": 3,
+      "frame": 420,
+      "lead_frames": 12,
+      "settle_frames": 3,
+      "angle_deg": -15.0,
+      "sound_asset": "B_bezel_detent",
+      "variant": 1,
+      "sync": "transient = detent engagement"
+    },
+    {
+      "id": "bezel_3",
+      "kind": "bezel_detent",
+      "shot": 3,
+      "frame": 465,
+      "lead_frames": 12,
+      "settle_frames": 3,
+      "angle_deg": -15.0,
+      "sound_asset": "B_bezel_detent",
+      "variant": 2,
+      "sync": "transient = detent engagement"
+    },
+    {
+      "id": "escapement",
+      "kind": "escapement",
+      "shot_start": 1,
+      "first_beat_index": 0,
+      "last_beat_index": 127,
+      "sound_asset": "F_escapement",
+      "sync": "tick n lands at sample n * 6000 (t = n * 0.125 s), the same instants at which the seconds hand advances",
+      "gain_db_by_shot": {
+        "1": -7.0,
+        "2": -3.0,
+        "3": -3.0,
+        "4": 0.0,
+        "5": -7.0,
+        "6": -9.0
+      },
+      "note": "Ticks run through the whole film. Every cut (frames 150, 330, 510, 690, 840) lands on a beat."
+    }
+  ],
+  "overlays": [],
+  "safe_area_px": {
+    "x_min": 100,
+    "x_max": 900,
+    "y_min": 250,
+    "y_max": 1500
+  },
+  "text_cards": {
+    "note": "On-screen text. Arabic is the main line, English the small line under it. The first card is on screen from frame 0 with no fade-in; the film loops, so the last card is gone before the loop point. The Arabic lines carry no full stops, colons or ellipses: line breaks do that work, and the display typeface has no glyphs for them.",
+    "fade_frames": 8,
+    "cards": [
+      {
+        "id": "hook",
+        "frames": [
+          0,
+          146
+        ],
+        "fade_in": 0,
+        "ar": [
+          "لماذا في هذه الساعة",
+          "عقرب رابع؟"
+        ],
+        "en": "Why does this watch have a fourth hand?"
+      },
+      {
+        "id": "1959",
+        "frames": [
+          152,
+          326
+        ],
+        "ar": [
+          "١٩٥٩",
+          "من نيويورك إلى موسكو، بلا توقف"
+        ],
+        "en": "1959. New York to Moscow. Non-stop.",
+        "ar_scale": [
+          1.5,
+          1.0
+        ]
+      },
+      {
+        "id": "two_times",
+        "frames": [
+          332,
+          506
+        ],
+        "ar": [
+          "الطيار يعيش في وقتين",
+          "وقت بيته، ووقت هبوطه"
+        ],
+        "en": "The pilot lives in two times: home, and where he lands."
+      },
+      {
+        "id": "answer",
+        "frames": [
+          512,
+          602
+        ],
+        "ar": [
+          "لهذا في ساعة الطيارين",
+          "عقرب رابع"
+        ],
+        "en": "That's why the pilots' watch has a fourth hand."
+      },
+      {
+        "id": "one_turn",
+        "frames": [
+          608,
+          686
+        ],
+        "ar": [
+          "دورة واحدة في اليوم"
+        ],
+        "en": "One turn a day."
+      },
+      {
+        "id": "today",
+        "frames": [
+          692,
+          836
+        ],
+        "ar": [
+          "بعد أكثر من ستين سنة",
+          "نفس الفكرة، بالأزرق والأسود"
+        ],
+        "en": "More than sixty years later: same idea, in blue and black."
+      },
+      {
+        "id": "close",
+        "frames": [
+          842,
+          955
+        ],
+        "logo": true,
+        "ar": [
+          "لكل من قلبه في توقيت آخر"
+        ],
+        "en": "For everyone whose heart is in another time zone.",
+        "fade_in": 14,
+        "fade_out": 12
+      }
+    ]
+  }
+}

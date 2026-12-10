@@ -1,0 +1,91 @@
+{
+  "watch": "Rolex GMT-Master II, reference 126710BLNR",
+  "retrieved_utc": "2026-12-10T19:57:46Z",
+  "usage": "Modelling and material reference only. Not used as footage. Not redistributed (git-ignored).",
+  "views": [
+    {
+      "id": "01_front_oyster",
+      "role": "Full watch, upright, Oyster bracelet",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/upright-c/m126710blnr-0003",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 7319794,
+      "sha256": "f0ddb16343f8ef856847e77e34b8fff77e786abd4ecc22705ffa30e853c075be"
+    },
+    {
+      "id": "02_dial",
+      "role": "Dial",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/raw-dial/m126710blnr-0003",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 1662013,
+      "sha256": "804b09279264d874aa8979b86c85c640a2ff84c77882630ae9d973587e33c313"
+    },
+    {
+      "id": "03_bezel",
+      "role": "Cerachrom bezel",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/bezel/m126710blnr-0003",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 4420199,
+      "sha256": "f783edda2d9bfd86e92977ee1e895e2e0cf4fb648a02d39e4e33e123fc9b7202"
+    },
+    {
+      "id": "04_front_oyster_bba",
+      "role": "Full watch, alternate lighting",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/upright-bba/m126710blnr-0003",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 7370741,
+      "sha256": "d4b2eefd4d187211b02361bcbed063d2a17e8b7343e8071f91d7ad32bda269e3"
+    },
+    {
+      "id": "05_luminescence",
+      "role": "Chromalight display",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/luminescence/m126710blnr-0003",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 1129557,
+      "sha256": "c23a0681844e87a3920e98dc8f6512000f8cac7610a0cd158c9164116b777640"
+    },
+    {
+      "id": "06_front_jubilee",
+      "role": "Full watch, upright, Jubilee bracelet",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/upright-c/m126710blnr-0002",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 7258459,
+      "sha256": "dd14133912f52a559756d4391fb18e34c3f8ace5fa05a0c255e861d737e1ac72"
+    },
+    {
+      "id": "07_dial_shadow",
+      "role": "Dial with shadow",
+      "url": "https://media.rolex.com/image/upload/v1/a677b2c664f6/catalogue/2026/raw-dial-with-shadow/m126710blnr-0003",
+      "status": 200,
+      "content_type": "image/png",
+      "width": 3969,
+      "height": 5906,
+      "mode": "RGBA",
+      "bytes": 1505282,
+      "sha256": "aaa7510b7b524e49302b16bedae478f464986c7785edb1f2bdabca61c4f5f2fb"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Official Rolex photographs are copyright Rolex SA: they are modelling
+# references only and are never committed.  Re-create them with
+#   python3 src/download_references.py
+references/rolex_126710blnr/*.png
+references/rolex_126710blnr/*.jpg
+# rendered frames (re-create with src/render.py)
+renders/
+previews/stills/
+*.log
+__pycache__/
+*.pyc
