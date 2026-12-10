@@ -7,7 +7,7 @@ physically meaningful macro depth of field.
 
 The film loops: the last frame of shot 6 leads into the first frame of shot 1
 at one camera position (HOME) and one speed.  The camera turns round under
-the closing card (frame TURN) and is already pushing in when the loop point
+the last line (frame TURN) and is already pushing in when the loop point
 comes, so the very first frame of the film is moving; the slow orbit runs
 through the loop point at a constant rate.
 
@@ -32,9 +32,9 @@ from watch_geometry import DIM, MM
 
 HOME_TARGET = (1.0, 9.5, 0.0)      # the head sits below the middle of the frame; the text band is above it
 HOME_DIST = 286.0
-FAR_DIST = 306.0                   # the farthest point of the closing take
-TURN = 890                         # ... reached on this frame, under the closing card; from here the camera pushes in
-PUSH_RATE = 2.0 * (FAR_DIST - HOME_DIST) / (960 - TURN)     # mm per frame at the loop point and all through shot 1
+PUSH_RATE = 4.0 / 7.0              # mm per frame at the loop point and all through shot 1
+TURN = 840                         # the camera turns round here, as the last line comes up, and pushes in from rest
+FAR_DIST = HOME_DIST + PUSH_RATE * (960 - TURN) / 2.0       # the farthest point of the closing take
 ORBIT_RATE = -0.012                # degrees per frame through the loop point (kept small and on the crown side
                                    # at close range: the Cyclops is a real lens and loses the date off-axis)
 TAKES = [(1, 0, 149), (2, 150, 329), (3, 330, 509), (4, 510, 689), (5, 690, 959)]
