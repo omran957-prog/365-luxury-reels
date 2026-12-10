@@ -1,0 +1,95 @@
+[
+  {
+    "output": "output/365_The_Pilots_Watch_002_Animatic.mp4",
+    "quality": "animatic",
+    "size": [
+      540,
+      960
+    ],
+    "frames_written": 960,
+    "rendered_frames_available": 480,
+    "frames_held_from_previous": 480,
+    "frames_missing_unexpectedly": [],
+    "frames_missing_count": 0,
+    "audio": "output/365_The_Pilots_Watch_002_mix.wav",
+    "hook": "as scripted",
+    "cards": [
+      {
+        "id": "hook",
+        "frames": [
+          0,
+          146
+        ],
+        "arabic_px": 64.0,
+        "english_px": 31.0,
+        "text_bottom_y": 512.3
+      },
+      {
+        "id": "1959",
+        "frames": [
+          152,
+          326
+        ],
+        "arabic_px": 56.0,
+        "english_px": 31.0,
+        "text_bottom_y": 561.3
+      },
+      {
+        "id": "two_times",
+        "frames": [
+          332,
+          506
+        ],
+        "arabic_px": 64.0,
+        "english_px": 31.0,
+        "text_bottom_y": 512.3
+      },
+      {
+        "id": "answer",
+        "frames": [
+          512,
+          602
+        ],
+        "arabic_px": 64.0,
+        "english_px": 31.0,
+        "text_bottom_y": 512.3
+      },
+      {
+        "id": "one_turn",
+        "frames": [
+          608,
+          686
+        ],
+        "arabic_px": 64.0,
+        "english_px": 31.0,
+        "text_bottom_y": 414.3
+      },
+      {
+        "id": "today",
+        "frames": [
+          692,
+          836
+        ],
+        "arabic_px": 64.0,
+        "english_px": 31.0,
+        "text_bottom_y": 512.3
+      },
+      {
+        "id": "close",
+        "frames": [
+          842,
+          955
+        ],
+        "arabic_px": 64.0,
+        "english_px": 31.0,
+        "text_bottom_y": 414.3,
+        "logo_file": "assets/brand/derived/365_Luxury_Logo_white_from_supplied_png.png",
+        "logo_ink_px": [
+          100,
+          180
+        ],
+        "logo_bottom_y": 628.3
+      }
+    ]
+  }
+]
