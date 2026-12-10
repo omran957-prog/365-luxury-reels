@@ -1,70 +1,68 @@
-# 365 LUXURY — EPISODE 002 — Script draft v2
+# 365 LUXURY — EPISODE 002 — Script draft v3: THE PILOTS' WATCH
+
+**Chosen story (owner, 10 Dec 2026):** option 2, the pilots' watch.
+Earlier drafts (v1, v2 "the bezel that kept failing") are in git history.
 
 **Watch:** Rolex GMT-Master II, ref. 126710BLNR (blue and black Cerachrom bezel).
-**Working title:** THE BEZEL THAT KEPT FAILING
 **Length:** about 22 s, 1080 × 1920, 60 fps. All picture rendered in code.
-"Batman" is a collector nickname and a DC Comics trademark: see line 7.
+**Language:** not decided. Arabic and English lines are both given.
 
 ## The story in one sentence
 
-For 58 years, every material Rolex used for the GMT's two-colour bezel failed
-in a different way, until in 2013 it fired a single piece of ceramic and
-changed the colour of half of it in the kiln.
+In 1959 a pilot flew non-stop from New York to Moscow with a watch built
+for people who live in two times at once; more than sixty years later the
+same idea is still on the wrist, in two new colours.
 
-## Why this story and not a list of facts
+## Picture concept
 
-It has a want (pilots need day and night at a glance), three failures
-(it cracked, it faded, it lost its colours) and a payoff (one piece, two
-colours). The picture can tell it in one continuous shot: the same bezel
-changes material on screen. Each failure is something a viewer can see.
+Only the modern watch is rendered, never a vintage model. For the 1959 part
+the camera stays in extreme macro (the 24-hour hand, the bezel numerals)
+under warm amber light, like a cockpit at night, so the viewer reads
+"instrument" rather than a specific watch. At line 6 the light turns clean
+and cool and the full 126710BLNR is revealed. A slow light sweep across the
+dial stands in for night turning into day.
 
 ## Script
 
-Every line works as a voiceover or as on-screen text (about 2.5 words a second).
+| # | Time | Picture | عربي | English |
+|---|------|---------|------|---------|
+| 1 | 0.0–3.5 s | Darkness. Amber light finds the tip of the 24-hour hand. | **يوليو ١٩٥٩. أول رحلة بدون توقف من نيويورك إلى موسكو.** | **July 1959. The first non-stop flight from New York to Moscow.** |
+| 2 | 3.5–6.5 s | Macro: the hand moves past the 24-hour scale. | **الطيار كان يعيش في وقتين.** | **The pilot lived in two times.** |
+| 3 | 6.5–10.0 s | The bezel turns, clicking, in amber light. | **وقت بيته… ووقت المدينة اللي ينزل فيها.** | **Home time. And the time where he lands.** |
+| 4 | 10.0–13.0 s | Rack focus from bezel to dial. | **على معصمه ساعة صُنعت لهذا بالضبط.** | **On his wrist, a watch made for exactly that.** |
+| 5 | 13.0–16.0 s | A light sweep crosses the bezel: one half lit, one half in shadow. | **عقرب إضافي. وبيزل بلونين: نهار وليل.** | **One extra hand. A bezel in two colours: day and night.** |
+| 6 | 16.0–19.5 s | Light turns cool and clean. Pull back: the full watch on the Jubilee bracelet. | **بعد أكثر من ستين سنة… نفس الفكرة، بلونين جديدين.** | **Sixty years later, the same idea. Two new colours.** |
+| 7 | 19.5–21.5 s | The watch holds still; the bezel catches one last light. | **لكل من يعيش بين وقتين.** | **For everyone who lives between two times.** |
+| 8 | 21.5–23.0 s | Light falls away; 365 Luxury logo. | *(الشعار فقط)* | *(logo only)* |
 
-| # | Time | Picture | Line |
-|---|------|---------|------|
-| 1 | 0.0–3.0 s | Black. A two-colour bezel turns into the light, red over blue. | **1955. Pilots needed two time zones at once.** |
-| 2 | 3.0–6.0 s | The bezel settles; the light splits it: one half day, one half night. | **Rolex split the bezel: day and night.** |
-| 3 | 6.0–9.0 s | Macro: a hairline crack runs across the plastic insert. | **The first ones cracked.** |
-| 4 | 9.0–12.0 s | The insert turns to aluminium; the red bleaches to pink as if years of sun pass in seconds. | **The next ones faded in the sun.** |
-| 5 | 12.0–15.0 s | The insert turns to glossy black ceramic. One colour. The split is gone. | **Ceramic never faded. But it came in one colour.** |
-| 6 | 15.0–19.0 s | Heat glow sweeps across half the ring; when it cools, that half is blue. | **In 2013, Rolex fired one piece of ceramic, and turned half of it blue.** |
-| 7 | 19.0–21.5 s | Pull back to the whole watch on the Jubilee bracelet. | **Collectors gave it a name.** |
-| 8 | 21.5–23.0 s | Light falls away; 365 Luxury logo. | *(logo only)* |
+Line 7 is the point of the film: it turns a 1959 pilot story into the
+viewer's own life (family abroad, business in another time zone, frequent
+travel).
 
-Line 7 leaves the nickname to the comments; "Batman" goes in the caption and
-hashtags. If the owner wants the name said on screen, line 7 becomes
-**"Collectors call it the Batman."**, a legal judgement for the owner.
+The nickname "Batman" (a DC Comics trademark) stays in the caption and
+hashtags, not on screen.
 
 ## Facts behind each line
 
 | Line | Claim | Status | Source |
 |------|-------|--------|--------|
-| 1 | GMT-Master launched 1955 as a navigation aid for airline pilots; official watch of Pan Am among others | Rolex's own account | [Rolex: GMT-Master II, witnesses to history](https://www.rolex.com/en-us/watches/gmt-master-ii/witnesses-to-history), [Rolex history 1953–1967](https://www.rolex.com/en-us/about-rolex/history/1953-1967) |
-| 2 | Original insert split red (day) and blue (night) | Rolex's own account | [Rolex: Cerachrom bezels](https://www.rolex.com/en-us/watchmaking/features/bezels/cerachrom) |
-| 3 | First inserts were plastic, prone to cracking, with radium numerals; replaced with metal from 1956 | Collector and dealer sources agree; Rolex says the first insert was Plexiglas, collectors say Bakelite. The script says neither. | [Bob's Watches: ref. 6542](https://www.bobswatches.com/rolex-blog/watch-review/everyone-remembers-the-first-the-rolex-gmt-master-reference-6542.html), [Fratello: 6542](https://www.fratellowatches.com/rolex-gmt-master-6542-worlds-most-infamous-watch-1959-1960/) |
-| 4 | Aluminium inserts faded in sunlight; faded "fuchsia" Pepsi inserts now sell at a premium (a Phillips ref. 1675 fuchsia made $40,640 against a $12–24k estimate) | Auction record plus dealer sources | [Sotheby's lot](https://www.sothebys.com/buy/a9fa7401-2c99-4ca0-a70d-378013288007/lots/07973d34-abd0-4bae-810e-613ee4a4c085), [Phillips lot](https://phillips.com/detail/rolex/178896), [Bob's Watches: desirable imperfections](https://www.bobswatches.com/rolex-blog/editorial/desirable-imperfections.html) |
-| 5 | First Cerachrom GMT bezel (2005) was black only | Several secondary sources | [Wikipedia: Rolex GMT Master II](https://www.wikipedia.com/wiki/Rolex_GMT), [Sotheby's: the Pepsi references](https://www.sothebys.com/en/articles/the-rolex-gmt-pepsi-the-key-references) |
-| 6 | 2013: first two-colour Cerachrom bezel, blue and black, one piece ("bicolour yet monobloc"), made by a Rolex-patented impregnation process | Rolex's own account | [Rolex: Cerachrom bezels](https://www.rolex.com/watchmaking/features/bezels/cerachrom) |
-| 6 | How: the whole insert is coloured, half is impregnated with a compound, and the colour of that half changes during sintering above 1,600 °C | Secondary source; Rolex has not published the chemistry. "Turned half of it blue" assumes blue is the treated half, **not confirmed**. Safe fallback line: "changed the colour of half of it in the kiln." | [Senatus: Cerachrom](https://h.senatus.net/article/cerachrom-rolex), [The Peak](https://www.thepeakmagazine.com.sg/watch-jewellery/what-exactly-is-cerachrom-and-why-is-it-found-in-rolex-watches) |
-| 7 | Ref. 126710BLNR on Jubilee from 2019 | Several sources | [Monochrome: 126710BLNR](https://monochrome-watches.com/hands-on-review-rolex-gmt-master-ii-126710blnr-batman-jubilee-price/), [Chronext: Baselworld 2019](https://chronext.com/journal/news/baselworld-2019-the-rolex-blnr-is-relaunched) |
+| 1 | July 1959: first non-stop Pan Am flight New York to Moscow, a Boeing 707 carrying journalists covering Vice President Nixon's visit; Captain C. N. Warren used his GMT-Master to navigate | **Rolex's own account only.** No independent confirmation found yet. Check an aviation-history source before rendering. | [Rolex: New York–Moscow flight](https://www.rolex.com/oyster-story/living-laboratory/new-york-moscow-flight), [Rolex: witnesses to history](https://www.rolex.com/en-ca/watches/gmt-master-ii/witnesses-to-history) |
+| 2–4 | The GMT-Master (1955) was made for airline pilots to read two time zones at once; Pan Am pilots wore it | Rolex plus several secondary sources. Whether Pan Am *asked* Rolex for it is widely told but disputed, so the script does not say it. | [Rolex: time zone to time zone](https://www.rolex.com/en-us/watches/gmt-master-ii/time-zone-to-time-zone), [Sotheby's: history of the GMT](https://www.sothebys.com/en/articles/g-o-a-t-the-rolex-gmt-master), [Oracle of Time: the missing pages](https://oracleoftime.com/history-of-pilots-watch-gmts/) |
+| 5 | A 24-hour hand plus a two-colour 24-hour bezel, one half for day and one for night | Rolex | [Rolex: Cerachrom bezels](https://www.rolex.com/en-us/watchmaking/features/bezels/cerachrom) |
+| 6 | 126710BLNR: blue and black Cerachrom 24-hour bezel; on Jubilee from 2019 | Rolex product page plus secondary sources | [Rolex: m126710blnr](https://www.rolex.com/en/watches/gmt-master-ii/m126710blnr-0002), [Monochrome](https://monochrome-watches.com/hands-on-review-rolex-gmt-master-ii-126710blnr-batman-jubilee-price/) |
 
-## Claims deliberately left out
+## Still to confirm before modelling
 
-- **"Rolex said it was impossible."** Repeated by dealer blogs, but no primary
-  Rolex quote was found. Using it invites a collector to ask for the source.
-- **Pan Am "asked" Rolex for the watch.** Widely told, but Rolex itself only
-  says Pan Am was among the airlines that adopted it.
-- **The radium recall.** One source mentions a lawsuit and recall; not
-  confirmed, and a health scare is the wrong note for a retailer's ad.
+- Which half of the 126710BLNR bezel is blue (night?) and which is black:
+  measured from the official images, not assumed.
+- The 1959 flight from a source other than Rolex. If it cannot be
+  confirmed, line 1 becomes **"1955. Pilots crossing oceans."** and the
+  rest stands.
 
 ## Production notes
 
-- Lines 3–5 need three historical inserts modelled and rendered (cracked
-  plastic red/blue, faded aluminium, black ceramic). They are stylised
-  depictions of the materials, not replicas of specific vintage references.
-- Which half of the 126710BLNR bezel is blue must be measured from the
-  official images before modelling.
-- At 23 s the full render is about 1,380 frames: roughly 11 hours on this
-  machine's 4 CPU cores.
+- Cheaper than v2: only one watch is modelled (the 126710BLNR). The
+  Submariner pipeline (case, crown, Cyclops, bracelet, lighting, sound,
+  QC) carries over; new parts are the 24-hour bezel, the GMT hand, the dial
+  and the Jubilee bracelet.
+- About 1,380 frames: roughly 11 hours of rendering on this machine.
