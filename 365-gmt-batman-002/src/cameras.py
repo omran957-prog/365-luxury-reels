@@ -6,8 +6,12 @@ side, portrait); the model is true scale, so focal lengths and f-numbers give
 physically meaningful macro depth of field.
 
 The film loops: the last frame of shot 6 and the first frame of shot 1 share
-one camera position (HOME).  The dolly is at rest there, and the slow orbit
+one camera position (HOME).  The dolly comes to rest there, and the slow orbit
 runs through the loop point at a constant rate, so the picture never freezes.
+
+Every shot is moving on its first frame.  The macro shots slide along the
+bezel and close in by about a quarter of their distance; with less than
+that they played as stills (measured on the first motion preview).
 
 In the macro shots (2, 3, 4) the frame is turned so that "up" is the
 direction in which the 24-hour hand points: the hand rises through the frame,
@@ -116,7 +120,8 @@ def shot_camera(tl: dict, shot_id: int, frame: float) -> dict:
     # The whole bezel is in view under the text band from the first frame (the line on screen is about its two
     # colours), and the camera is already moving when the cut lands.
     t = frame - 690
-    p = 1.0 - (1.0 - min(1.0, t / 236.0)) ** 3         # fastest at the cut, at rest from frame 926
+    p = _ease_out(t / 270.0)                           # fastest at the cut, still easing through the closing card,
+                                                       # at rest exactly at the loop point, where shot 1 starts from rest
     target = _lerp((0.4, 6.4, 0.0), HOME_TARGET, p)
     dist = 214.0 + (HOME_DIST - 214.0) * p
     d = _sph(-ORBIT_RATE * (960 - frame), 2.0)         # reaches 0 at the loop point, where shot 1 carries on
