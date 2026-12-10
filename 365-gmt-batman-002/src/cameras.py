@@ -51,6 +51,13 @@ def _lerp(a, b, t):
     return tuple(x + (y - x) * t for x, y in zip(a, b))
 
 
+def _ease_out(u):
+    """Fastest at the start of the shot, at rest at its end: the picture is already moving when the cut
+    lands, and it settles on the subject."""
+    u = min(1.0, max(0.0, u))
+    return 1.0 - (1.0 - u) ** 2
+
+
 def look_at(loc, target, up):
     f = (Vector(target) - Vector(loc)).normalized()
     r = f.cross(Vector(up)).normalized()
@@ -91,23 +98,27 @@ def shot_camera(tl: dict, shot_id: int, frame: float) -> dict:
         return dict(loc=loc, target=target, up=(0, 1, 0), lens=100.0, fstop=11.0, focus=(0.0, 0.0, 1.0))
     if shot_id == 2:                                   # 1959: the arrow head under the bezel scale, rack focus
         u = (frame - 150) / 179.0
-        loc, target, up = _macro(g, g - 1.5 + 3.0 * u, 54.0, 80.0 - 7.0 * mech.smoothstep(u), 13.6)
+        e = _ease_out(u)                               # moving at the cut, settling on the hand
+        loc, target, up = _macro(g, g - 4.0 + 5.0 * e, 54.0, 96.0 - 24.0 * e, 13.6, shift=5.0 * (1.0 - e))
         w = mech.smootherstep((frame - 205) / 60.0)
         focus = _lerp(_radial(g, 17.1, 3.3), _radial(g, 11.4, tip_z), w)
         return dict(loc=loc, target=target, up=up, lens=100.0, fstop=10.0, focus=focus)
     if shot_id == 3:                                   # TWO TIMES: the bezel is turned three hours under the hand
         u = (frame - 330) / 179.0
-        loc, target, up = _macro(g, g + 7.0 - 5.0 * u, 66.0, 122.0 - 8.0 * u, 13.0, shift=1.2)
+        loc, target, up = _macro(g, g + 9.0 - 8.0 * u, 66.0, 132.0 - 32.0 * u, 13.0, shift=2.6 - 2.0 * u)
         return dict(loc=loc, target=target, up=up, lens=100.0, fstop=14.0, focus=_radial(g, 16.6, 3.2))
     if shot_id == 4:                                   # THE ANSWER: the hand at the change from blue to black
         u = (frame - 510) / 179.0
-        loc, target, up = _macro(g, g - 4.0 + 2.5 * u, 48.0, 66.0 - 5.0 * mech.smoothstep(u), 14.6, shift=-0.8 + 1.2 * u)
+        e = _ease_out(u)
+        loc, target, up = _macro(g, g - 6.0 + 7.0 * e, 48.0, 76.0 - 18.0 * e, 14.6, shift=-2.2 + 2.6 * e)
         return dict(loc=loc, target=target, up=up, lens=100.0, fstop=16.0, focus=_radial(g, 13.8, 2.1))
     # shots 5 and 6: one continuous take, pulling back to HOME
+    # The whole bezel is in view under the text band from the first frame (the line on screen is about its two
+    # colours), and the camera is already moving when the cut lands.
     t = frame - 690
-    p = mech.smootherstep(t / 236.0)                   # at rest from frame 926
-    target = _lerp((-3.2, -2.6, 0.0), HOME_TARGET, p)
-    dist = 150.0 + (HOME_DIST - 150.0) * p
+    p = 1.0 - (1.0 - min(1.0, t / 236.0)) ** 3         # fastest at the cut, at rest from frame 926
+    target = _lerp((0.4, 6.4, 0.0), HOME_TARGET, p)
+    dist = 214.0 + (HOME_DIST - 214.0) * p
     d = _sph(-ORBIT_RATE * (960 - frame), 2.0)         # reaches 0 at the loop point, where shot 1 carries on
     loc = tuple(tg + dist * c for tg, c in zip(target, d))
     return dict(loc=loc, target=target, up=(0, 1, 0), lens=100.0, fstop=11.0, focus=(0.0, 0.0, 1.0))

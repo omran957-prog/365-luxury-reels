@@ -204,30 +204,34 @@
         "id": "answer",
         "frames": [
           512,
-          602
+          611
         ],
         "ar": [
           "لهذا في ساعة الطيارين",
           "عقرب رابع"
         ],
-        "en": "That's why the pilots' watch has a fourth hand."
+        "en": "That's why the pilots' watch has a fourth hand.",
+        "fade_in": 5,
+        "fade_out": 5
       },
       {
         "id": "one_turn",
         "frames": [
-          608,
-          686
+          614,
+          687
         ],
         "ar": [
           "دورة واحدة في اليوم"
         ],
-        "en": "One turn a day."
+        "en": "One turn a day.",
+        "fade_in": 5,
+        "fade_out": 5
       },
       {
         "id": "today",
         "frames": [
           692,
-          836
+          846
         ],
         "ar": [
           "بعد أكثر من ستين سنة",
@@ -238,7 +242,7 @@
       {
         "id": "close",
         "frames": [
-          842,
+          850,
           955
         ],
         "logo": true,
@@ -246,7 +250,7 @@
           "لكل من قلبه في توقيت آخر"
         ],
         "en": "For everyone whose heart is in another time zone.",
-        "fade_in": 14,
+        "fade_in": 12,
         "fade_out": 12
       }
     ],

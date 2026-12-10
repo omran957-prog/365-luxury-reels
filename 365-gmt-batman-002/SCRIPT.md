@@ -34,10 +34,10 @@ viewer reads "instrument", not a specific vintage model.
 | # | Time | Frames | Picture | عربي | English |
 |---|------|--------|---------|------|---------|
 | 1 | 0.0–2.5 s | 0–149 | **No fade-in.** The full dial is lit at frame 0; slow push towards the blue 24-hour hand. | **لماذا في هذه الساعة** / **عقرب رابع؟** | **Why does this watch have a fourth hand?** |
-| 2 | 2.5–5.5 s | 150–329 | Light turns amber. Macro: the 24-hour hand against the bezel numerals. | **١٩٥٩** / **من نيويورك إلى موسكو، بلا توقف** | **1959. New York to Moscow. Non-stop.** |
-| 3 | 5.5–8.5 s | 330–509 | The bezel turns three clicks under the hand; the black half arrives. | **الطيار يعيش في وقتين** / **وقت بيته، ووقت هبوطه** | **The pilot lives in two times: home, and where he lands.** |
-| 4 | 8.5–11.5 s | 510–689 | Closer still: the hand rests exactly where blue meets black; the amber gives way to daylight. Two text cards. | **لهذا في ساعة الطيارين** / **عقرب رابع** ثم **دورة واحدة في اليوم** | **That's why the pilots' watch has a fourth hand.** then **One turn a day.** |
-| 5 | 11.5–14.0 s | 690–839 | Light turns cool and clean. Pull back: the whole watch. | **بعد أكثر من ستين سنة** / **نفس الفكرة، بالأزرق والأسود** | **More than sixty years later: same idea, in blue and black.** |
+| 2 | 2.5–5.5 s | 150–329 | Light turns amber. Macro: the camera slides along the bezel numerals and closes in on the 24-hour hand; focus moves from the scale to the hand. | **١٩٥٩** / **من نيويورك إلى موسكو، بلا توقف** | **1959. New York to Moscow. Non-stop.** |
+| 3 | 5.5–8.5 s | 330–509 | The camera closes in while the bezel turns three clicks under the hand; the black half arrives. | **الطيار يعيش في وقتين** / **وقت بيته، ووقت هبوطه** | **The pilot lives in two times: home, and where he lands.** |
+| 4 | 8.5–11.5 s | 510–689 | Closer still, the camera still moving in: the hand rests exactly where blue meets black; the amber gives way to daylight. Two text cards. | **لهذا في ساعة الطيارين** / **عقرب رابع** ثم **دورة واحدة في اليوم** | **That's why the pilots' watch has a fourth hand.** then **One turn a day.** |
+| 5 | 11.5–14.0 s | 690–839 | Light turns cool and clean. The whole bezel, both colours, in view from the first frame; the camera pulls back. | **بعد أكثر من ستين سنة** / **نفس الفكرة، بالأزرق والأسود** | **More than sixty years later: same idea, in blue and black.** |
 | 6 | 14.0–16.0 s | 840–959 | The camera settles back to the opening framing. 365 Luxury logo fades in under the line. | **لكل من قلبه في توقيت آخر** | **For everyone whose heart is in another time zone.** |
 
 A slash marks the line break on screen. The Arabic lines carry no full
@@ -143,3 +143,10 @@ Without the episode 001 numbers there is nothing to compare against, and
 - Text and logo are laid over the rendered frames by `src/text_cards.py`;
   a second hook line costs a re-composite, not a re-render.
 - Preview stills with the text as the viewer sees it: `previews/`.
+- Every shot moves from its first frame. The first motion preview showed the
+  three macro shots almost still (mean change between rendered frames under
+  1/255, against 6 to 10 in the wide shots); they now slide and close in by
+  about a quarter, fastest at the cut and at rest at the end of the shot.
+- Reading speed: at full strength no card asks for more than about 20
+  Arabic characters a second (`config/timeline.json`, `text_cards`). The
+  line of beat 5 stays up a little past frame 840 for that reason.

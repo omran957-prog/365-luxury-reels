@@ -13,7 +13,7 @@ each choice are in [SCRIPT.md](SCRIPT.md).
 |------|-------|
 | 1. Script (v4) | Written; waiting for the owner's confirmation |
 | 2. Watch model, six shots, lighting, on-screen text | Built; preview stills in `previews/` |
-| 3. Motion preview (low resolution, with text and sound) | Rendering |
+| 3. Motion preview (low resolution, with text and sound) | `output/365_The_Pilots_Watch_002_Animatic.mp4`; waiting for the owner's verdict |
 | 4. Sound (128 ticks, three bezel clicks, procedural) and compositor | Built: `src/sound.py`, `src/composite.py` |
 | 5. Full render, final composite, quality control | Not started; waits for the owner's go-ahead |
 
