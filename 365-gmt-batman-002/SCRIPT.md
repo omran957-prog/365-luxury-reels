@@ -1,44 +1,93 @@
-# 365 LUXURY — EPISODE 002 — Script draft v3: THE PILOTS' WATCH
+# 365 LUXURY — EPISODE 002 — Script v4: THE PILOTS' WATCH (built for the feed)
 
-**Chosen story (owner, 10 Dec 2026):** option 2, the pilots' watch.
-Earlier drafts (v1, v2 "the bezel that kept failing") are in git history.
-
+**Story:** option 2, the pilots' watch (owner's choice, 10 Dec 2026).
 **Watch:** Rolex GMT-Master II, ref. 126710BLNR (blue and black Cerachrom bezel).
-**Length:** about 22 s, 1080 × 1920, 60 fps. All picture rendered in code.
-**Language:** not decided. Arabic and English lines are both given.
+**Format:** 1080 × 1920, 60 fps, **16.0 s / 960 frames**, all picture rendered in code.
+Earlier drafts (v1 to v3) are in git history.
 
-## The story in one sentence
+## What changed from v3, and why
 
-In 1959 a pilot flew non-stop from New York to Moscow with a watch built
-for people who live in two times at once; more than sixty years later the
-same idea is still on the wrist, in two new colours.
+Instagram's head has named three signals that rank a reel: watch time
+first, sends per reach (the one most tied to reaching people who do not
+follow you), then likes per reach. Insights now show a skip rate (who
+swiped away in the first 3 seconds) and a retention chart. v4 is v3
+rebuilt around those four things. These are bets to be measured, not
+guarantees.
 
-## Picture concept
-
-Only the modern watch is rendered, never a vintage model. For the 1959 part
-the camera stays in extreme macro (the 24-hour hand, the bezel numerals)
-under warm amber light, like a cockpit at night, so the viewer reads
-"instrument" rather than a specific watch. At line 6 the light turns clean
-and cool and the full 126710BLNR is revealed. A slow light sweep across the
-dial stands in for night turning into day.
+| | v3 | v4 | Aimed at |
+|---|---|---|---|
+| First frame | Darkness, then a date | The lit watch and a question, on screen from frame 0 | Skip rate |
+| First line | "July 1959. The first non-stop flight…" | "Why does this watch have a fourth hand?" | Skip rate, watch time (the answer only arrives at 8.5 s) |
+| Length | about 23 s, 8 beats | 16 s, 6 beats | Completion and replays |
+| Ending | 1.5 s of logo alone | Logo arrives with the last line while the watch still moves | A logo-only card is a cue to swipe |
+| Last frame | Fade to dark | Same camera position and light as frame 0 | Seamless loop; replays count as views and watch time |
+| Last line | "For everyone who lives between two times." | "For everyone whose heart is in another time zone." | Sends: a line someone forwards to one specific person |
+| Text | Not specified | One short card per beat, large, readable with sound off | Watch time with sound off |
 
 ## Script
 
-| # | Time | Picture | عربي | English |
-|---|------|---------|------|---------|
-| 1 | 0.0–3.5 s | Darkness. Amber light finds the tip of the 24-hour hand. | **يوليو ١٩٥٩. أول رحلة بدون توقف من نيويورك إلى موسكو.** | **July 1959. The first non-stop flight from New York to Moscow.** |
-| 2 | 3.5–6.5 s | Macro: the hand moves past the 24-hour scale. | **الطيار كان يعيش في وقتين.** | **The pilot lived in two times.** |
-| 3 | 6.5–10.0 s | The bezel turns, clicking, in amber light. | **وقت بيته… ووقت المدينة اللي ينزل فيها.** | **Home time. And the time where he lands.** |
-| 4 | 10.0–13.0 s | Rack focus from bezel to dial. | **على معصمه ساعة صُنعت لهذا بالضبط.** | **On his wrist, a watch made for exactly that.** |
-| 5 | 13.0–16.0 s | A light sweep crosses the bezel: one half lit, one half in shadow. | **عقرب إضافي. وبيزل بلونين: نهار وليل.** | **One extra hand. A bezel in two colours: day and night.** |
-| 6 | 16.0–19.5 s | Light turns cool and clean. Pull back: the full watch on the Jubilee bracelet. | **بعد أكثر من ستين سنة… نفس الفكرة، بلونين جديدين.** | **Sixty years later, the same idea. Two new colours.** |
-| 7 | 19.5–21.5 s | The watch holds still; the bezel catches one last light. | **لكل من يعيش بين وقتين.** | **For everyone who lives between two times.** |
-| 8 | 21.5–23.0 s | Light falls away; 365 Luxury logo. | *(الشعار فقط)* | *(logo only)* |
+Beats 1, 5 and 6 are in clean, cool light (today). Beats 2 to 4 are in
+warm amber light, like a cockpit at night (1959). Only the modern watch is
+ever shown; in the amber section the camera stays in extreme macro so the
+viewer reads "instrument", not a specific vintage model.
 
-Line 7 is the point of the film: it turns a 1959 pilot story into the
-viewer's own life (family abroad, business in another time zone, frequent
-travel).
+| # | Time | Frames | Picture | عربي | English |
+|---|------|--------|---------|------|---------|
+| 1 | 0.0–2.5 s | 0–149 | **No fade-in.** The full dial is lit at frame 0; slow push towards the blue 24-hour hand. | **لماذا في هذه الساعة عقرب رابع؟** | **Why does this watch have a fourth hand?** |
+| 2 | 2.5–5.5 s | 150–329 | Light turns amber. Macro: the 24-hour hand against the bezel numerals. | **١٩٥٩. من نيويورك إلى موسكو… بلا توقف.** | **1959. New York to Moscow. Non-stop.** |
+| 3 | 5.5–8.5 s | 330–509 | The bezel turns, click by click. | **الطيار يعيش في وقتين: وقت بيته، ووقت هبوطه.** | **The pilot lives in two times: home, and where he lands.** |
+| 4 | 8.5–11.5 s | 510–689 | A light sweep crosses the bezel, one half lit, one in shadow; the 24-hour hand catches it. Two text cards. | **لهذا في ساعة الطيارين عقرب رابع.** ثم **دورة واحدة في اليوم.** | **That's why the pilots' watch has a fourth hand.** then **One turn a day.** |
+| 5 | 11.5–14.0 s | 690–839 | Light turns cool and clean. Pull back: the whole watch. | **بعد أكثر من ستين سنة: نفس الفكرة، بالأزرق والأسود.** | **More than sixty years later: same idea, in blue and black.** |
+| 6 | 14.0–16.0 s | 840–959 | The camera settles back to the opening framing. 365 Luxury logo fades in under the line. | **لكل من قلبه في توقيت آخر.** | **For everyone whose heart is in another time zone.** |
 
+Every cut lands on an escapement beat (7.5 frames per beat) and the film
+is exactly 128 beats long, so the tick carries across the loop without a
+stumble.
+
+### Sound
+
+The mechanical sound stays, as the signature of the series: the tick
+throughout and the bezel clicks in beat 3. Procedural, as in episode 001,
+and described as such. No music.
+
+### Format (my default until the owner says otherwise)
+
+Arabic text large on screen, a small English line beneath it, mechanical
+sound only, no voice. This costs no credits and works with sound off. The
+beat lengths leave room for a voice to be laid in later (the owner's own
+voice, or a generated one, which needs approval before any credits are
+spent).
+
+### Hook test
+
+The picture is identical for any opening line, so a second hook costs a
+re-composite, not a re-render. Alternative hook B: **"هذه الساعة صُنعت لمن
+يعيش في وقتين." / "This watch was made for people who live in two
+times."** If the account has Trial Reels, post A and B as trials to
+non-followers and keep the one with the lower skip rate. Eligibility for
+Trial Reels is not confirmed for this account; check for the "Trial"
+toggle on the share screen.
+
+## Caption (draft)
+
+> **أرسلها لمن يعيش في توقيت غير توقيتك.**
+> يوليو ١٩٥٩: طائرة بوينغ ٧٠٧ تحمل الصحفيين من نيويورك إلى موسكو بلا
+> توقف، في زمن قياسي. بحسب رواية رولكس كان قائدها يلبس GMT-Master، الساعة
+> التي صُنعت للطيارين عام ١٩٥٥ لقراءة توقيتين معاً. اليوم نفس الفكرة في
+> GMT-Master II 126710BLNR، التي يسمّيها الهواة «باتمان».
+> 365 Luxury متجر مستقل وغير تابع لرولكس.
+>
+> **Send this to the one who lives in another time zone.**
+> July 1959: a Boeing 707 carries the press from New York to Moscow
+> non-stop, in record time. As Rolex tells it, the captain wore a
+> GMT-Master, the watch made for pilots in 1955 to read two time zones at
+> once. Today the same idea lives in the GMT-Master II 126710BLNR, which
+> collectors call the "Batman".
+> 365 Luxury is an independent retailer, not affiliated with Rolex.
+
+Hashtags, five at most: `#Rolex #GMTMasterII #RolexBatman #126710BLNR`
+plus one for the city the shop sells in.
+Cover frame: the whole watch from beat 5 with the hook line.
 The nickname "Batman" (a DC Comics trademark) stays in the caption and
 hashtags, not on screen.
 
@@ -46,23 +95,36 @@ hashtags, not on screen.
 
 | Line | Claim | Status | Source |
 |------|-------|--------|--------|
-| 1 | July 1959: first non-stop Pan Am flight New York to Moscow, a Boeing 707 carrying journalists covering Vice President Nixon's visit; Captain C. N. Warren used his GMT-Master to navigate | **Rolex's own account only.** No independent confirmation found yet. Check an aviation-history source before rendering. | [Rolex: New York–Moscow flight](https://www.rolex.com/oyster-story/living-laboratory/new-york-moscow-flight), [Rolex: witnesses to history](https://www.rolex.com/en-ca/watches/gmt-master-ii/witnesses-to-history) |
-| 2–4 | The GMT-Master (1955) was made for airline pilots to read two time zones at once; Pan Am pilots wore it | Rolex plus several secondary sources. Whether Pan Am *asked* Rolex for it is widely told but disputed, so the script does not say it. | [Rolex: time zone to time zone](https://www.rolex.com/en-us/watches/gmt-master-ii/time-zone-to-time-zone), [Sotheby's: history of the GMT](https://www.sothebys.com/en/articles/g-o-a-t-the-rolex-gmt-master), [Oracle of Time: the missing pages](https://oracleoftime.com/history-of-pilots-watch-gmts/) |
-| 5 | A 24-hour hand plus a two-colour 24-hour bezel, one half for day and one for night | Rolex | [Rolex: Cerachrom bezels](https://www.rolex.com/en-us/watchmaking/features/bezels/cerachrom) |
-| 6 | 126710BLNR: blue and black Cerachrom 24-hour bezel; on Jubilee from 2019 | Rolex product page plus secondary sources | [Rolex: m126710blnr](https://www.rolex.com/en/watches/gmt-master-ii/m126710blnr-0002), [Monochrome](https://monochrome-watches.com/hands-on-review-rolex-gmt-master-ii-126710blnr-batman-jubilee-price/) |
+| 1, 4 | The watch has a fourth hand (24-hour hand) that turns once a day and is read against the 24-hour bezel | Rolex | [Rolex: time zone to time zone](https://www.rolex.com/en-us/watches/gmt-master-ii/time-zone-to-time-zone) |
+| 2 | July 1959: a record-setting non-stop Boeing 707 flight from New York to Moscow carrying U.S. newsmen ahead of Vice President Nixon | **Confirmed outside Rolex** by a 1959 TIME report (56 newsmen, about 8 h 45 min, non-stop). The script therefore says "non-stop", not "first". | [TIME, 1959: Better to See Once](https://content.time.com/time/subscriber/printout/0,8816,825793,00.html) |
+| 2 (caption) | The flight was Pan Am's and Captain C. N. Warren used his GMT-Master as a navigation aid | **Rolex's account only.** Not found in an independent source, so it appears only in the caption and is attributed to Rolex. | [Rolex: New York–Moscow flight](https://www.rolex.com/oyster-story/living-laboratory/new-york-moscow-flight) |
+| 3, 4 | The GMT-Master (1955) was made for airline pilots to read two time zones at once | Rolex plus secondary sources. Whether Pan Am *asked* Rolex for it is disputed, so nothing here says so. | [Sotheby's: history of the GMT](https://www.sothebys.com/en/articles/g-o-a-t-the-rolex-gmt-master), [Oracle of Time](https://oracleoftime.com/history-of-pilots-watch-gmts/) |
+| 5 | 126710BLNR: blue and black Cerachrom 24-hour bezel; "more than sixty years" is 1959 to today | Rolex product page | [Rolex: m126710blnr](https://www.rolex.com/en/watches/gmt-master-ii/m126710blnr-0002) |
 
 ## Still to confirm before modelling
 
-- Which half of the 126710BLNR bezel is blue (night?) and which is black:
-  measured from the official images, not assumed.
-- The 1959 flight from a source other than Rolex. If it cannot be
-  confirmed, line 1 becomes **"1955. Pilots crossing oceans."** and the
-  rest stands.
+- Which half of the bezel is blue and which is black: to be measured from
+  the official images when the references are pulled. A web search did not
+  settle it and rolex.com refused an automated page fetch.
+- Jubilee or Oyster bracelet (both exist for this reference).
+
+## How this one is judged (read at 72 hours, not on day one)
+
+| Number in Insights | What it tests | Episode 001 baseline |
+|---|---|---|
+| Skip rate | The hook (beat 1) | not yet supplied |
+| Retention chart: where the curve drops | Which beat loses people | not yet supplied |
+| Sends | The last line and the caption | not yet supplied |
+| Share of views from non-followers | Whether it travelled | not yet supplied |
+| Messages asking about a watch | Whether any of it sells | not yet supplied |
+
+Without the episode 001 numbers there is nothing to compare against, and
+"better" cannot be told from "different".
 
 ## Production notes
 
-- Cheaper than v2: only one watch is modelled (the 126710BLNR). The
-  Submariner pipeline (case, crown, Cyclops, bracelet, lighting, sound,
-  QC) carries over; new parts are the 24-hour bezel, the GMT hand, the dial
-  and the Jubilee bracelet.
-- About 1,380 frames: roughly 11 hours of rendering on this machine.
+- 960 frames: roughly 8 hours of rendering on this machine (v3 was about 11).
+- Only one watch is modelled. The Submariner pipeline (case, crown,
+  Cyclops, lighting, sound, composite, QC) carries over; new parts are the
+  24-hour bezel, the 24-hour hand, the dial text and the bracelet if
+  Jubilee is chosen.
