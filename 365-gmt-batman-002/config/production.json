@@ -3,7 +3,7 @@
   "seed": 365002,
   "sound_design": {
     "bezel_style": "dry",
-    "note": "Character of the bezel click: original (bright), solid (lower, heavier), dry (tight tick, little ring) or two_stage (faint pre-click, then the seat click). After changing it run sound_design.py, master.py and composite.py; no re-render."
+    "note": "Character of the bezel click: original (bright), solid (lower, heavier), dry (tight tick, little ring; the owner's choice for episode 001) or two_stage. After changing it run src/sound.py and src/composite.py; no re-render."
   },
   "output": {
     "width": 1080,
@@ -26,7 +26,8 @@
     "final_name": "365_The_Pilots_Watch_002_GMT_Final.mp4",
     "preview_name": "365_The_Pilots_Watch_002_Preview.mp4",
     "blend_name": "365_The_Pilots_Watch_002.blend",
-    "wav_name": "365_The_Pilots_Watch_002_mix.wav"
+    "wav_name": "365_The_Pilots_Watch_002_mix.wav",
+    "animatic_name": "365_The_Pilots_Watch_002_Animatic.mp4"
   },
   "quality": {
     "animatic": {

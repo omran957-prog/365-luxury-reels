@@ -13,9 +13,12 @@ each choice are in [SCRIPT.md](SCRIPT.md).
 |------|-------|
 | 1. Script (v4) | Written; waiting for the owner's confirmation |
 | 2. Watch model, six shots, lighting, on-screen text | Built; preview stills in `previews/` |
-| 3. Motion preview (low resolution, with text) | Rendering |
-| 4. Sound (tick, three bezel clicks), mix | Not adapted from episode 001 yet |
-| 5. Full render, composite, quality control | Not started |
+| 3. Motion preview (low resolution, with text and sound) | Rendering |
+| 4. Sound (128 ticks, three bezel clicks, procedural) and compositor | Built: `src/sound.py`, `src/composite.py` |
+| 5. Full render, final composite, quality control | Not started; waits for the owner's go-ahead |
+
+The sound is synthesised in code, as in episode 001. It is not a recording
+of a Rolex and is not presented as one.
 
 ## How the watch was modelled
 
@@ -32,6 +35,10 @@ engravings are invented.
     python3 src/download_references.py                  # modelling references (not needed to render)
     python3 src/render.py still --frames 0,240 --quality final --out /tmp/stills
     python3 tools/preview_stills.py --src /tmp/stills --out previews
+    python3 src/sound.py                                # the mix (output/*.wav) and its report
+    python3 src/render.py frames --quality animatic     # every second frame at half size, resumable
+    python3 src/composite.py --quality animatic         # frames + text + sound -> output/*_Animatic.mp4
+    python3 src/composite.py --quality animatic --hook B   # the same picture with the alternative first line
 
 The on-screen lines are in `config/timeline.json` (`text_cards`), their
 layout in `config/production.json`. Fonts (Noto Kufi Arabic, Inter; both

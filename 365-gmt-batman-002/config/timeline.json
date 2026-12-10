@@ -249,6 +249,15 @@
         "fade_in": 14,
         "fade_out": 12
       }
-    ]
+    ],
+    "alternative_hooks": {
+      "B": {
+        "ar": [
+          "هذه الساعة صُنعت",
+          "لمن يعيش في وقتين"
+        ],
+        "en": "This watch was made for people who live in two times."
+      }
+    }
   }
 }
