@@ -1,0 +1,44 @@
+{
+  "title": "The Pilots' Watch (GMT-Master II 126710BLNR), illustrated",
+  "fps": 30,
+  "handle": "@365_LUXURY_AE",
+  "start": 0.1,
+  "pause_comma": 0.15,
+  "pause_phrase": 0.22,
+  "pause_scene": 0.4,
+  "hold_last": 0.9,
+  "end_card": 2.0,
+  "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
+  "scenes": [
+    {
+      "id": "s1",
+      "label": "THE FOURTH HAND",
+      "phrases": ["ليش@one هالساعة@two / فيها@three عقرب|b@four رابع؟|b"]
+    },
+    {
+      "id": "s2",
+      "label": "NEW YORK → MOSCOW",
+      "phrases": ["سنة 1959،", "رحلة@fly من نيويورك / لموسكو،@land", "بدون@nonstop توقف"]
+    },
+    {
+      "id": "s3",
+      "label": "TWO TIME ZONES",
+      "phrases": ["الطيار عايش / في وقتين:@times", "وقت@local موسكو،", "ووقت|b@home بيته|b"]
+    },
+    {
+      "id": "s4",
+      "label": "ONE TURN A DAY",
+      "phrases": ["فالعقرب|b الرابع|b", "يلف@turn لفة وحدة / في اليوم،", "ويأشر@point على / وقت|b البيت|b"]
+    },
+    {
+      "id": "s5",
+      "label": "DAY / NIGHT",
+      "phrases": ["والبيزل؟", "أزرق|b@day للنهار،", "وأسود@night لليل"]
+    },
+    {
+      "id": "s6",
+      "label": "GMT-MASTER II",
+      "phrases": ["لكل@tag واحد قلبه / في توقيت ثاني"]
+    }
+  ]
+}
