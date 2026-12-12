@@ -8,7 +8,7 @@ words one at a time, one English label per scene, about 25 s), built with
 |---|-------|------------------------------|-------|
 | 1 | Submariner 126610LN | (3D film, the bezel) | Published, about 2,400 views |
 | 2 | GMT-Master II 126710BLNR | Why a fourth hand? | Ready to publish |
-| 3 | Cosmograph Daytona (reference to choose) | What are the three small dials for? | Idea |
+| 3 | Cosmograph Daytona 126500LN, white dial ("Panda") | What are the three small dials for? | Idea |
 | 4–10 | | | Open |
 
 ## Episode 3 notes (Daytona)
@@ -19,6 +19,10 @@ words one at a time, one English label per scene, about 25 s), built with
 - Story angle to verify against Rolex and an independent source before
   scripting: the name comes from Daytona Beach, Florida, where land speed
   records were set; Rolex links the watch to racing there.
+- "Panda" is a collectors' nickname (white dial, black counters), not a Rolex
+  name: use it as "the one people call Panda", like "Batman".
+- Reference to confirm on rolex.com: 126500LN-0001 (white dial). The page
+  refused an automated fetch on 2026-12-12 (HTTP 403).
 - New work: a drawing of the Daytona (needs official Rolex images of the
   chosen reference as reference). Timing, captions, voice and mix are reused.
 
