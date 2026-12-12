@@ -1,6 +1,6 @@
 /* Draws the film frame by frame in a headless browser.
 
-     node src/render.js                      the whole film  -> output/<name>.mp4 (silent)
+     node src/render.js                      the whole film  -> build/picture.mp4 (silent; tools/mix.py adds the voice)
      node src/render.js --still 2.3 out.png  one frame
      node src/render.js --sheet              one still per scene -> previews/
 
@@ -64,7 +64,7 @@ const has = (name) => process.argv.includes(name);
     }
     await shot(tl.duration - 0.2, { path: path.join(dir, "scene_end.png") });
   } else {
-    const out = arg("--out", path.join(ROOT, "output", "365_The_Pilots_Watch_002_Explainer_silent.mp4"));
+    const out = arg("--out", path.join(ROOT, "build", "picture.mp4"));
     fs.mkdirSync(path.dirname(out), { recursive: true });
     const n = Math.round(info.duration * info.fps);
     const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(info.fps), "-c:v", "mjpeg", "-i", "-",

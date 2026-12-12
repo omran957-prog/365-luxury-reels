@@ -4,26 +4,27 @@ GMT-Master II ref. 126710BLNR ("Batman"). Told in the design of the supplied
 reference reel (`365_Luxury_Submariner_bezel`): ink drawing on paper, one
 English label per scene, Gulf-Arabic words that arrive one at a time.
 
-**Status: draft for correction.** The Arabic was written by a machine in Gulf
-dialect and has not been read by a native speaker yet. Every word is in
-`config/film.json`; change it there and rebuild.
+**Status: spoken and timed, wording still unread.** The Arabic was written
+by a machine in Gulf dialect and has not been read by a native speaker.
+Every word is in `config/film.json`. A changed word needs a new take of the
+voice, then `tools/voice.py align` and a rebuild.
 
-Length 24.7 s (22.7 s of story + 2 s closing card), 43 words. The word
-timings are an *estimate* of speaking pace (calibrated on the reference:
-39 words in about 17.4 s). They are replaced by measured times the moment a
-recorded voice exists (`config/word_times.json`).
+Length 25.4 s (23.4 s of story + 2 s closing card), 43 words on screen. The
+times below are measured on the voice (ElevenLabs "Sultan", artificial, one
+take): each word appears when it is spoken. The year is shown as 1959 and
+spoken as "ألف وتسعمية وتسعة وخمسين".
 
 ## Scenes
 
 | # | Time | Label | Words on screen | What the drawing does |
 |---|------|-------|-----------------|-----------------------|
-| 1 | 0.0–2.4 | THE FOURTH HAND | **ليش هالساعة / فيها عقرب رابع؟** | Numbered stickers land on the hands as they are counted: 1, 2, 3, and a blue 4 on the 24-hour hand. The three ordinary hands fade back. Boxes: MOST WATCHES · 3 HANDS / THIS ONE · 4 HANDS. |
-| 2 | 2.4–7.0 | NEW YORK → MOSCOW | **سنة 1959،** · **رحلة من نيويورك / لموسكو،** · **بدون توقف** | The watch shrinks to the bottom. A jet flies a dashed arc from New York to Moscow; seven time-zone lines light up as it crosses them. Counters: FLIGHT TIME up to ≈ 8 H 45, TIME ZONES up to +7 H. Stamp: JULY 1959 · NON-STOP. |
-| 3 | 7.0–11.1 | TWO TIME ZONES | **الطيار عايش / في وقتين:** · **وقت موسكو،** · **ووقت بيته** | The watch comes back. Two empty boxes appear, then fill in: LOCAL · MOSCOW 22:10 (line to the ordinary hands) and HOME · NEW YORK 15:10 (blue line to the 24-hour hand). |
-| 4 | 11.1–16.2 | ONE TURN A DAY | **فالعقرب الرابع** · **يلف لفة وحدة / في اليوم،** · **ويأشر على / وقت البيت** | A whole day runs in three seconds: the hour hand goes round twice, the 24-hour hand once, leaving a blue trace on the ring around the dial; the date turns from 23 to 24. Counters: ELAPSED 00→24 H, 24-HOUR HAND 0→1 TURN. Then the HOME box returns. |
-| 5 | 16.2–19.3 | DAY / NIGHT | **والبيزل؟** · **أزرق للنهار،** · **وأسود لليل** | First the black half of the bezel fades and the blue half is outlined (DAY 06–18, sun), then the other way round (NIGHT 18–06, moon). |
-| 6 | 19.3–22.6 | GMT-MASTER II | **لكل واحد قلبه / في توقيت ثاني** | The watch tilts; a swing tag drops in: GMT-MASTER II · REF. 126710BLNR; a line names the 24-HOUR HAND. |
-| – | 22.6–24.7 | (closing card) | – | 365 Luxury logo, rule, @365_LUXURY_AE. |
+| 1 | 0.1–2.5 | THE FOURTH HAND | **ليش هالساعة / فيها عقرب رابع؟** | Numbered stickers land on the hands as they are counted: 1, 2, 3, and a blue 4 on the 24-hour hand. The three ordinary hands fade back. Boxes: MOST WATCHES · 3 HANDS / THIS ONE · 4 HANDS. |
+| 2 | 2.5–8.3 | NEW YORK → MOSCOW | **سنة 1959،** · **رحلة من نيويورك / لموسكو،** · **بدون توقف** | The watch shrinks to the bottom. A jet flies a dashed arc from New York to Moscow; seven time-zone lines light up as it crosses them. Counters: FLIGHT TIME up to ≈ 8 H 45, TIME ZONES up to +7 H. Stamp: JULY 1959 · NON-STOP. |
+| 3 | 8.3–12.1 | TWO TIME ZONES | **الطيار عايش / في وقتين:** · **وقت موسكو،** · **ووقت بيته** | The watch comes back. Two empty boxes appear, then fill in: LOCAL · MOSCOW 22:10 (line to the ordinary hands) and HOME · NEW YORK 15:10 (blue line to the 24-hour hand). |
+| 4 | 12.1–16.7 | ONE TURN A DAY | **فالعقرب الرابع** · **يلف لفة وحدة / في اليوم،** · **ويأشر على / وقت البيت** | A whole day runs in under two seconds: the hour hand goes round twice, the 24-hour hand once, leaving a blue trace on the ring around the dial; the date turns from 23 to 24. Counters: ELAPSED 00→24 H, 24-HOUR HAND 0→1 TURN. Then the HOME box returns. |
+| 5 | 16.7–20.0 | DAY / NIGHT | **والبيزل؟** · **أزرق للنهار،** · **وأسود لليل** | First the black half of the bezel fades and the blue half is outlined (DAY 06–18, sun), then the other way round (NIGHT 18–06, moon). |
+| 6 | 20.0–23.4 | GMT-MASTER II | **لكل واحد قلبه / في توقيت ثاني** | The watch tilts; a swing tag drops in: GMT-MASTER II · REF. 126710BLNR; a line names the 24-HOUR HAND. |
+| – | 23.4–25.4 | (closing card) | – | 365 Luxury logo, rule, @365_LUXURY_AE. |
 
 Colour code of the words, as in the reference: the newest word is green,
 earlier words are black. One addition: words that refer to home time and to
@@ -53,10 +54,11 @@ Simplifications a watch person may notice, kept on purpose: the watch in
 scene 2 does not run while eight hours of flight pass; the times 15:10 and
 22:10 are an example, not the arrival time of the 1959 flight.
 
-## What this draft does not have
+## What this version does not have
 
-- **A voice.** The reference reel appears to carry a continuous voice-over
-  (measured, not heard: speech-band energy for 95 % of its length). This
-  file is silent. The captions are timed for a voice at the reference's pace.
+- **A human ear.** Nobody has listened to the take. Whether "Sultan" says
+  هالساعة, عقرب, يأشر and البيزل the way a Gulf speaker would is unknown.
 - Music or effects.
 - A native speaker's eye on the wording.
+- A licence to publish the voice: the take was made on ElevenLabs' free
+  plan (see `README.md`).

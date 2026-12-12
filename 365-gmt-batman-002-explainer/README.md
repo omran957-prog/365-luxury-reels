@@ -17,35 +17,42 @@ independent retailer, not as the maker.
 
 | | |
 |---|---|
-| Picture | Draft v1, complete, 1080 × 1920, 30 fps, 24.7 s: `output/365_The_Pilots_Watch_002_Explainer_silent.mp4` |
-| Words | Draft, machine-written Gulf dialect, waiting for correction (`SCRIPT.md`) |
-| Voice | **None.** The file is silent. Word timings are an estimate of speaking pace until a recording exists |
-| Music, effects | None |
-| Checks | `quality_control/qc_report.json` (measurements only; nobody has watched it but the build) |
+| Film | v2, complete with voice, 1080 × 1920, 30 fps, 25.4 s: `output/365_The_Pilots_Watch_002_Explainer.mp4` |
+| Words | Machine-written Gulf dialect, not yet read by a native speaker (`SCRIPT.md`) |
+| Voice | **Artificial.** ElevenLabs, model `eleven_v4`, library voice "Sultan" (Emirati accent), one take, generated 2026-12-12. Not a recording of a person |
+| Captions | Timed to that take: every word appears when it is spoken (`config/word_times.json`) |
+| Music, effects | None in the file |
+| Checks | `quality_control/qc_report.json`: measurements only. **Nobody has listened to the voice or watched the film in motion.** Pronunciation, dialect and tone are unverified |
 
 ## Build
 
     python3 tools/export_shapes.py     # only if the watch model changed; needs Blender's bpy
+    python3 tools/voice.py align TAKE.mp3 --asr WORDS.json --voice "who or what speaks"
+                                       # only for a new take -> assets/audio/voice.wav, config/word_times.json
     python3 src/build_page.py          # config + assets -> build/film.html
-    node src/render.js                 # frames -> output/…_silent.mp4   (about 2.5 minutes)
-    node src/render.js --sheet         # one still per scene -> previews/
+    node src/render.js                 # frames -> build/picture.mp4, silent   (about 2.5 minutes)
+    python3 tools/mix.py               # picture + voice -> output/365_The_Pilots_Watch_002_Explainer.mp4
     node src/render.js --layout        # text positions -> build/layout.json
     python3 src/quality_control.py     # -> quality_control/qc_report.json
+    node src/render.js --sheet         # optional: one still per scene -> previews/
 
-Needs Python 3 (numpy, Pillow), Node with Playwright and Chromium, FFmpeg.
+Needs Python 3 (numpy, Pillow, soundfile), Node with Playwright and Chromium, FFmpeg.
 
 ## How it is made
 
 | File | What it does |
 |---|---|
 | `config/film.json` | The script: scenes, labels, words, which words stay blue, which words trigger an action |
-| `config/word_times.json` | Optional. Measured start and end of every word in a recorded voice; replaces the estimate |
+| `config/word_times.json` | Start and end of every caption word in the voice; replaces the estimate of speaking pace. Written by `tools/voice.py` |
+| `assets/audio/voice.wav` | The take as it sits under the picture: 48 kHz mono, first sound at 0.1 s, otherwise untouched |
+| `tools/voice.py` | Prints the text to be spoken; aligns a take to the script |
+| `tools/mix.py` | Loudness, limiter, two channels, mux |
 | `tools/export_shapes.py` | Flattens the measured 3D model into outlines (`assets/gmt_shapes.json`, millimetres) |
 | `src/watch_svg.py` | Inks the watch: fills, wobbling outline, hatching, shadow |
 | `src/build_page.py` | Paper, timing, boxes, route map; writes one self-contained page |
 | `src/film.js` | `seek(t)`: where everything is at time t. Stateless, so any frame can be drawn alone |
 | `src/render.js` | Steps a headless browser through the frames and pipes them to FFmpeg |
-| `src/quality_control.py` | File format, stillness per scene, first frame, reading pace, safe area |
+| `src/quality_control.py` | File format, stillness per scene, first frame, reading pace, safe area, sound format, loudness, caption-to-sound timing |
 
 Changing a word, a label or a colour is an edit to `config/film.json` and a
 rebuild. Scene actions are tied to named words (`word@name`), so they follow
@@ -68,32 +75,56 @@ typefaces are not known.
 The logo is the supplied file, cropped to its ink and resized. It is not
 redrawn, recoloured or added to.
 
-## Voice: what was checked, nothing was spent
+## Voice
 
-Checked on 2026-12-11 with the connected accounts. No audio was generated
-and no credits were used.
+One take, generated on 2026-12-12 after the owner approved it ("one take
+with Sultan"). The owner had used the same voice before.
 
-| Route | State | Cost |
-|---|---|---|
-| A recording of the owner's own voice | Not supplied yet | None. The captions are then timed to the recording |
-| ElevenLabs, model `eleven_v4`, a Gulf-accent voice from its library ("Khalifa Emirati", "Mohammed - Emirati", "Sultan") | Account is on the free plan with 7,988 of 10,000 monthly credits left | **238 credits per take** of this script (the service's own estimate; an empty project was created in the account to obtain it) |
-| Higgsfield speech models | Account has 0 credits | Not quoted: nothing can run without a top-up |
+| | |
+|---|---|
+| Service, model | ElevenLabs, `eleven_v4` |
+| Voice | "Sultan", a library voice with an Emirati accent (`voice_id rUaPbzcZIu8df8iNL9WZ`) |
+| Text | `python3 tools/voice.py text`: the script with the year written out in words, 258 characters |
+| Cost | **258 credits** (account usage went from 2,012 to 2,270 of 10,000; free plan) |
+| Result | 22.2 s, generation `AIYG3x0mgDM7pAGr47JC` in the account's history |
+| Not spent | Higgsfield: 0 credits in the account, nothing run. No second take, no transcription |
 
-One limit on the ElevenLabs route: its help centre says the free plan
-carries no commercial licence and that published free-plan audio must be
-credited. A shop's reel is commercial use, so a take made on the free plan
-can serve as a timing reference but should not be published without a paid
-plan. ([ElevenLabs help centre](https://help.elevenlabs.io/hc/en-us/articles/13313564601361))
+**Licence.** The account is on ElevenLabs' free plan. Its help centre says
+the free plan carries no commercial licence and that published free-plan
+audio must be credited. A shop's reel is commercial use. Before this film is
+published, either the plan is upgraded and the take regenerated under it, or
+the voice is replaced by a recording.
+([ElevenLabs help centre](https://help.elevenlabs.io/hc/en-us/articles/13313564601361))
 
-Generated speech would be an artificial voice and is to be described as
-one; it is not a recording of a person.
+**Timing.** The service returns a start and end for every word. Checked
+against the sound, its word starts came up to 0.15 s (median 0.06 s) after
+the first sound of the word wherever a pause made that measurable, and its
+word ends ran up to the first sound of the next word. So the 15 words that
+follow a pause are set to the measured start of sound, and the other 28 to
+the service's end of the word before. In the delivered file, the 13 of those
+captions that follow a pause of 0.11 s or more start within 0.01 s of the
+sound. The 28 others rest on the service's boundaries and were not measured.
+
+**Mix.** High-pass at 70 Hz, +5.5 dB, limiter at −2 dB (it lowers the level
+by more than 1 dB for 1 % of the speech, 5.1 dB at most), same signal on two
+channels. Delivered: −15.5 LUFS, true peak −1.9 dBFS, AAC 48 kHz. The
+reference reel measures −15.4 LUFS, true peak −1.4 dBFS.
+
+**Not in the file:** music and sound effects. Music is easier to add in the
+Instagram app, where the licensed catalogue is.
+
+To use another take or a recording of a person: run `tools/voice.py align`
+on it (with word times from a recogniser, or without, by its pauses), then
+the build. The captions and every scene action follow the new timing.
 
 ## Not matched, or not known
 
 - The reference's own drawing has a heavier, more irregular hand; this one
   is cleaner.
 - The reference's sound was measured, not heard. Whether there is music
-  under its voice is unknown.
+  under its voice is unknown. Its gaps between words sit about 22 dB under
+  its loud parts; in this film's voice they sit about 32 dB under. That
+  difference could be music, room sound or reverb in the reference.
 - Stillness is judged against the reference measured the same way: its
   quiet half seconds run from 0.014 to 0.054 (mean change per frame at
   quarter size) and its closing card is completely still. The limit here is

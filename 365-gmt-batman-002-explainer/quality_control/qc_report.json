@@ -1,16 +1,16 @@
 {
- "file": "output/365_The_Pilots_Watch_002_Explainer_silent.mp4",
- "timing": "estimated",
+ "file": "output/365_The_Pilots_Watch_002_Explainer.mp4",
+ "timing": "measured",
  "checks": {
   "file": {
    "width": 1080,
    "height": 1920,
    "fps": 30.0,
-   "frames": 740,
-   "duration": 24.666667,
+   "frames": 761,
+   "duration": 25.367,
    "pix_fmt": "yuv420p",
-   "audio": null,
-   "frames_expected": 740,
+   "audio": "aac,48000,2,25.367000",
+   "frames_expected": 761,
    "ok": true
   },
   "stillness": {
@@ -26,57 +26,57 @@
    "scenes": [
     {
      "scene": "s1",
-     "mean_change": 0.343,
-     "quietest_half_second": 0.222,
-     "at_s": 0.7,
+     "mean_change": 0.351,
+     "quietest_half_second": 0.191,
+     "at_s": 1.7,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s2",
-     "mean_change": 0.765,
-     "quietest_half_second": 0.114,
-     "at_s": 6.23,
+     "mean_change": 0.612,
+     "quietest_half_second": 0.063,
+     "at_s": 7.43,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s3",
-     "mean_change": 0.789,
-     "quietest_half_second": 0.125,
-     "at_s": 9.23,
+     "mean_change": 0.835,
+     "quietest_half_second": 0.147,
+     "at_s": 11.27,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s4",
-     "mean_change": 0.313,
-     "quietest_half_second": 0.114,
-     "at_s": 15.37,
+     "mean_change": 0.341,
+     "quietest_half_second": 0.12,
+     "at_s": 15.87,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s5",
-     "mean_change": 0.298,
-     "quietest_half_second": 0.134,
-     "at_s": 17.33,
+     "mean_change": 0.279,
+     "quietest_half_second": 0.136,
+     "at_s": 17.97,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s6",
-     "mean_change": 0.921,
-     "quietest_half_second": 0.108,
-     "at_s": 21.87,
+     "mean_change": 0.927,
+     "quietest_half_second": 0.109,
+     "at_s": 22.6,
      "judged": true,
      "ok": true
     },
     {
      "scene": "end",
      "mean_change": 0.268,
-     "quietest_half_second": 0.02,
-     "at_s": 23.7,
+     "quietest_half_second": 0.019,
+     "at_s": 24.47,
      "judged": false,
      "ok": true
     }
@@ -85,7 +85,7 @@
   },
   "first_frame": {
    "caption_ink_px": 244,
-   "drawing_dark_px": 6507,
+   "drawing_dark_px": 6502,
    "ok": true
   },
   "words": {
@@ -94,113 +94,113 @@
     {
      "phrase": "ليش هالساعة فيها عقرب رابع؟",
      "letters": 22,
-     "on_screen_s": 2.31,
-     "complete_for_s": 0.51,
-     "letters_per_s": 10.7,
+     "on_screen_s": 2.39,
+     "complete_for_s": 0.64,
+     "letters_per_s": 10.3,
      "ok": true
     },
     {
      "phrase": "سنة 1959،",
      "letters": 7,
-     "on_screen_s": 1.53,
-     "complete_for_s": 0.96,
-     "letters_per_s": 5.5,
+     "on_screen_s": 2.33,
+     "complete_for_s": 1.77,
+     "letters_per_s": 3.4,
      "ok": true
     },
     {
      "phrase": "رحلة من نيويورك لموسكو،",
      "letters": 19,
-     "on_screen_s": 1.96,
-     "complete_for_s": 0.58,
-     "letters_per_s": 11.1,
+     "on_screen_s": 1.99,
+     "complete_for_s": 0.64,
+     "letters_per_s": 10.9,
      "ok": true
     },
     {
      "phrase": "بدون توقف",
      "letters": 8,
-     "on_screen_s": 1.12,
-     "complete_for_s": 0.51,
-     "letters_per_s": 9.2,
+     "on_screen_s": 1.44,
+     "complete_for_s": 0.72,
+     "letters_per_s": 6.7,
      "ok": true
     },
     {
      "phrase": "الطيار عايش في وقتين:",
      "letters": 17,
-     "on_screen_s": 1.87,
-     "complete_for_s": 0.53,
-     "letters_per_s": 10.5,
+     "on_screen_s": 1.85,
+     "complete_for_s": 0.57,
+     "letters_per_s": 10.6,
      "ok": true
     },
     {
      "phrase": "وقت موسكو،",
      "letters": 8,
-     "on_screen_s": 1.09,
-     "complete_for_s": 0.53,
-     "letters_per_s": 9.5,
+     "on_screen_s": 0.97,
+     "complete_for_s": 0.5,
+     "letters_per_s": 11.1,
      "ok": true
     },
     {
      "phrase": "ووقت بيته",
      "letters": 8,
-     "on_screen_s": 1.12,
-     "complete_for_s": 0.51,
-     "letters_per_s": 9.2,
+     "on_screen_s": 1.03,
+     "complete_for_s": 0.49,
+     "letters_per_s": 10.3,
      "ok": true
     },
     {
      "phrase": "فالعقرب الرابع",
      "letters": 13,
-     "on_screen_s": 1.18,
-     "complete_for_s": 0.43,
-     "letters_per_s": 13.9,
+     "on_screen_s": 1.02,
+     "complete_for_s": 0.31,
+     "letters_per_s": 16.9,
      "ok": true
     },
     {
      "phrase": "يلف لفة وحدة في اليوم،",
      "letters": 17,
-     "on_screen_s": 2.04,
-     "complete_for_s": 0.53,
-     "letters_per_s": 9.5,
+     "on_screen_s": 1.79,
+     "complete_for_s": 0.34,
+     "letters_per_s": 11.0,
      "ok": true
     },
     {
      "phrase": "ويأشر على وقت البيت",
      "letters": 16,
-     "on_screen_s": 1.85,
-     "complete_for_s": 0.56,
-     "letters_per_s": 10.0,
+     "on_screen_s": 1.75,
+     "complete_for_s": 0.57,
+     "letters_per_s": 10.7,
      "ok": true
     },
     {
      "phrase": "والبيزل؟",
      "letters": 7,
-     "on_screen_s": 0.73,
-     "complete_for_s": 0.48,
-     "letters_per_s": 14.7,
+     "on_screen_s": 0.86,
+     "complete_for_s": 0.61,
+     "letters_per_s": 11.5,
      "ok": true
     },
     {
      "phrase": "أزرق للنهار،",
      "letters": 10,
      "on_screen_s": 1.19,
-     "complete_for_s": 0.58,
+     "complete_for_s": 0.54,
      "letters_per_s": 10.6,
      "ok": true
     },
     {
      "phrase": "وأسود لليل",
      "letters": 9,
-     "on_screen_s": 1.17,
-     "complete_for_s": 0.51,
-     "letters_per_s": 9.8,
+     "on_screen_s": 1.31,
+     "complete_for_s": 0.49,
+     "letters_per_s": 8.5,
      "ok": true
     },
     {
      "phrase": "لكل واحد قلبه في توقيت ثاني",
      "letters": 22,
-     "on_screen_s": 3.38,
-     "complete_for_s": 1.41,
-     "letters_per_s": 7.0,
+     "on_screen_s": 3.34,
+     "complete_for_s": 1.3,
+     "letters_per_s": 7.1,
      "ok": true
     }
    ],
@@ -212,15 +212,149 @@
     "bottom": 1560,
     "right": 1000
    },
-   "text_boxes": 163,
+   "text_boxes": 171,
    "outside": [],
    "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 25.367,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.5,
+    "lra": 3.5,
+    "true_peak_dbfs": -1.9,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 13,
+    "of_words": 43,
+    "worst_s": 0.01,
+    "allowed_s": 0.05,
+    "speech_ends_s": 22.07,
+    "closing_card_from_s": 23.355,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.11,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "ليش",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 2.49,
+      "pause_before_s": 0.5,
+      "where": "word start",
+      "word": "سنة",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 4.83,
+      "pause_before_s": 0.39,
+      "where": "word start",
+      "word": "رحلة",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 6.81,
+      "pause_before_s": 0.28,
+      "where": "word start",
+      "word": "بدون",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 7.67,
+      "pause_before_s": 0.09,
+      "where": "inside a word",
+      "word": null,
+      "caption_minus_sound_s": null
+     },
+     {
+      "sound_starts_s": 8.26,
+      "pause_before_s": 0.37,
+      "where": "word start",
+      "word": "الطيار",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 10.1,
+      "pause_before_s": 0.4,
+      "where": "word start",
+      "word": "وقت",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 11.07,
+      "pause_before_s": 0.15,
+      "where": "word start",
+      "word": "ووقت",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 12.1,
+      "pause_before_s": 0.36,
+      "where": "word start",
+      "word": "فالعقرب",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 14.91,
+      "pause_before_s": 0.25,
+      "where": "word start",
+      "word": "ويأشر",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 16.67,
+      "pause_before_s": 0.35,
+      "where": "word start",
+      "word": "والبيزل؟",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 17.53,
+      "pause_before_s": 0.25,
+      "where": "word start",
+      "word": "أزرق",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 18.72,
+      "pause_before_s": 0.15,
+      "where": "word start",
+      "word": "وأسود",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 20.03,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "لكل",
+      "caption_minus_sound_s": -0.01
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, voice Sultan (artificial voice)",
+   "music": null,
+   "sound_effects": null
   }
  },
  "passed": true,
  "not_checked": [
   "how it looks to a person",
-  "sound (the file is silent)",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
   "the wording of the Arabic"
  ]
 }

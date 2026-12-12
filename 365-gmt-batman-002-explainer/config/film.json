@@ -8,6 +8,7 @@
   "pause_scene": 0.4,
   "hold_last": 0.9,
   "end_card": 2.0,
+  "spoken": {"1959،": "ألف وتسعمية وتسعة وخمسين،"},
   "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
   "scenes": [
     {

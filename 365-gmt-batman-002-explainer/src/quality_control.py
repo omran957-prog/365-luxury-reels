@@ -8,6 +8,8 @@ What it measures (it does not watch the film and cannot hear it):
     first      whether the first frame already carries the picture and a word
     words      time each phrase stays on screen against its length
     edges      text kept clear of the parts of the screen Instagram covers
+    sound      (when the file has sound) format and length, loudness and true peak by EBU R 128,
+               and whether a caption word starts where the sound resumes after each pause
 
 Writes quality_control/qc_report.json and exits 1 if a check fails.
 """
@@ -22,7 +24,13 @@ import sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT = os.path.join(ROOT, "output", "365_The_Pilots_Watch_002_Explainer_silent.mp4")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+DEFAULT = os.path.join(ROOT, "output", "365_The_Pilots_Watch_002_Explainer.mp4")
+
+# Sound.  The reference reel measures -15.4 LUFS with a true peak of -1.4 dBFS; the mix aims at -15.5.
+LUFS_RANGE = (-16.5, -14.5)
+TRUE_PEAK_MAX = -1.5
+SYNC_MAX_S = 0.05       # a caption word may start this far from the sound it belongs to (1.5 frames)
 
 # Mean change per frame (0-255, 270x480 grey) in a scene's quietest half second.  The limit is set from the
 # reference reel measured the same way: its own quiet half seconds run from 0.014 to 0.054, and its closing
@@ -39,8 +47,8 @@ def probe(path: str) -> dict:
     j = json.loads(out)
     st = j["streams"][0]
     num, den = st["r_frame_rate"].split("/")
-    audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "csv=p=0", path],
-                           capture_output=True, text=True).stdout.strip()
+    audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=codec_name,sample_rate,channels,duration",
+                            "-of", "csv=p=0", path], capture_output=True, text=True).stdout.strip()
     return {"width": st["width"], "height": st["height"], "fps": int(num) / int(den), "frames": int(st["nb_read_frames"]),
             "duration": float(j["format"]["duration"]), "pix_fmt": st["pix_fmt"], "audio": audio or None}
 
@@ -112,8 +120,48 @@ def main() -> int:
         rep["checks"]["edges"] = {"safe": SAFE, "text_boxes": len(boxes), "outside": bad, "ok": not bad}
         ok &= not bad
 
+    sound = None
+    if p["audio"]:
+        import mix
+        import voice
+        codec, rate, channels, adur = p["audio"].split(",")[:4]
+        fmt_ok = codec == "aac" and int(rate) == 48000 and abs(float(adur) - p["duration"]) <= 0.05
+        lv = mix.loudness(path)
+        loud_ok = LUFS_RANGE[0] <= lv["lufs"] <= LUFS_RANGE[1] and lv["true_peak_dbfs"] <= TRUE_PEAK_MAX
+        # where the sound starts, and where it resumes after each pause, in the delivered file
+        x = voice.decode(path)
+        chunks = voice.speech_chunks(x)
+        words = [w for sc in tl["scenes"] for ph in sc["phrases"] for line in ph["lines"] for w in line]
+        starts = np.array([w["t"] for w in words])
+        places = []
+        for i, (s0, e0) in enumerate(chunks):
+            k = int(np.argmin(np.abs(starts - s0)))
+            d = round(float(starts[k] - s0), 3)
+            between = i == 0 or abs(d) <= 0.12                           # otherwise the closure of a consonant inside a word
+            places.append({"sound_starts_s": round(float(s0), 3), "pause_before_s": round(float(s0 - chunks[i - 1][1]), 2) if i else None,
+                           "where": "word start" if between else "inside a word", "word": words[k]["text"] if between else None,
+                           "caption_minus_sound_s": d if between else None})
+        judged = [c for c in places if c["where"] == "word start"]
+        worst = max(abs(c["caption_minus_sound_s"]) for c in judged)
+        tail = x[int((chunks[-1][1] + 0.3) * voice.SR):]
+        tail_db = float(20 * np.log10(np.sqrt((tail ** 2).mean()) + 1e-9)) if len(tail) else -180.0
+        sync_ok = worst <= SYNC_MAX_S and chunks[-1][1] <= tl["end0"]
+        sound = {"format": {"codec": codec, "sample_rate": int(rate), "channels": int(channels), "duration": float(adur), "ok": bool(fmt_ok)},
+                 "loudness": {**lv, "wanted_lufs": LUFS_RANGE, "true_peak_max": TRUE_PEAK_MAX, "ok": bool(loud_ok)},
+                 "sync": {"word_starts_checked": len(judged), "of_words": len(words), "worst_s": float(worst), "allowed_s": SYNC_MAX_S,
+                          "speech_ends_s": round(float(chunks[-1][1]), 2), "closing_card_from_s": tl["end0"], "level_after_speech_dbfs": round(tail_db, 1),
+                          "places": places, "ok": bool(sync_ok),
+                          "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the "
+                                  "way into the delivered file, not that the alignment is right. The other words were placed from the "
+                                  "voice service's own word boundaries and are not checked here."},
+                 "voice": tl.get("voice"), "music": None, "sound_effects": None}
+        rep["checks"]["sound"] = sound
+        ok &= fmt_ok and loud_ok and sync_ok
+
     rep["passed"] = bool(ok)
-    rep["not_checked"] = ["how it looks to a person", "sound (the file is silent)", "the wording of the Arabic"]
+    rep["not_checked"] = ["how it looks to a person",
+                          "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible" if sound else "sound (the file is silent)",
+                          "the wording of the Arabic"]
     os.makedirs(os.path.join(ROOT, "quality_control"), exist_ok=True)
     out = os.path.join(ROOT, "quality_control", "qc_report.json")
     json.dump(rep, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -129,6 +177,12 @@ def main() -> int:
         print(f"edges     {e['text_boxes']} text boxes, {len(e['outside'])} outside the safe area  {'ok' if e['ok'] else 'FAIL'}")
         for b in e["outside"]:
             print("            ", b)
+    if sound:
+        f, l, y = sound["format"], sound["loudness"], sound["sync"]
+        print(f"sound     {f['codec']} {f['sample_rate']} Hz {f['channels']} ch  {f['duration']:.2f} s  {'ok' if f['ok'] else 'FAIL'}")
+        print(f"loudness  {l['lufs']:.1f} LUFS  true peak {l['true_peak_dbfs']:.1f} dBFS  {'ok' if l['ok'] else 'FAIL'}")
+        print(f"sync      {y['word_starts_checked']} word starts at pauses: caption within {y['worst_s']:.3f} s of the sound, at worst; "
+              f"speech ends {y['speech_ends_s']:.2f} s, closing card from {y['closing_card_from_s']:.2f} s  {'ok' if y['ok'] else 'FAIL'}")
     print("PASSED" if ok else "FAILED", "->", os.path.relpath(out, ROOT))
     return 0 if ok else 1
 

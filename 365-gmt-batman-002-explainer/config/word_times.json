@@ -1,0 +1,334 @@
+{
+ "voice": "ElevenLabs eleven_v4, voice Sultan (artificial voice)",
+ "source_file": "sultan_take1.mp3",
+ "method": "recognised words (43 of 43 matched), starts corrected against the sound: 15 words that follow a pause set to the measured start of sound (the stated times were -0.02 to 0.15 s later, median 0.06 s), the others to the stated end of the word before",
+ "speech_starts_s": 0.1,
+ "speech_ends_s": 22.055,
+ "pauses_found": 15,
+ "level_threshold_dbfs": -41.0,
+ "check_at_pauses": {
+  "worst_s": 0.0,
+  "places": [
+   {
+    "pause_s": 0.51,
+    "sound_resumes_s": 2.49,
+    "where": "between words",
+    "word": "سنة",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.39,
+    "sound_resumes_s": 4.82,
+    "where": "between words",
+    "word": "رحلة",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.29,
+    "sound_resumes_s": 6.81,
+    "where": "between words",
+    "word": "بدون",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.1,
+    "sound_resumes_s": 7.66,
+    "where": "inside a word",
+    "word": "توقف"
+   },
+   {
+    "pause_s": 0.41,
+    "sound_resumes_s": 8.25,
+    "where": "between words",
+    "word": "الطيار",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.44,
+    "sound_resumes_s": 10.1,
+    "where": "between words",
+    "word": "وقت",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.17,
+    "sound_resumes_s": 11.07,
+    "where": "between words",
+    "word": "ووقت",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.37,
+    "sound_resumes_s": 12.1,
+    "where": "between words",
+    "word": "فالعقرب",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.26,
+    "sound_resumes_s": 14.91,
+    "where": "between words",
+    "word": "ويأشر",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.09,
+    "sound_resumes_s": 16.24,
+    "where": "inside a word",
+    "word": "البيت"
+   },
+   {
+    "pause_s": 0.35,
+    "sound_resumes_s": 16.66,
+    "where": "between words",
+    "word": "والبيزل؟",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.27,
+    "sound_resumes_s": 17.52,
+    "where": "between words",
+    "word": "أزرق",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.15,
+    "sound_resumes_s": 18.71,
+    "where": "between words",
+    "word": "وأسود",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.34,
+    "sound_resumes_s": 20.02,
+    "where": "between words",
+    "word": "لكل",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.09,
+    "sound_resumes_s": 21.8,
+    "where": "between words",
+    "word": "ثاني",
+    "caption_minus_sound_s": 0.0
+   }
+  ]
+ },
+ "words": [
+  {
+   "text": "ليش",
+   "t": 0.1,
+   "end": 0.4
+  },
+  {
+   "text": "هالساعة",
+   "t": 0.4,
+   "end": 0.88
+  },
+  {
+   "text": "فيها",
+   "t": 0.88,
+   "end": 1.2
+  },
+  {
+   "text": "عقرب",
+   "t": 1.2,
+   "end": 1.6
+  },
+  {
+   "text": "رابع؟",
+   "t": 1.6,
+   "end": 2.48
+  },
+  {
+   "text": "سنة",
+   "t": 2.49,
+   "end": 2.8
+  },
+  {
+   "text": "1959،",
+   "t": 2.8,
+   "end": 4.8
+  },
+  {
+   "text": "رحلة",
+   "t": 4.82,
+   "end": 5.2
+  },
+  {
+   "text": "من",
+   "t": 5.2,
+   "end": 5.36
+  },
+  {
+   "text": "نيويورك",
+   "t": 5.36,
+   "end": 5.92
+  },
+  {
+   "text": "لموسكو،",
+   "t": 5.92,
+   "end": 6.8
+  },
+  {
+   "text": "بدون",
+   "t": 6.81,
+   "end": 7.28
+  },
+  {
+   "text": "توقف",
+   "t": 7.28,
+   "end": 8.24
+  },
+  {
+   "text": "الطيار",
+   "t": 8.25,
+   "end": 8.8
+  },
+  {
+   "text": "عايش",
+   "t": 8.8,
+   "end": 9.12
+  },
+  {
+   "text": "في",
+   "t": 9.12,
+   "end": 9.28
+  },
+  {
+   "text": "وقتين:",
+   "t": 9.28,
+   "end": 10.08
+  },
+  {
+   "text": "وقت",
+   "t": 10.1,
+   "end": 10.32
+  },
+  {
+   "text": "موسكو،",
+   "t": 10.32,
+   "end": 11.04
+  },
+  {
+   "text": "ووقت",
+   "t": 11.07,
+   "end": 11.36
+  },
+  {
+   "text": "بيته",
+   "t": 11.36,
+   "end": 12.08
+  },
+  {
+   "text": "فالعقرب",
+   "t": 12.1,
+   "end": 12.56
+  },
+  {
+   "text": "الرابع",
+   "t": 12.56,
+   "end": 13.12
+  },
+  {
+   "text": "يلف",
+   "t": 13.12,
+   "end": 13.52
+  },
+  {
+   "text": "لفة",
+   "t": 13.52,
+   "end": 13.92
+  },
+  {
+   "text": "وحدة",
+   "t": 13.92,
+   "end": 14.24
+  },
+  {
+   "text": "في",
+   "t": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "اليوم،",
+   "t": 14.32,
+   "end": 14.88
+  },
+  {
+   "text": "ويأشر",
+   "t": 14.91,
+   "end": 15.44
+  },
+  {
+   "text": "على",
+   "t": 15.44,
+   "end": 15.6
+  },
+  {
+   "text": "وقت",
+   "t": 15.6,
+   "end": 15.84
+  },
+  {
+   "text": "البيت",
+   "t": 15.84,
+   "end": 16.64
+  },
+  {
+   "text": "والبيزل؟",
+   "t": 16.66,
+   "end": 17.52
+  },
+  {
+   "text": "أزرق",
+   "t": 17.52,
+   "end": 17.92
+  },
+  {
+   "text": "للنهار،",
+   "t": 17.92,
+   "end": 18.71
+  },
+  {
+   "text": "وأسود",
+   "t": 18.71,
+   "end": 19.28
+  },
+  {
+   "text": "لليل",
+   "t": 19.28,
+   "end": 20.0
+  },
+  {
+   "text": "لكل",
+   "t": 20.02,
+   "end": 20.32
+  },
+  {
+   "text": "واحد",
+   "t": 20.32,
+   "end": 20.72
+  },
+  {
+   "text": "قلبه",
+   "t": 20.72,
+   "end": 21.2
+  },
+  {
+   "text": "في",
+   "t": 21.28,
+   "end": 21.36
+  },
+  {
+   "text": "توقيت",
+   "t": 21.36,
+   "end": 21.76
+  },
+  {
+   "text": "ثاني",
+   "t": 21.8,
+   "end": 22.055
+  }
+ ]
+}

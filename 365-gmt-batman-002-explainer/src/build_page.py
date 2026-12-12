@@ -110,47 +110,58 @@ def parse_phrase(src: str) -> list[list[dict]]:
 
 
 def schedule(cfg: dict, measured: dict | None) -> dict:
+    """Every word gets a start and an end, estimated or measured; phrases and scenes follow the words.
+
+    A phrase is on screen from its first word until the first word of the next phrase; a scene starts
+    with its first word.  That holds for an estimate and for a recorded voice alike, so the pauses of a
+    real speaker are simply part of the phrase before them.
+    """
+    scenes, flat = [], []
     t = cfg["start"]
-    cues: dict[str, float] = {}
-    scenes = []
-    wi = 0
     for sc in cfg["scenes"]:
         phrases = []
-        s0 = t
         for src in sc["phrases"]:
             lines = parse_phrase(src)
-            p0 = t
             for line in lines:
                 for w in line:
                     if measured:
-                        w["t"] = measured["words"][wi]["t"]
-                        t = measured["words"][wi]["end"]
+                        m = measured["words"][len(flat)]
+                        w["t"], w["end"] = round(m["t"], 3), round(m["end"], 3)
                     else:
                         w["t"] = round(t, 3)
                         t += speak_time(w["text"])
+                        w["end"] = round(t, 3)
                         if w["text"][-1] in "،:":
                             t += cfg["pause_comma"]
-                    if w["cue"]:
-                        cues[w["cue"]] = w["t"]
-                    wi += 1
-            if not measured:
-                t += cfg["pause_phrase"]
-            phrases.append({"t0": round(p0, 3), "t1": round(t, 3), "lines": lines})
-        if not measured:
-            t += cfg["pause_scene"] - cfg["pause_phrase"]
-        for a, b in zip(phrases, phrases[1:]):
-            a["t1"] = b["t0"]                         # a phrase stays until the next one starts
-        phrases[-1]["t1"] = round(t, 3)
-        scenes.append({"id": sc["id"], "label": sc["label"], "t0": round(s0, 3), "t1": round(t, 3), "phrases": phrases})
-        cues[sc["id"]] = round(s0, 3)
+                    flat.append(w)
+            t += cfg["pause_phrase"]
+            phrases.append({"lines": lines})
+        t += cfg["pause_scene"] - cfg["pause_phrase"]
+        scenes.append({"id": sc["id"], "label": sc["label"], "phrases": phrases})
+    if measured and len(measured["words"]) != len(flat):
+        raise SystemExit(f"word_times.json has {len(measured['words'])} words, the script has {len(flat)}")
+
+    end0 = round(flat[-1]["end"] + cfg["pause_scene"] + cfg["hold_last"], 3)
+    allp = [ph for sc in scenes for ph in sc["phrases"]]
+    for ph in allp:
+        ph["t0"] = ph["lines"][0][0]["t"]
+    for a, b in zip(allp, allp[1:]):
+        a["t1"] = b["t0"]
+    allp[-1]["t1"] = end0
+    cues: dict[str, float] = {}
+    for sc in scenes:
+        sc["t0"] = sc["phrases"][0]["t0"]
+        cues[sc["id"]] = sc["t0"]
     for a, b in zip(scenes, scenes[1:]):
         a["t1"] = b["t0"]
-    end0 = scenes[-1]["t1"] + cfg["hold_last"]
-    scenes[-1]["t1"] = round(end0, 3)
-    scenes[-1]["phrases"][-1]["t1"] = round(end0, 3)
+    scenes[-1]["t1"] = end0
+    for w in flat:
+        if w["cue"]:
+            cues[w["cue"]] = w["t"]
     dur = math.ceil((end0 + cfg["end_card"]) * cfg["fps"]) / cfg["fps"]
-    return {"fps": cfg["fps"], "duration": dur, "end0": round(end0, 3), "scenes": scenes, "cues": cues,
-            "handle": cfg["handle"], "words": wi, "timing": "measured" if measured else "estimated"}
+    return {"fps": cfg["fps"], "duration": dur, "end0": end0, "scenes": scenes, "cues": cues, "handle": cfg["handle"],
+            "words": len(flat), "timing": "measured" if measured else "estimated",
+            "voice": (measured or {}).get("voice")}
 
 
 # --------------------------------------------------------------------------- drawing helpers (screen space, px)
