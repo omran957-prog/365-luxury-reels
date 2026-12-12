@@ -87,7 +87,8 @@ with Sultan"). The owner had used the same voice before.
 | Text | `python3 tools/voice.py text`: the script with the year written out in words, 258 characters |
 | Cost | **258 credits** (account usage went from 2,012 to 2,270 of 10,000; free plan) |
 | Result | 22.2 s, generation `AIYG3x0mgDM7pAGr47JC` in the account's history |
-| Not spent | Higgsfield: 0 credits in the account, nothing run. No second take, no transcription |
+| Samples of other voices | The owner asked for cheap samples. The opening line only (27 characters) by "Khalifa Emirati", "Mohammed - Emirati" and "Hamad - Natural Gulf": **27 credits each, 81 in all.** Their ready-made library previews cost nothing. Not in the repository |
+| Not spent | Higgsfield: 0 credits in the account, nothing run. No second full take, no transcription |
 
 **Licence.** The account is on ElevenLabs' free plan. Its help centre says
 the free plan carries no commercial licence and that published free-plan
