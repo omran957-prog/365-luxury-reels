@@ -141,18 +141,22 @@
       const out = prog(t, ph.t1 - 0.25, 0.16);
       el.style.opacity = 1 - out;
       const ws = ph._w;
+      // the opening question is whole on the first frame, in grey; each word takes its colour when it is spoken.
+      // Someone scrolling reads the question before the voice reaches its end (insights: most leave in 3 s).
+      const hook = ws[0] === words[0];
       for (let i = 0; i < ws.length; i++) {
         const w = ws[i];
-        // the film's first word is already there on the first frame: it is what stops the thumb
-        const a = w === words[0] ? 1 : eo(prog(t, w.t - 0.06, 0.24));
+        const a = eo(prog(t, w.t - 0.06, 0.24));
         const next = i + 1 < ws.length ? ws[i + 1].t : w.t + 0.62;
         const k = prog(t, next - 0.04, 0.18);                 // the newest word is green, then it settles
         let col = w.col === "b" ? BLUE : mix(GREEN, INK, k);
+        if (hook) col = mix(GREY, col, w === words[0] ? 1 : a);
         col = mix(col, GREY, out);
         const st = w._el.style;
-        st.opacity = a;
-        st.filter = a < 0.995 ? `blur(${((1 - a) * 13).toFixed(2)}px)` : "none";
-        st.transform = `translateY(${((1 - a) * 9).toFixed(2)}px)`;
+        const v = hook ? 1 : a;
+        st.opacity = v;
+        st.filter = v < 0.995 ? `blur(${((1 - v) * 13).toFixed(2)}px)` : "none";
+        st.transform = `translateY(${((1 - v) * 9).toFixed(2)}px)`;
         st.color = rgb(col);
       }
     }));

@@ -26,9 +26,9 @@
    "scenes": [
     {
      "scene": "s1",
-     "mean_change": 0.351,
-     "quietest_half_second": 0.191,
-     "at_s": 1.7,
+     "mean_change": 0.325,
+     "quietest_half_second": 0.188,
+     "at_s": 1.67,
      "judged": true,
      "ok": true
     },
