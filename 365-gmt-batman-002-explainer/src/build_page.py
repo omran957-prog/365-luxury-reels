@@ -159,7 +159,7 @@ def schedule(cfg: dict, measured: dict | None) -> dict:
         if w["cue"]:
             cues[w["cue"]] = w["t"]
     dur = math.ceil((end0 + cfg["end_card"]) * cfg["fps"]) / cfg["fps"]
-    return {"fps": cfg["fps"], "duration": dur, "end0": end0, "scenes": scenes, "cues": cues, "handle": cfg["handle"],
+    return {"fps": cfg["fps"], "duration": dur, "end0": end0, "scenes": scenes, "cues": cues, "handle": cfg["handle"], "cta": cfg.get("cta", ""),
             "words": len(flat), "timing": "measured" if measured else "estimated",
             "voice": (measured or {}).get("voice")}
 
@@ -349,6 +349,7 @@ html, body {{ margin: 0; background: #111; }}
 #end > * {{ position: absolute; }}
 #end-logo {{ left: {f(540 - end_h * logo_ar / 2)}px; top: 635px; height: {f(end_h)}px; }}
 #end-rule {{ left: 410px; top: 1224px; width: 260px; height: 2px; background: #B9A988; transform-origin: 50% 50%; }}
+#end-cta {{ left: 0; top: 1330px; width: 1080px; text-align: center; direction: rtl; font: 700 54px/1.4 Rubik; color: {INK}; }}
 #end-handle {{ left: 0; top: 1256px; width: 1080px; text-align: center; font: 700 25px/36px "JetBrains Mono"; letter-spacing: 4.6px; text-indent: 4.6px; color: {GREEN}; }}
 svg text {{ font-family: "JetBrains Mono"; text-anchor: middle; }}
 .bt {{ font-weight: 500; font-size: 23px; letter-spacing: 2px; }}
@@ -373,7 +374,7 @@ svg text {{ font-family: "JetBrains Mono"; text-anchor: middle; }}
 <div id="label"></div>
 <div id="caption">{captions}</div>
 <div id="handle">{film["handle"]}</div>
-<div id="end"><img id="end-paper"><img id="end-logo"><div id="end-rule"></div><div id="end-handle">{film["handle"]}</div></div>
+<div id="end"><img id="end-paper"><img id="end-logo"><div id="end-rule"></div><div id="end-handle">{film["handle"]}</div><div id="end-cta">{film.get("cta", "")}</div></div>
 </div>
 <script>window.FILM = {json.dumps(film, ensure_ascii=False)};</script>
 <script>{js}</script>

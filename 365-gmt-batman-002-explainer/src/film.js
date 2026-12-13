@@ -315,6 +315,9 @@
       $("end-logo").style.opacity = prog(u, 0.08, 0.3);
       $("end-rule").style.transform = `scaleX(${eo(prog(u, 0.32, 0.5)).toFixed(3)})`;
       $("end-handle").style.opacity = prog(u, 0.55, 0.3);
+      const ca = eo(prog(u, 0.75, 0.35));
+      $("end-cta").style.opacity = ca;
+      $("end-cta").style.transform = `translateY(${((1 - ca) * 14).toFixed(2)}px)`;
     }
   }
 
