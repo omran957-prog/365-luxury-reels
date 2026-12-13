@@ -6,7 +6,7 @@ words one at a time, one English label per scene, about 25 s), built with
 
 | # | Watch | Question the episode answers | State |
 |---|-------|------------------------------|-------|
-| 1 | Submariner 126610LN | (3D film, the bezel) | Published, about 2,400 views |
+| 1 | Submariner (illustrated, "البيزل مقسّم 60 دقيقة") | The 60-minute bezel | Posted 8 Dec 2026: 2,713 views (insights below) |
 | 2 | GMT-Master II 126710BLNR | Why a fourth hand? | Ready to publish |
 | 3 | Cosmograph Daytona 126500LN, white dial ("Panda") | What are the three small dials for? | Idea |
 | 4–10 | | | Open |
@@ -26,6 +26,19 @@ words one at a time, one English label per scene, about 25 s), built with
 - New work: a drawing of the Daytona (needs official Rolex images of the
   chosen reference as reference). Timing, captions, voice and mix are reused.
 
+## Insights, Submariner bezel reel (posted 8 Dec, read 13 Dec 2026)
+
+Views 2,713 · viewers 2,044 · average watch 15.2 s · skip rate 60.3 %
+(Instagram: lower than the account's usual) · shares 29 (1.4 %) · likes 40
+(1.9 %) · saves 7 (0.3 %) · comments 0 · follows 2 · non-followers 84.5 %
+· Reels tab 65.4 %, feed 10.9 %, stories 10.7 %, explore 7.9 %.
+Retention curve (read off the chart): about 45 % left by 3 s, about 30 %
+by 6 s, then flat down to about 18 % at 0:51.
+
+Reading: the reel loses its audience in the first 3 s; those who stay,
+stay. Sharing is strong for the reach. Nothing asks for a comment or a
+follow.
+
 ## Before episode 3 is built
 
-- Insights of episodes 1 and 2: 3-second hold, average watch time, shares.
+- Insights of episode 2, same screens, 48 h after posting.
