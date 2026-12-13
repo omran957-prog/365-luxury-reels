@@ -35,6 +35,7 @@ Views 2,713 · viewers 2,044 · average watch 15.2 s · skip rate 60.3 %
 Retention curve (read off the chart): about 45 % left by 3 s, about 30 %
 by 6 s, then flat down to about 18 % at 0:51.
 
+Posted length 51 s (the file shared for reference was 19.7 s).
 Reading: the reel loses its audience in the first 3 s; those who stay,
 stay. Sharing is strong for the reach. Nothing asks for a comment or a
 follow.
