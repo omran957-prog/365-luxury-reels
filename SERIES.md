@@ -40,6 +40,28 @@ Reading: the reel loses its audience in the first 3 s; those who stay,
 stay. Sharing is strong for the reach. Nothing asks for a comment or a
 follow.
 
+## Next 10 ideas (13 Dec 2026, ranked; every fact to be checked on rolex.com and one other source before scripting)
+
+| # | Watch | Hook (question on frame 0) | The answer the reel gives | Comment word |
+|---|-------|----------------------------|---------------------------|--------------|
+| 3 | Daytona 126500LN, white dial | ثلاث دوائر… وحدة بس تمشي على طول. ليش؟ | Running seconds always run; 30-min and 12-h counters move only when the stopwatch runs | باندا |
+| 4 | Day-Date | تعرف إن في رولكس تكتب لك اليوم بالعربي؟ | Day disc offered in many languages, Arabic among them; full day name at 12 | DAYDATE |
+| 5 | Oyster Perpetual | سنة 1927 سبّاحة عبرت المانش… وشو كان معلّق في رقبتها؟ | The Oyster case and the Channel swim of Mercedes Gleitze (Rolex's account) | OYSTER |
+| 6 | Datejust | ليش التاريخ في رولكس عليه فقاعة زجاج؟ | Cyclops lens magnifies the date (Rolex: 2.5 x) | DATEJUST |
+| 7 | Sky-Dweller | 12 فتحة حول الميناء… وحدة بس حمرا. ليش؟ | Annual calendar: the red window is the current month | SKY |
+| 8 | GMT-Master II "Pepsi" | ليش البيزل الأحمر والأزرق أصعب من غيره؟ | Two-colour ceramic; red is the hard colour (Rolex's account) | PEPSI |
+| 9 | Submariner | شو معنى النقاط اللي تحت التاج؟ | Triplock vs Twinlock crown seals | SUB |
+| 10 | Explorer | ليش بس 3 و6 و9 مكتوبة أرقام؟ | Legibility; Everest 1953 link (Rolex's account) | EXPLORER |
+| 11 | Sea-Dweller | ليش ساعة غواصين فيها صمام يطلّع غاز؟ | Helium escape valve, saturation diving | SEA |
+| 12 | Air-King | ليش الميناء فيه 5 و10 و15… بحجم كبير؟ | Minute scale for flight timing | AIRKING |
+
+Reserve: Jubilee vs Oyster bracelet ("نفس الساعة… ليش السعر مختلف؟").
+
+Production rule: write all scripts now; draw and voice in batches of 3,
+and check skip rate and comment words after each batch. Each new watch
+needs a new drawing from official Rolex images of that exact reference.
+Watches in stock go first.
+
 ## Before episode 3 is built
 
 - Insights of episode 2, same screens, 48 h after posting.
