@@ -1,0 +1,323 @@
+{
+ "whole_means": 0.95,
+ "across": 10,
+ "down": 10,
+ "printed_name": 1,
+ "total": 21,
+ "counted": [
+  {
+   "way": "across",
+   "line": -4,
+   "start": -1,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": -3,
+   "start": -2,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": -2,
+   "start": -3,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": -1,
+   "start": -4,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": -1,
+   "start": 1,
+   "least_whole_letter": 0.969,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.969
+   ]
+  },
+  {
+   "way": "across",
+   "line": 0,
+   "start": -5,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": 0,
+   "start": 0,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": 1,
+   "start": -1,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": 2,
+   "start": -2,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": 3,
+   "start": -3,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": -4,
+   "start": -1,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": -3,
+   "start": -2,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": -2,
+   "start": -3,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": -1,
+   "start": -4,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": -1,
+   "start": 1,
+   "least_whole_letter": 0.969,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.969
+   ]
+  },
+  {
+   "way": "down",
+   "line": 0,
+   "start": -5,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": 0,
+   "start": 0,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": 1,
+   "start": -1,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": 2,
+   "start": -2,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": 3,
+   "start": -3,
+   "least_whole_letter": 1.0,
+   "letters_on_dial": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "cut_at_the_edge": [
+  {
+   "way": "across",
+   "line": 1,
+   "start": -6,
+   "least_whole_letter": 0.799,
+   "letters_on_dial": [
+    0.799,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "across",
+   "line": 4,
+   "start": -4,
+   "least_whole_letter": 0.826,
+   "letters_on_dial": [
+    0.826,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": 1,
+   "start": -6,
+   "least_whole_letter": 0.799,
+   "letters_on_dial": [
+    0.799,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "way": "down",
+   "line": 4,
+   "start": -4,
+   "least_whole_letter": 0.826,
+   "letters_on_dial": [
+    0.826,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ]
+}

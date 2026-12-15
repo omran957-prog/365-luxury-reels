@@ -1,0 +1,226 @@
+{
+ "file": "build/picture.mp4",
+ "timing": "estimated",
+ "checks": {
+  "file": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "frames": 768,
+   "duration": 25.6,
+   "pix_fmt": "yuv420p",
+   "audio": null,
+   "frames_expected": 768,
+   "ok": true
+  },
+  "stillness": {
+   "threshold": 0.054,
+   "reference_reel": {
+    "mean_change": 0.57,
+    "quiet_half_seconds": [
+     0.014,
+     0.054
+    ],
+    "closing_card": 0.0
+   },
+   "scenes": [
+    {
+     "scene": "s1",
+     "mean_change": 0.379,
+     "quietest_half_second": 0.28,
+     "at_s": 1.9,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2",
+     "mean_change": 2.64,
+     "quietest_half_second": 0.384,
+     "at_s": 5.77,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s3",
+     "mean_change": 0.651,
+     "quietest_half_second": 0.491,
+     "at_s": 6.93,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s4",
+     "mean_change": 1.583,
+     "quietest_half_second": 0.602,
+     "at_s": 11.37,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s5",
+     "mean_change": 1.35,
+     "quietest_half_second": 0.736,
+     "at_s": 13.57,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s6",
+     "mean_change": 2.682,
+     "quietest_half_second": 0.571,
+     "at_s": 14.77,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s7",
+     "mean_change": 4.132,
+     "quietest_half_second": 0.707,
+     "at_s": 17.5,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s8",
+     "mean_change": 2.221,
+     "quietest_half_second": 0.157,
+     "at_s": 22.07,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "end",
+     "mean_change": 0.323,
+     "quietest_half_second": 0.02,
+     "at_s": 25.07,
+     "judged": false,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "first_frame": {
+   "caption_ink_px": 166,
+   "drawing_dark_px": 4454,
+   "ok": true
+  },
+  "words": {
+   "max_letters_per_s": 21,
+   "phrases": [
+    {
+     "phrase": "كم مرة مكتوبة ROLEX في هالميناء؟",
+     "letters": 26,
+     "on_screen_s": 2.67,
+     "complete_for_s": 0.7,
+     "letters_per_s": 10.8,
+     "ok": true
+    },
+    {
+     "phrase": "وقّفوا الفيديو وعدّوا،",
+     "letters": 17,
+     "on_screen_s": 1.7,
+     "complete_for_s": 0.53,
+     "letters_per_s": 11.8,
+     "ok": true
+    },
+    {
+     "phrase": "واكتبوا رقمكم في التعليقات",
+     "letters": 23,
+     "on_screen_s": 2.18,
+     "complete_for_s": 0.75,
+     "letters_per_s": 11.9,
+     "ok": true
+    },
+    {
+     "phrase": "3",
+     "letters": 1,
+     "on_screen_s": 1.08,
+     "complete_for_s": 0.83,
+     "letters_per_s": 1.2,
+     "ok": true
+    },
+    {
+     "phrase": "2",
+     "letters": 1,
+     "on_screen_s": 1.08,
+     "complete_for_s": 0.83,
+     "letters_per_s": 1.2,
+     "ok": true
+    },
+    {
+     "phrase": "1",
+     "letters": 1,
+     "on_screen_s": 0.76,
+     "complete_for_s": 0.51,
+     "letters_per_s": 2.0,
+     "ok": true
+    },
+    {
+     "phrase": "نعدّها بالعرض: عشر مرات",
+     "letters": 18,
+     "on_screen_s": 2.54,
+     "complete_for_s": 0.51,
+     "letters_per_s": 7.8,
+     "ok": true
+    },
+    {
+     "phrase": "وبالطول بعد: عشر",
+     "letters": 13,
+     "on_screen_s": 2.13,
+     "complete_for_s": 0.46,
+     "letters_per_s": 6.9,
+     "ok": true
+    },
+    {
+     "phrase": "ووحدة نسيتوها: تحت التاج",
+     "letters": 20,
+     "on_screen_s": 2.19,
+     "complete_for_s": 0.56,
+     "letters_per_s": 10.3,
+     "ok": true
+    },
+    {
+     "phrase": "المجموع: واحد وعشرين",
+     "letters": 17,
+     "on_screen_s": 1.88,
+     "complete_for_s": 0.61,
+     "letters_per_s": 10.5,
+     "ok": true
+    },
+    {
+     "phrase": "أويستر بربتشوال 41،",
+     "letters": 16,
+     "on_screen_s": 2.08,
+     "complete_for_s": 0.82,
+     "letters_per_s": 8.7,
+     "ok": true
+    },
+    {
+     "phrase": "متوفرة عندنا الحين",
+     "letters": 16,
+     "on_screen_s": 2.58,
+     "complete_for_s": 1.46,
+     "letters_per_s": 6.9,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "edges": {
+   "safe": {
+    "top": 130,
+    "bottom": 1560,
+    "right": 1000
+   },
+   "text_boxes": 80,
+   "outside": [],
+   "ok": true
+  }
+ },
+ "passed": true,
+ "not_checked": [
+  "how it looks to a person",
+  "sound (the file is silent)",
+  "the wording of the Arabic"
+ ]
+}

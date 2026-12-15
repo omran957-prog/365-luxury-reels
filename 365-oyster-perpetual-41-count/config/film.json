@@ -1,0 +1,57 @@
+{
+  "title": "How many times? (Oyster Perpetual 41, ref. 134300, Jubilee-motif dial)",
+  "fps": 30,
+  "handle": "@365_LUXURY_AE",
+  "cta": "راسلونا بالخاص",
+  "start": 0.1,
+  "pause_comma": 0.15,
+  "pause_phrase": 0.22,
+  "pause_scene": 0.4,
+  "hold_last": 0.9,
+  "end_card": 2.6,
+  "spoken": {"بالعرض:": "بالعرض...", "بعد:": "بعد...", "ROLEX": "رولكس", "وعدّوا،": "وعِدّوا،", "3": "ثلاثة...", "2": "اثنين...", "1": "واحد.", "41،": "واحد وأربعين،"},
+  "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said; a scene with \"big\" sets its phrases as large numerals",
+  "scenes": [
+    {
+      "id": "s1",
+      "label": "OYSTER PERPETUAL 41",
+      "phrases": ["كم@q مرة مكتوبة ROLEX|b@word / في هالميناء؟"]
+    },
+    {
+      "id": "s2",
+      "label": "HANDS OFF · PAUSE · COUNT",
+      "phrases": ["وقّفوا@pause الفيديو / وعدّوا،", "واكتبوا@write رقمكم / في التعليقات"]
+    },
+    {
+      "id": "s3",
+      "label": "THE ANSWER IN",
+      "big": true,
+      "phrases": ["3@c3", "2@c2", "1@c1"]
+    },
+    {
+      "id": "s4",
+      "label": "ACROSS · WHOLE WORDS ONLY",
+      "phrases": ["نعدّها@across بالعرض: / عشر|b@ten مرات|b"]
+    },
+    {
+      "id": "s5",
+      "label": "DOWN · WHOLE WORDS ONLY",
+      "phrases": ["وبالطول@down بعد: / عشر|b@ten2"]
+    },
+    {
+      "id": "s6",
+      "label": "UNDER THE CROWN",
+      "phrases": ["ووحدة@crown نسيتوها: / تحت|b@under التاج|b"]
+    },
+    {
+      "id": "s7",
+      "label": "10 + 10 + 1",
+      "phrases": ["المجموع:@total / واحد|b@n21 وعشرين|b"]
+    },
+    {
+      "id": "s8",
+      "label": "REF. 134300",
+      "phrases": ["أويستر بربتشوال 41،", "متوفرة@avail عندنا / الحين"]
+    }
+  ]
+}

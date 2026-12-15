@@ -172,3 +172,24 @@ The guess goes in the comments before the reveal, so the reel asks for a
 comment and still keeps people to the end. N must be counted twice on a
 large official Rolex image before anything is drawn; partial words at the
 dial's edge decide how the question is worded.
+
+### Built (15 Dec 2026): `365-oyster-perpetual-41-count/`
+
+The dial was read off Rolex's catalogue image of m134300-0010. The motif is a grid of squares, 12 across the
+dial; the name reads across in every row and down in every column. Counted with the rule "whole words only":
+
+**10 across + 10 down + 1 printed under the crown = 21.**
+
+With a stricter rule (no letter touched by the edge) it is 19, with a looser one 23 or 25; the film shows every
+counted word and labels the rule. Script as built:
+
+1. كم مرة مكتوبة ROLEX في هالميناء؟
+2. وقّفوا الفيديو وعدّوا، واكتبوا رقمكم في التعليقات
+3. 3 · 2 · 1
+4. نعدّها بالعرض: عشر مرات
+5. وبالطول بعد: عشر
+6. ووحدة نسيتوها: تحت التاج
+7. المجموع: واحد وعشرين
+8. أويستر بربتشوال 41، متوفرة عندنا الحين
+
+Status: silent draft rendered and checked; voice not generated yet (253 characters, waiting for approval).
