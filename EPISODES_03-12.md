@@ -137,3 +137,24 @@ further.**
 ---
 
 Reserve: Jubilee vs Oyster bracelet (not yet checked).
+
+---
+
+## Extra · Oyster Perpetual 41 134300, multicoloured Jubilee-motif dial (in stock) · word: ROLEX
+
+1. ليش رولكس نزّلت / ساعة بكل هالألوان؟
+2. لأن 2026 / تكمّل مية سنة / على الأويستر.
+3. علبة رولكس المقاومة للماء، / من سنة 1926.
+4. قبلها كانت البابلز: / فقاعات ملوّنة، / سنة 2023.
+5. والحين؟ / الألوان صارت حروف:
+6. R، O، L، E، X.
+7. مية سنة… / مكتوبة بالألوان.
+
+Facts: Rolex lists 134300 as a new model with a multicoloured Jubilee-motif
+dial; the Jubilee motif dates from the end of the 1970s (Rolex). 2026 new
+Oyster Perpetuals celebrate 100 years of the Oyster case (press coverage of
+Watches & Wonders 2026). Celebration "Bubbles" dial: 2023, OP 31/36/41, the
+five lacquer colours of 2020 (Rolex newsroom 2023). That the Bubbles dial is
+discontinued rests on one dealer: not said in the film.
+To draw: a large official Rolex image of the dial (the owner's screenshot
+from rolex.com is too small).
