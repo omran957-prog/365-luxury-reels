@@ -1,0 +1,315 @@
+{
+ "voice": "ElevenLabs eleven_v4, voice Sultan (artificial voice)",
+ "source_file": "sultan_op41_take1.mp3",
+ "method": "recognised words (36 of 36 matched), starts corrected against the sound: 19 words that follow a pause set to the measured start of sound (the stated times were -0.03 to 0.10 s later, median 0.03 s), the others to the stated end of the word before",
+ "speech_starts_s": 0.1,
+ "speech_ends_s": 22.385,
+ "pauses_found": 17,
+ "level_threshold_dbfs": -42.2,
+ "check_at_pauses": {
+  "worst_s": 0.0,
+  "places": [
+   {
+    "pause_s": 0.46,
+    "sound_resumes_s": 2.58,
+    "where": "between words",
+    "word": "وقّفوا",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.1,
+    "sound_resumes_s": 3.61,
+    "where": "between words",
+    "word": "وعدّوا،",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.35,
+    "sound_resumes_s": 4.43,
+    "where": "between words",
+    "word": "واكتبوا",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.5,
+    "sound_resumes_s": 6.58,
+    "where": "between words",
+    "word": "3",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.44,
+    "sound_resumes_s": 7.48,
+    "where": "between words",
+    "word": "2",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.38,
+    "sound_resumes_s": 8.37,
+    "where": "between words",
+    "word": "1",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.52,
+    "sound_resumes_s": 9.21,
+    "where": "between words",
+    "word": "نعدّها",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.43,
+    "sound_resumes_s": 10.64,
+    "where": "between words",
+    "word": "عشر",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.33,
+    "sound_resumes_s": 11.93,
+    "where": "between words",
+    "word": "وبالطول",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.46,
+    "sound_resumes_s": 13.11,
+    "where": "between words",
+    "word": "عشر",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.54,
+    "sound_resumes_s": 14.02,
+    "where": "between words",
+    "word": "ووحدة",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.44,
+    "sound_resumes_s": 15.53,
+    "where": "between words",
+    "word": "تحت",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.41,
+    "sound_resumes_s": 16.66,
+    "where": "between words",
+    "word": "المجموع:",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.3,
+    "sound_resumes_s": 17.57,
+    "where": "between words",
+    "word": "واحد",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.43,
+    "sound_resumes_s": 18.8,
+    "where": "between words",
+    "word": "أويستر",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.14,
+    "sound_resumes_s": 20.07,
+    "where": "between words",
+    "word": "41،",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.34,
+    "sound_resumes_s": 21.24,
+    "where": "between words",
+    "word": "متوفرة",
+    "caption_minus_sound_s": -0.0
+   }
+  ]
+ },
+ "words": [
+  {
+   "text": "كم",
+   "t": 0.1,
+   "end": 0.23
+  },
+  {
+   "text": "مرة",
+   "t": 0.23,
+   "end": 0.55
+  },
+  {
+   "text": "مكتوبة",
+   "t": 0.55,
+   "end": 1.03
+  },
+  {
+   "text": "ROLEX",
+   "t": 1.03,
+   "end": 1.51
+  },
+  {
+   "text": "في",
+   "t": 1.51,
+   "end": 1.59
+  },
+  {
+   "text": "هالميناء؟",
+   "t": 1.59,
+   "end": 2.55
+  },
+  {
+   "text": "وقّفوا",
+   "t": 2.58,
+   "end": 2.977
+  },
+  {
+   "text": "الفيديو",
+   "t": 2.977,
+   "end": 3.43
+  },
+  {
+   "text": "وعدّوا،",
+   "t": 3.61,
+   "end": 4.39
+  },
+  {
+   "text": "واكتبوا",
+   "t": 4.43,
+   "end": 4.79
+  },
+  {
+   "text": "رقمكم",
+   "t": 4.79,
+   "end": 5.27
+  },
+  {
+   "text": "في",
+   "t": 5.27,
+   "end": 5.35
+  },
+  {
+   "text": "التعليقات",
+   "t": 5.35,
+   "end": 6.15
+  },
+  {
+   "text": "3",
+   "t": 6.58,
+   "end": 7.43
+  },
+  {
+   "text": "2",
+   "t": 7.48,
+   "end": 8.37
+  },
+  {
+   "text": "1",
+   "t": 8.37,
+   "end": 8.87
+  },
+  {
+   "text": "نعدّها",
+   "t": 9.21,
+   "end": 9.67
+  },
+  {
+   "text": "بالعرض:",
+   "t": 9.67,
+   "end": 10.63
+  },
+  {
+   "text": "عشر",
+   "t": 10.64,
+   "end": 10.95
+  },
+  {
+   "text": "مرات",
+   "t": 10.95,
+   "end": 11.67
+  },
+  {
+   "text": "وبالطول",
+   "t": 11.93,
+   "end": 12.39
+  },
+  {
+   "text": "بعد:",
+   "t": 12.39,
+   "end": 13.11
+  },
+  {
+   "text": "عشر",
+   "t": 13.11,
+   "end": 13.67
+  },
+  {
+   "text": "ووحدة",
+   "t": 14.02,
+   "end": 14.47
+  },
+  {
+   "text": "نسيتوها:",
+   "t": 14.47,
+   "end": 15.51
+  },
+  {
+   "text": "تحت",
+   "t": 15.53,
+   "end": 15.75
+  },
+  {
+   "text": "التاج",
+   "t": 15.9,
+   "end": 16.39
+  },
+  {
+   "text": "المجموع:",
+   "t": 16.66,
+   "end": 17.57
+  },
+  {
+   "text": "واحد",
+   "t": 17.57,
+   "end": 17.91
+  },
+  {
+   "text": "وعشرين",
+   "t": 17.91,
+   "end": 18.79
+  },
+  {
+   "text": "أويستر",
+   "t": 18.8,
+   "end": 19.11
+  },
+  {
+   "text": "بربتشوال",
+   "t": 19.11,
+   "end": 19.83
+  },
+  {
+   "text": "41،",
+   "t": 20.07,
+   "end": 21.19
+  },
+  {
+   "text": "متوفرة",
+   "t": 21.24,
+   "end": 21.71
+  },
+  {
+   "text": "عندنا",
+   "t": 21.71,
+   "end": 22.07
+  },
+  {
+   "text": "الحين",
+   "t": 22.07,
+   "end": 22.385
+  }
+ ]
+}

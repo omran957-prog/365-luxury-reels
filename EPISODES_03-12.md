@@ -192,4 +192,4 @@ counted word and labels the rule. Script as built:
 7. المجموع: واحد وعشرين
 8. أويستر بربتشوال 41، متوفرة عندنا الحين
 
-Status: silent draft rendered and checked; voice not generated yet (253 characters, waiting for approval).
+Status: complete with voice (Sultan, one take, 255 credits), checks passed, `publish/` ready. Nobody has listened to it.

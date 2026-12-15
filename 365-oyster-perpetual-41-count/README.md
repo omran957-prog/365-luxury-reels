@@ -15,12 +15,13 @@ watch as an independent retailer, not as its maker.
 
 | | |
 |---|---|
-| Film | **Silent draft**, 1080 × 1920, 30 fps, 25.6 s: `build/365_How_Many_Times_OP41_SILENT_DRAFT.mp4` (drafts are not kept in the repository) |
-| Timing | Estimated speaking pace. It will be replaced by the measured word times of the voice |
+| Film | Complete with voice, 1080 × 1920, 30 fps, 26.3 s: `publish/365_OP41_How_Many_Times_reel.mp4` (the same file as `output/365_How_Many_Times_OP41.mp4`, which `tools/mix.py` writes and the repository does not keep) |
 | Words | Machine-written Gulf dialect, not yet read by a native speaker (`SCRIPT.md`) |
-| Voice | None yet. Planned: ElevenLabs "Sultan", as in episode 2, after approval of the credits |
+| Voice | **Artificial.** ElevenLabs, model `eleven_v4`, library voice "Sultan" (Emirati accent), one take, generated 2026-12-15, 255 credits. Not a recording of a person. The account read as the free plan when the take was made; that plan's terms ask for attribution and do not include a commercial licence |
+| Captions | Timed to that take: every word appears when it is spoken (`config/word_times.json`) |
 | Music, effects | None in the file |
-| Checks | `quality_control/qc_report.json`, run on the silent draft: measurements only. Nobody has watched the film in motion |
+| Checks | `quality_control/qc_report.json`: measurements only. **Nobody has listened to the voice or watched the film in motion.** Pronunciation, dialect and tone are unverified |
+| To post | `publish/`: the reel, a cover (the frame at 2.3 s) and the caption |
 
 ## The answer, and how it was counted
 
@@ -110,7 +111,8 @@ Needs Python 3 (numpy, Pillow, soundfile), Node with Playwright and Chromium, FF
 
 ## Not checked
 
-- How it looks to a person in motion.
+- How it looks to a person in motion, and how the voice sounds: pronunciation (the model name is handed to the voice in English), dialect, the length of the pauses.
+- The dial against the watch in the shop: the count rests on Rolex's catalogue image of m134300-0010. 365 Luxury chose to post on that basis (15 Dec 2026).
 - The wording of the Arabic.
 - Whether a viewer can count the dial on a phone while paused: one square is about 73 px of the 1080 px frame.
 - The safe area for Instagram's own interface is an assumption (top 130, bottom 1560, right 1000 below 1150).

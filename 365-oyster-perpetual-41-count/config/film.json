@@ -9,7 +9,7 @@
   "pause_scene": 0.4,
   "hold_last": 0.9,
   "end_card": 2.6,
-  "spoken": {"بالعرض:": "بالعرض...", "بعد:": "بعد...", "ROLEX": "رولكس", "وعدّوا،": "وعِدّوا،", "3": "ثلاثة...", "2": "اثنين...", "1": "واحد.", "41،": "واحد وأربعين،"},
+  "spoken": {"بالعرض:": "بالعرض...", "بعد:": "بعد...", "ROLEX": "رولكس", "وعدّوا،": "وعِدّوا،", "3": "ثلاثة...", "2": "اثنين...", "1": "واحد.", "41،": "واحد وأربعين،", "أويستر": "Oyster", "بربتشوال": "Perpetual", "نسيتوها:": "نِسيتوها:"},
   "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said; a scene with \"big\" sets its phrases as large numerals",
   "scenes": [
     {

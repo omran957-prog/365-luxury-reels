@@ -17,9 +17,10 @@ name also reads downwards, and it is printed once under the crown.
 | 8 | REF. 134300 | أويستر بربتشوال 41، متوفرة عندنا الحين | The whole watch again, hands back, a tag with the name; "IN STOCK NOW" |
 | end | | راسلونا بالخاص | Logo, handle, one line |
 
-Text handed to the voice (`python3 tools/voice.py text`), 253 characters:
+Text handed to the voice (`python3 tools/voice.py text`), 255 characters. Numbers are written out, the
+pauses are written as dots, and the model name is in English so that it is said as English:
 
-> كم مرة مكتوبة رولكس في هالميناء؟ وقّفوا الفيديو وعِدّوا، واكتبوا رقمكم في التعليقات. ثلاثة... اثنين... واحد. نعدّها بالعرض... عشر مرات. وبالطول بعد... عشر. ووحدة نسيتوها: تحت التاج. المجموع: واحد وعشرين. أويستر بربتشوال واحد وأربعين، متوفرة عندنا الحين.
+> كم مرة مكتوبة رولكس في هالميناء؟ وقّفوا الفيديو وعِدّوا، واكتبوا رقمكم في التعليقات. ثلاثة... اثنين... واحد. نعدّها بالعرض... عشر مرات. وبالطول بعد... عشر. ووحدة نِسيتوها: تحت التاج. المجموع: واحد وعشرين. Oyster Perpetual واحد وأربعين، متوفرة عندنا الحين.
 
 ## Facts behind the words
 

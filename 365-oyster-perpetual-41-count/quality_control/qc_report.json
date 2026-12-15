@@ -1,16 +1,16 @@
 {
- "file": "build/picture.mp4",
- "timing": "estimated",
+ "file": "output/365_How_Many_Times_OP41.mp4",
+ "timing": "measured",
  "checks": {
   "file": {
    "width": 1080,
    "height": 1920,
    "fps": 30.0,
-   "frames": 768,
-   "duration": 25.6,
+   "frames": 789,
+   "duration": 26.3,
    "pix_fmt": "yuv420p",
-   "audio": null,
-   "frames_expected": 768,
+   "audio": "aac,48000,2,26.300000",
+   "frames_expected": 789,
    "ok": true
   },
   "stillness": {
@@ -26,73 +26,73 @@
    "scenes": [
     {
      "scene": "s1",
-     "mean_change": 0.379,
-     "quietest_half_second": 0.28,
-     "at_s": 1.9,
+     "mean_change": 0.396,
+     "quietest_half_second": 0.296,
+     "at_s": 1.67,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s2",
-     "mean_change": 2.64,
-     "quietest_half_second": 0.384,
-     "at_s": 5.77,
+     "mean_change": 2.563,
+     "quietest_half_second": 0.368,
+     "at_s": 5.47,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s3",
-     "mean_change": 0.651,
-     "quietest_half_second": 0.491,
-     "at_s": 6.93,
+     "mean_change": 0.703,
+     "quietest_half_second": 0.532,
+     "at_s": 6.83,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s4",
-     "mean_change": 1.583,
-     "quietest_half_second": 0.602,
-     "at_s": 11.37,
+     "mean_change": 1.5,
+     "quietest_half_second": 0.546,
+     "at_s": 11.1,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s5",
-     "mean_change": 1.35,
-     "quietest_half_second": 0.736,
-     "at_s": 13.57,
+     "mean_change": 1.411,
+     "quietest_half_second": 0.648,
+     "at_s": 13.27,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s6",
-     "mean_change": 2.682,
-     "quietest_half_second": 0.571,
-     "at_s": 14.77,
+     "mean_change": 2.201,
+     "quietest_half_second": 0.478,
+     "at_s": 14.97,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s7",
-     "mean_change": 4.132,
-     "quietest_half_second": 0.707,
-     "at_s": 17.5,
+     "mean_change": 3.611,
+     "quietest_half_second": 0.619,
+     "at_s": 18.0,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s8",
-     "mean_change": 2.221,
-     "quietest_half_second": 0.157,
-     "at_s": 22.07,
+     "mean_change": 2.105,
+     "quietest_half_second": 0.152,
+     "at_s": 22.93,
      "judged": true,
      "ok": true
     },
     {
      "scene": "end",
-     "mean_change": 0.323,
+     "mean_change": 0.315,
      "quietest_half_second": 0.02,
-     "at_s": 25.07,
+     "at_s": 25.0,
      "judged": false,
      "ok": true
     }
@@ -101,7 +101,7 @@
   },
   "first_frame": {
    "caption_ink_px": 166,
-   "drawing_dark_px": 4454,
+   "drawing_dark_px": 4466,
    "ok": true
   },
   "words": {
@@ -110,97 +110,97 @@
     {
      "phrase": "كم مرة مكتوبة ROLEX في هالميناء؟",
      "letters": 26,
-     "on_screen_s": 2.67,
-     "complete_for_s": 0.7,
-     "letters_per_s": 10.8,
+     "on_screen_s": 2.48,
+     "complete_for_s": 0.74,
+     "letters_per_s": 11.7,
      "ok": true
     },
     {
      "phrase": "وقّفوا الفيديو وعدّوا،",
      "letters": 17,
-     "on_screen_s": 1.7,
-     "complete_for_s": 0.53,
-     "letters_per_s": 11.8,
+     "on_screen_s": 1.85,
+     "complete_for_s": 0.57,
+     "letters_per_s": 10.6,
      "ok": true
     },
     {
      "phrase": "واكتبوا رقمكم في التعليقات",
      "letters": 23,
-     "on_screen_s": 2.18,
-     "complete_for_s": 0.75,
-     "letters_per_s": 11.9,
+     "on_screen_s": 2.15,
+     "complete_for_s": 0.98,
+     "letters_per_s": 12.1,
      "ok": true
     },
     {
      "phrase": "3",
      "letters": 1,
-     "on_screen_s": 1.08,
-     "complete_for_s": 0.83,
-     "letters_per_s": 1.2,
+     "on_screen_s": 0.9,
+     "complete_for_s": 0.65,
+     "letters_per_s": 1.5,
      "ok": true
     },
     {
      "phrase": "2",
      "letters": 1,
-     "on_screen_s": 1.08,
-     "complete_for_s": 0.83,
-     "letters_per_s": 1.2,
+     "on_screen_s": 0.89,
+     "complete_for_s": 0.64,
+     "letters_per_s": 1.6,
      "ok": true
     },
     {
      "phrase": "1",
      "letters": 1,
-     "on_screen_s": 0.76,
-     "complete_for_s": 0.51,
-     "letters_per_s": 2.0,
+     "on_screen_s": 0.84,
+     "complete_for_s": 0.59,
+     "letters_per_s": 1.7,
      "ok": true
     },
     {
      "phrase": "نعدّها بالعرض: عشر مرات",
      "letters": 18,
-     "on_screen_s": 2.54,
-     "complete_for_s": 0.51,
-     "letters_per_s": 7.8,
+     "on_screen_s": 2.72,
+     "complete_for_s": 0.73,
+     "letters_per_s": 7.3,
      "ok": true
     },
     {
      "phrase": "وبالطول بعد: عشر",
      "letters": 13,
-     "on_screen_s": 2.13,
-     "complete_for_s": 0.46,
-     "letters_per_s": 6.9,
+     "on_screen_s": 2.09,
+     "complete_for_s": 0.66,
+     "letters_per_s": 7.1,
      "ok": true
     },
     {
      "phrase": "ووحدة نسيتوها: تحت التاج",
      "letters": 20,
-     "on_screen_s": 2.19,
-     "complete_for_s": 0.56,
-     "letters_per_s": 10.3,
+     "on_screen_s": 2.64,
+     "complete_for_s": 0.51,
+     "letters_per_s": 8.4,
      "ok": true
     },
     {
      "phrase": "المجموع: واحد وعشرين",
      "letters": 17,
-     "on_screen_s": 1.88,
-     "complete_for_s": 0.61,
-     "letters_per_s": 10.5,
+     "on_screen_s": 2.14,
+     "complete_for_s": 0.64,
+     "letters_per_s": 9.0,
      "ok": true
     },
     {
      "phrase": "أويستر بربتشوال 41،",
      "letters": 16,
-     "on_screen_s": 2.08,
-     "complete_for_s": 0.82,
-     "letters_per_s": 8.7,
+     "on_screen_s": 2.44,
+     "complete_for_s": 0.92,
+     "letters_per_s": 7.3,
      "ok": true
     },
     {
      "phrase": "متوفرة عندنا الحين",
      "letters": 16,
-     "on_screen_s": 2.58,
-     "complete_for_s": 1.46,
-     "letters_per_s": 6.9,
+     "on_screen_s": 2.45,
+     "complete_for_s": 1.36,
+     "letters_per_s": 7.3,
      "ok": true
     }
    ],
@@ -215,12 +215,167 @@
    "text_boxes": 80,
    "outside": [],
    "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 26.3,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.5,
+    "lra": 5.5,
+    "true_peak_dbfs": -2.0,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 17,
+    "of_words": 36,
+    "worst_s": 0.02,
+    "allowed_s": 0.05,
+    "speech_ends_s": 22.39,
+    "closing_card_from_s": 23.685,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.11,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "كم",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 2.59,
+      "pause_before_s": 0.47,
+      "where": "word start",
+      "word": "وقّفوا",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 4.43,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "واكتبوا",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 6.56,
+      "pause_before_s": 0.47,
+      "where": "word start",
+      "word": "3",
+      "caption_minus_sound_s": 0.02
+     },
+     {
+      "sound_starts_s": 7.46,
+      "pause_before_s": 0.37,
+      "where": "word start",
+      "word": "2",
+      "caption_minus_sound_s": 0.02
+     },
+     {
+      "sound_starts_s": 8.37,
+      "pause_before_s": 0.37,
+      "where": "word start",
+      "word": "1",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 9.21,
+      "pause_before_s": 0.51,
+      "where": "word start",
+      "word": "نعدّها",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 10.64,
+      "pause_before_s": 0.32,
+      "where": "word start",
+      "word": "عشر",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 11.93,
+      "pause_before_s": 0.29,
+      "where": "word start",
+      "word": "وبالطول",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 13.12,
+      "pause_before_s": 0.46,
+      "where": "word start",
+      "word": "عشر",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 14.02,
+      "pause_before_s": 0.5,
+      "where": "word start",
+      "word": "ووحدة",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 15.53,
+      "pause_before_s": 0.38,
+      "where": "word start",
+      "word": "تحت",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 16.66,
+      "pause_before_s": 0.41,
+      "where": "word start",
+      "word": "المجموع:",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 17.57,
+      "pause_before_s": 0.29,
+      "where": "word start",
+      "word": "واحد",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 18.81,
+      "pause_before_s": 0.35,
+      "where": "word start",
+      "word": "أويستر",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 20.07,
+      "pause_before_s": 0.13,
+      "where": "word start",
+      "word": "41،",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 21.25,
+      "pause_before_s": 0.32,
+      "where": "word start",
+      "word": "متوفرة",
+      "caption_minus_sound_s": -0.01
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, voice Sultan (artificial voice)",
+   "music": null,
+   "sound_effects": null
   }
  },
  "passed": true,
  "not_checked": [
   "how it looks to a person",
-  "sound (the file is silent)",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
   "the wording of the Arabic"
  ]
 }
