@@ -158,3 +158,17 @@ five lacquer colours of 2020 (Rolex newsroom 2023). That the Bubbles dial is
 discontinued rests on one dealer: not said in the film.
 To draw: a large official Rolex image of the dial (the owner's screenshot
 from rolex.com is too small).
+
+### Chosen version (15 Dec 2026): the counting game
+
+1. كلمة وحدة مكتوبة في هالميناء… / كم مرة؟
+2. وقّفوا الفيديو / وعِدّوا.
+3. (on screen: 3 · 2 · 1, the camera drifts slowly over the dial)
+4. اكتبوا رقمكم في التعليقات… / قبل الجواب.
+5. الجواب: / (each word lights up in turn, a counter climbs) / N مرة.
+6. أويستر بربتشوال 41، / متوفرة عند 365 Luxury.
+
+The guess goes in the comments before the reveal, so the reel asks for a
+comment and still keeps people to the end. N must be counted twice on a
+large official Rolex image before anything is drawn; partial words at the
+dial's edge decide how the question is worded.
