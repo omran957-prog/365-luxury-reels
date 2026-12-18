@@ -26,9 +26,9 @@
   // centre x, centre y, pixels per unit (the dial's radius is 15 units), tilt in degrees
   const POSE = {
     s1: [520, 1140, 19.6, 0],                                // the whole watch
-    s2: [430, 1130, 25.0, 0],                                // pusher at 2 and the centre hand
-    s3: [520, 1110, 29.0, 0],                                // the two upper circles
-    s4: [520, 1010, 30.0, 0],                                // the bottom circle
+    s2: [520, 1130, 23.0, 0],                                // closer, hands still on
+    s3: [430, 1130, 25.0, 0],                                // pusher at 2 and the centre hand
+    s4: [520, 1110, 29.0, 0],                                // the two upper circles
     s5: [500, 1150, 19.0, -7],
   };
   function poseOf(i, t) {
@@ -128,16 +128,16 @@
     $("watch").setAttribute("transform", `translate(${n2(pose[0])},${n2(pose[1])}) rotate(${n2(pose[3])}) scale(${pose[2].toFixed(4)})`);
 
     // ---- the hands: 10:10 and the centre hand at 12 while the watch is shown whole; lifted off while the dial is read
-    const handsA = 1 - win(t, S.s2.t0 + 0.05, S.s5.t0 + 0.4, 0.4, 0.4);
+    const handsA = 1 - win(t, S.s3.t0 + 0.05, S.s5.t0 + 0.4, 0.4, 0.4);
     $("w-hands").setAttribute("opacity", n2(handsA));
     $("w-hand-hour").setAttribute("transform", "rotate(305.3)");
     $("w-hand-min").setAttribute("transform", `rotate(${n2(60 + t * 0.1)})`);
 
     // ---- the centre hand: waits at 12, starts at the press, runs through scene 2 (sped up), rests, is reset
-    const tp = C.press + 0.28, tEnd = S.s2.t1 - 0.2;
+    const tp = C.press + 0.28, tEnd = S.s3.t1 - 0.2;
     const run = clamp((t - tp) / (tEnd - tp), 0, 1);
-    const chrono = t < tp || t > S.s3.t0 ? 0 : run * 480;                // degrees: a turn and a third
-    const chronoA = prog(t, S.s2.t0 - 0.1, 0.3) * (1 - 0.7 * prog(t, S.s3.t0, 0.4)) * (1 - prog(t, S.s4.t0, 0.3));
+    const chrono = t < tp || t > S.s4.t0 ? 0 : run * 480;                // degrees: a turn and a third
+    const chronoA = prog(t, S.s3.t0 - 0.1, 0.3) * (1 - 0.7 * prog(t, S.s4.t0, 0.4)) * (1 - prog(t, S.s5.t0, 0.3));
     const ch = $("w-hand-chrono");
     ch.setAttribute("transform", `rotate(${n2(chrono % 360)})`);
     ch.setAttribute("opacity", n2(Math.max(chronoA, handsA > 0.5 ? handsA : chronoA)));
@@ -155,10 +155,10 @@
     $("w-push-top").setAttribute("transform", `translate(${n2(-0.85 * press)},0)`);
 
     // ---- blue rings on what the sentence is about
-    ring("w-hi-sec", win(t, S.s4.t0, S.s4.t1, 0.25, 0.3), t);
-    ring("w-hi-hr", win(t, C.left - 0.05, S.s3.t1 + 0.1, 0.2, 0.3), t);
+    ring("w-hi-sec", 0, t);
+    ring("w-hi-hr", win(t, C.left - 0.05, S.s4.t1 + 0.1, 0.2, 0.3), t);
     ring("w-hi-min", win(t, C.right - 0.05, C.left + 0.2, 0.2, 0.3), t);
-    ring("w-hi-push-top", win(t, S.s2.t0 + 0.1, C.press + 0.8, 0.2, 0.3), t);
+    ring("w-hi-push-top", win(t, S.s3.t0 + 0.1, C.press + 0.8, 0.2, 0.3), t);
     ring("w-hi-push-bot", 0, t);
     $("w-bezel-hi").setAttribute("opacity", 0);
 

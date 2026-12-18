@@ -9,17 +9,17 @@
   "pause_scene": 0.4,
   "hold_last": 0.9,
   "end_card": 2.6,
-  "spoken": {},
+  "spoken": {"تسوي؟": "تسوي؟..."},
   "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
   "scenes": [
     {"id": "s1", "label": "COSMOGRAPH DAYTONA · REF. 126500LN",
-     "phrases": ["إذا ربيعك@friend قال لك: خمس@five دقايق وأوصل، / لازم يكون عندك ديتونا@dayt عشان تحسبها."]},
-    {"id": "s2", "label": "PRESS · THE CENTRE HAND COUNTS · SPED UP", "box": ["PUSHER AT 2", "START"],
+     "phrases": ["إذا ربيعك@friend قال لك: خمس@five دقايق بوصل، / شو تسوي؟@what"]},
+    {"id": "s2", "label": "IT COUNTS FOR YOU", "box": ["THE DAYTONA", "A STOPWATCH"],
+     "phrases": ["لازم@must يكون عندك ديتونا@dayt، / لأنها تحسب لك بالثواني."]},
+    {"id": "s3", "label": "PRESS · THE CENTRE HAND COUNTS · SPED UP", "box": ["PUSHER AT 2", "START"],
      "phrases": ["اضغط@press الزر، / والعقرب@big الكبير يبدأ يعد."]},
-    {"id": "s3", "label": "RIGHT · MINUTES   LEFT · HOURS   · SPED UP", "box": ["COUNTERS", "30 MIN · 12 H"],
+    {"id": "s4", "label": "RIGHT · MINUTES   LEFT · HOURS   · SPED UP", "box": ["COUNTERS", "30 MIN · 12 H"],
      "phrases": ["وصل@late بعد ساعة؟ / اليمين@right الدقايق، واليسار@left الساعات."]},
-    {"id": "s4", "label": "BOTTOM · SMALL SECONDS", "box": ["BOTTOM CIRCLE", "NEVER STOPS"],
-     "phrases": ["واللي@under تحت؟ / ثواني الوقت العادي، وما تقف أبد."]},
     {"id": "s5", "label": "WRITE THE WORD · WE SEND THE DETAILS", "box": ["COMMENT", "باندا"], "box_arabic": true,
      "phrases": ["تبيها؟@want اكتب باندا|b@word بالتعليقات، / وأرسل لك التوفر والسعر."]}
   ]
