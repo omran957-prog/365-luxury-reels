@@ -26,13 +26,10 @@
   // centre x, centre y, pixels per unit (the dial's radius is 15 units), tilt in degrees
   const POSE = {
     s1: [520, 1140, 19.6, 0],                                // the whole watch
-    s2: [430, 1130, 25.0, 0],                                // pushers and crown in view
-    s3: [520, 1010, 30.0, 0],                                // the bottom circle
-    s4: [430, 1130, 25.0, 0],                                // pusher at 2 and the centre hand
-    s5: [520, 1110, 29.0, 0],                                // the two upper circles
-    s6: [520, 1170, 31.0, 0],                                // the bezel
-    s7: [500, 1150, 19.0, -7],
-    s8: [500, 1150, 19.0, -7],
+    s2: [430, 1130, 25.0, 0],                                // pusher at 2 and the centre hand
+    s3: [520, 1110, 29.0, 0],                                // the two upper circles
+    s4: [520, 1010, 30.0, 0],                                // the bottom circle
+    s5: [500, 1150, 19.0, -7],
   };
   function poseOf(i, t) {
     const sc = F.scenes[i], p = POSE[sc.id];
@@ -129,49 +126,48 @@
   function seek(t) {
     const pose = watchPose(t);
     $("watch").setAttribute("transform", `translate(${n2(pose[0])},${n2(pose[1])}) rotate(${n2(pose[3])}) scale(${pose[2].toFixed(4)})`);
-    const end = S.s8.t0;
 
     // ---- the hands: 10:10 and the centre hand at 12 while the watch is shown whole; lifted off while the dial is read
-    const handsA = 1 - win(t, S.s2.t0 + 0.05, S.s7.t0 + 0.4, 0.4, 0.4);
+    const handsA = 1 - win(t, S.s2.t0 + 0.05, S.s5.t0 + 0.4, 0.4, 0.4);
     $("w-hands").setAttribute("opacity", n2(handsA));
     $("w-hand-hour").setAttribute("transform", "rotate(305.3)");
     $("w-hand-min").setAttribute("transform", `rotate(${n2(60 + t * 0.1)})`);
 
-    // ---- the centre hand: waits at 12, starts at the press, runs through scene 4, then rests
-    const tp = C.press + 0.28, tEnd = S.s4.t1 - 0.2;
+    // ---- the centre hand: waits at 12, starts at the press, runs through scene 2 (sped up), rests, is reset
+    const tp = C.press + 0.28, tEnd = S.s2.t1 - 0.2;
     const run = clamp((t - tp) / (tEnd - tp), 0, 1);
-    const chrono = t < tp || t > S.s6.t0 ? 0 : run * 480;                // degrees: a turn and a third, sped up, then reset
-    const chronoA = prog(t, S.s4.t0 - 0.1, 0.3) * (1 - 0.7 * prog(t, S.s5.t0, 0.4)) * (1 - prog(t, S.s6.t0, 0.3));
+    const chrono = t < tp || t > S.s3.t0 ? 0 : run * 480;                // degrees: a turn and a third
+    const chronoA = prog(t, S.s2.t0 - 0.1, 0.3) * (1 - 0.7 * prog(t, S.s3.t0, 0.4)) * (1 - prog(t, S.s4.t0, 0.3));
     const ch = $("w-hand-chrono");
     ch.setAttribute("transform", `rotate(${n2(chrono % 360)})`);
     ch.setAttribute("opacity", n2(Math.max(chronoA, handsA > 0.5 ? handsA : chronoA)));
 
     // ---- the small seconds: the only circle that never stops (real speed)
     $("w-sub-sec").setAttribute("transform", `rotate(${n2((t * 6 + 24) % 360)})`);
-    // ---- the counters: one full turn each, shown in scene 5
-    const pr = eio(prog(t, C.right + 0.15, Math.max(0.6, C.left - C.right - 0.15)));
-    const pl = eio(prog(t, C.left + 0.15, Math.max(0.6, S.s5.t1 - C.left - 0.5)));
+    // ---- the counters in scene 3: the minutes make a full turn (30 min), the hours reach one hour
+    const pr = eio(prog(t, C.right + 0.1, Math.max(0.6, C.left - C.right - 0.1)));
+    const pl = eio(prog(t, C.left + 0.1, 0.9));
     $("w-sub-min").setAttribute("transform", `rotate(${n2(360 * pr)})`);
-    $("w-sub-hr").setAttribute("transform", `rotate(${n2(360 * pl)})`);
+    $("w-sub-hr").setAttribute("transform", `rotate(${n2(30 * pl)})`);
 
     // ---- the pusher at 2 goes in when it is pressed
     const press = Math.sin(Math.PI * prog(t, C.press, 0.32)) ** 0.7;
     $("w-push-top").setAttribute("transform", `translate(${n2(-0.85 * press)},0)`);
 
     // ---- blue rings on what the sentence is about
-    ring("w-hi-sec", win(t, C.one - 0.1, S.s1.t1 + 0.1, 0.25, 0.3) * (1 - prog(t, S.s1.t1, 0.01)) + win(t, S.s3.t0, S.s3.t1, 0.25, 0.3), t);
-    ring("w-hi-hr", win(t, C.three - 0.1, C.one - 0.05, 0.25, 0.15) + 0.0 + win(t, C.left - 0.05, S.s5.t1 + 0.1, 0.2, 0.3), t);
-    ring("w-hi-min", win(t, C.three - 0.1, C.one - 0.05, 0.25, 0.15) + win(t, C.right - 0.05, C.left + 0.2, 0.2, 0.3), t);
-    ring("w-hi-push-top", win(t, S.s2.t0 + 0.3, S.s2.t1, 0.25, 0.3) + win(t, S.s4.t0 + 0.1, C.press + 0.7, 0.2, 0.3), t);
-    ring("w-hi-push-bot", win(t, S.s2.t0 + 0.5, S.s2.t1, 0.25, 0.3), t);
-    $("w-bezel-hi").setAttribute("opacity", n2(win(t, C.bezel - 0.05, S.s6.t1, 0.25, 0.3)));
+    ring("w-hi-sec", win(t, S.s4.t0, S.s4.t1, 0.25, 0.3), t);
+    ring("w-hi-hr", win(t, C.left - 0.05, S.s3.t1 + 0.1, 0.2, 0.3), t);
+    ring("w-hi-min", win(t, C.right - 0.05, C.left + 0.2, 0.2, 0.3), t);
+    ring("w-hi-push-top", win(t, S.s2.t0 + 0.1, C.press + 0.8, 0.2, 0.3), t);
+    ring("w-hi-push-bot", 0, t);
+    $("w-bezel-hi").setAttribute("opacity", 0);
 
     // ---- the boxes at the foot of the picture
-    F.scenes.forEach((sc) => { if ($("bx-" + sc.id)) pop("bx-" + sc.id, t, sc.t0 + 0.5, sc.id === "s8" ? F.end0 + 1 : sc.t1 - 0.05); });
+    F.scenes.forEach((sc, i) => { if ($("bx-" + sc.id)) pop("bx-" + sc.id, t, sc.t0 + 0.5, i === F.scenes.length - 1 ? F.end0 + 1 : sc.t1 - 0.05); });
 
-    // ---- scene 7: the watch again, with its name on a tag
-    const tg = $("tag"), tt = t - (S.s7.t0 + 0.35);
-    if (tt <= 0 || t > S.s8.t1 + 1) tg.setAttribute("opacity", 0);
+    // ---- the last scene: the watch with its name on a tag
+    const tg = $("tag"), tt = t - (S.s5.t0 + 0.35);
+    if (tt <= 0) tg.setAttribute("opacity", 0);
     else {
       const swing = 2.5 + 11 * Math.exp(-1.5 * tt) * Math.cos(5.4 * tt);
       tg.setAttribute("opacity", n2(prog(tt, 0, 0.18)));

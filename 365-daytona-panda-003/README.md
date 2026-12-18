@@ -1,6 +1,6 @@
 # Episode 3 · Cosmograph Daytona 126500LN ("Panda"): three circles
 
-Status: **drawing and animation built, silent, estimated timing. No voice yet.**
+Status: **drawing and animation built, silent, estimated timing. No voice yet.** Script: "if your friend (ربيعك) says five minutes", five scenes, 250 characters of voice text (about 250 ElevenLabs credits, waiting for approval).
 
 - Script and scenes: `config/film.json` (8 scenes, comment word «باندا» at the end, "available on order").
 - Drawing: `src/watch_svg.py`. Sub-dial positions, markers and lettering were measured on Rolex's catalogue image of
@@ -11,5 +11,5 @@ Status: **drawing and animation built, silent, estimated timing. No voice yet.**
 - Sped-up parts are labelled on screen (centre hand in scene 4, counters shown as one full turn in scene 5). The small seconds
   run at real speed.
 - Build: `python3 src/build_page.py`, `node src/render.js`, `python3 tools/voice.py align ...`, `python3 tools/mix.py` (same as episode 4 of the series folder `365-oyster-perpetual-41-count`).
-- Voice text: 313 characters (about 313 ElevenLabs credits). Not generated: waits for approval.
+- Voice text: 250 characters. Not generated: waits for approval.
 - Not checked: Arabic wording by a native speaker; "12 ساعة" is spoken as "اثني عشر".

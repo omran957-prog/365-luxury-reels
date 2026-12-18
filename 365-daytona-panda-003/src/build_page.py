@@ -210,7 +210,7 @@ def art_layers(cfg: dict) -> tuple[str, str]:
   <path d="M-128,2 L-152,26 L-152,128 L152,128 L152,26 L128,2 Z" fill="#5C4E38" opacity="0.14" transform="translate(4,5)"/>
   <path d="M-128,2 L-152,26 L-152,128 L152,128 L152,26 L128,2 Z" fill="{BOX_FILL}" stroke="{INK}" stroke-width="2.4" stroke-linejoin="round"/>
   <circle cx="0" cy="22" r="6" fill="#EBE6DC" stroke="{INK}" stroke-width="2"/>
-  <text class="tg" x="0" y="72" fill="{INK}">COSMOGRAPH DAYTONA</text><text class="tg2" x="0" y="106" fill="{GREEN}">REF. 126500LN</text></g>
+  <text class="tg" x="0" y="72" fill="{INK}">COSMOGRAPH DAYTONA</text><text class="tg2" x="0" y="106" fill="{GREEN}">AVAILABLE ON ORDER</text></g>
 """
     return "", front
 
