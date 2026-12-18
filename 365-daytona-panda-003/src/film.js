@@ -28,8 +28,9 @@
     s1: [520, 1140, 19.6, 0],                                // the whole watch
     s2: [520, 1130, 23.0, 0],                                // closer, hands still on
     s3: [430, 1130, 25.0, 0],                                // pusher at 2 and the centre hand
-    s4: [520, 1110, 29.0, 0],                                // the two upper circles
-    s5: [500, 1150, 19.0, -7],
+    s4: [520, 1110, 29.0, 0],                                // the left counter takes one step
+    s5: [520, 1110, 29.0, 0],                                // the joke, same picture
+    s6: [500, 1150, 19.0, -7],
   };
   function poseOf(i, t) {
     const sc = F.scenes[i], p = POSE[sc.id];
@@ -128,7 +129,7 @@
     $("watch").setAttribute("transform", `translate(${n2(pose[0])},${n2(pose[1])}) rotate(${n2(pose[3])}) scale(${pose[2].toFixed(4)})`);
 
     // ---- the hands: 10:10 and the centre hand at 12 while the watch is shown whole; lifted off while the dial is read
-    const handsA = 1 - win(t, S.s3.t0 + 0.05, S.s5.t0 + 0.4, 0.4, 0.4);
+    const handsA = 1 - win(t, S.s3.t0 + 0.05, S.s6.t0 + 0.4, 0.4, 0.4);
     $("w-hands").setAttribute("opacity", n2(handsA));
     $("w-hand-hour").setAttribute("transform", "rotate(305.3)");
     $("w-hand-min").setAttribute("transform", `rotate(${n2(60 + t * 0.1)})`);
@@ -137,18 +138,17 @@
     const tp = C.press + 0.28, tEnd = S.s3.t1 - 0.2;
     const run = clamp((t - tp) / (tEnd - tp), 0, 1);
     const chrono = t < tp || t > S.s4.t0 ? 0 : run * 480;                // degrees: a turn and a third
-    const chronoA = prog(t, S.s3.t0 - 0.1, 0.3) * (1 - 0.7 * prog(t, S.s4.t0, 0.4)) * (1 - prog(t, S.s5.t0, 0.3));
+    const chronoA = prog(t, S.s3.t0 - 0.1, 0.3) * (1 - 0.7 * prog(t, S.s4.t0, 0.4)) * (1 - prog(t, S.s6.t0, 0.3));
     const ch = $("w-hand-chrono");
     ch.setAttribute("transform", `rotate(${n2(chrono % 360)})`);
     ch.setAttribute("opacity", n2(Math.max(chronoA, handsA > 0.5 ? handsA : chronoA)));
 
     // ---- the small seconds: the only circle that never stops (real speed)
     $("w-sub-sec").setAttribute("transform", `rotate(${n2((t * 6 + 24) % 360)})`);
-    // ---- the counters in scene 3: the minutes make a full turn (30 min), the hours reach one hour
-    const pr = eio(prog(t, C.late + 0.1, Math.max(0.8, C.change - C.late - 0.2)));
-    const pl = eio(prog(t, C.late + 0.1, Math.max(0.8, C.change - C.late - 0.2)));
-    $("w-sub-min").setAttribute("transform", `rotate(${n2(720 * pr)})`);
+    // ---- the left counter takes one step (30 degrees = one hour) in scene 4; the minute counter has been round twice by then
+    const pl = eio(prog(t, C.step - 0.15, 0.8));
     $("w-sub-hr").setAttribute("transform", `rotate(${n2(30 * pl)})`);
+    $("w-sub-min").setAttribute("transform", "rotate(0)");
 
     // ---- the pusher at 2 goes in when it is pressed
     const press = Math.sin(Math.PI * prog(t, C.press, 0.32)) ** 0.7;
@@ -158,8 +158,8 @@
     ring("w-hi-sec", 0, t);
     // scene 2: the sentence names the three counters one after the other, and each one lights up as it is named
     const w2 = (a, b) => win(t, a - 0.05, b, 0.15, 0.2);
-    ring("w-hi-hr", w2(C.hrs, S.s2.t1) + win(t, C.late, S.s4.t1 + 0.1, 0.2, 0.3), t);
-    ring("w-hi-min", w2(C.mins, C.hrs + 0.1) + win(t, C.late, S.s4.t1 + 0.1, 0.2, 0.3), t);
+    ring("w-hi-hr", w2(C.hrs, S.s2.t1) + win(t, C.leftc - 0.05, S.s5.t1 + 0.1, 0.2, 0.3), t);
+    ring("w-hi-min", w2(C.mins, C.hrs + 0.1), t);
     $("w-hi-hand").setAttribute("opacity", n2(w2(C.secs, C.mins + 0.1) * (0.8 + 0.2 * Math.sin(t * 6.5))));
     const bv = $("bx-s2-v"), word = t < C.mins ? "SECONDS" : t < C.hrs ? "MINUTES" : "HOURS";
     if (bv && bv.textContent !== word) bv.textContent = word;
@@ -171,7 +171,7 @@
     F.scenes.forEach((sc, i) => { if ($("bx-" + sc.id)) pop("bx-" + sc.id, t, sc.t0 + 0.5, i === F.scenes.length - 1 ? F.end0 + 1 : sc.t1 - 0.05); });
 
     // ---- the last scene: the watch with its name on a tag
-    const tg = $("tag"), tt = t - (S.s5.t0 + 0.35);
+    const tg = $("tag"), tt = t - (S.s6.t0 + 0.35);
     if (tt <= 0) tg.setAttribute("opacity", 0);
     else {
       const swing = 2.5 + 11 * Math.exp(-1.5 * tt) * Math.cos(5.4 * tt);

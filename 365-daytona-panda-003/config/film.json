@@ -45,17 +45,28 @@
     },
     {
       "id": "s4",
-      "label": "ONE HOUR LATER · SPED UP",
+      "label": "LEFT · ONE STEP = ONE HOUR",
       "box": [
-        "AFTER AN HOUR",
-        "30 MIN · 12 H"
+        "ONE STEP",
+        "= 1 HOUR"
       ],
       "phrases": [
-        "وإذا@late وصل بعد ساعة؟ / غيّر@change ربيعك أحسن."
+        "واليسار؟@leftc / كل ما تقدم خطوة،@step يعني مرت ساعة."
       ]
     },
     {
       "id": "s5",
+      "label": "ONE HOUR LATER",
+      "box": [
+        "AFTER AN HOUR",
+        "LEFT COUNTER +1"
+      ],
+      "phrases": [
+        "وإذا@late ربيعك وصل بعد ساعة؟ / غيّره@change أحسن."
+      ]
+    },
+    {
+      "id": "s6",
       "label": "WRITE THE WORD · WE SEND THE DETAILS",
       "box": [
         "COMMENT",
