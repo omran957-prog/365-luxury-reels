@@ -2,7 +2,7 @@
   "title": "If your friend says five minutes (Cosmograph Daytona, ref. 126500LN, white dial)",
   "fps": 30,
   "handle": "@365_LUXURY_AE",
-  "cta": "اكتبوا «باندا» بالتعليقات",
+  "cta": "اكتب لنا «ديتونا» بالتعليقات",
   "start": 0.1,
   "pause_comma": 0.15,
   "pause_phrase": 0.22,
@@ -59,11 +59,11 @@
       "label": "WRITE THE WORD · WE SEND THE DETAILS",
       "box": [
         "COMMENT",
-        "باندا"
+        "ديتونا"
       ],
       "box_arabic": true,
       "phrases": [
-        "تبيها؟@want اكتب باندا|b@word بالتعليقات، / وأرسل لك التوفر والسعر."
+        "اكتب@write لنا ديتونا|b@word في التعليقات، / ونرسل لك@send تفاصيل الساعة."
       ]
     }
   ]

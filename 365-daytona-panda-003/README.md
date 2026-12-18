@@ -1,6 +1,6 @@
 # Episode 3 · Cosmograph Daytona 126500LN ("Panda"): three circles
 
-Status: **drawing and animation built, silent, estimated timing. No voice yet.** Script: "if your friend (ربيعك) says five minutes, what do you do?", seconds/minutes/hours each lit as named, joke at the end, 231 characters of voice text (about 231 ElevenLabs credits, waiting for approval).
+Status: **drawing and animation built, silent, estimated timing. No voice yet.** Script: "if your friend (ربيعك) says five minutes, what do you do?", seconds/minutes/hours lit as named, joke, then the comment word «ديتونا». 231 characters of voice text (about 231 ElevenLabs credits, waiting for approval).
 
 - Script and scenes: `config/film.json` (8 scenes, comment word «باندا» at the end, "available on order").
 - Drawing: `src/watch_svg.py`. Sub-dial positions, markers and lettering were measured on Rolex's catalogue image of
