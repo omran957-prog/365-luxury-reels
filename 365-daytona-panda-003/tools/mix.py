@@ -2,7 +2,7 @@
 
     python3 tools/mix.py
 
-    build/picture.mp4 (silent) + assets/audio/voice.wav  ->  output/365_How_Many_Times_OP41.mp4
+    build/picture.mp4 (silent) + assets/audio/voice.wav  ->  output/365_Daytona_Panda_003.mp4
 
 What is done to the voice, and nothing else:
     high-pass at 70 Hz    rumble below the voice
@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = os.path.join(ROOT, "assets", "audio", "voice.wav")
 PICTURE = os.path.join(ROOT, "build", "picture.mp4")
 MIX = os.path.join(ROOT, "build", "mix.wav")
-OUT = os.path.join(ROOT, "output", "365_How_Many_Times_OP41.mp4")
+OUT = os.path.join(ROOT, "output", "365_Daytona_Panda_003.mp4")
 
 TARGET_LUFS = -15.5
 CEILING_DB = -2.0        # limiter ceiling; AAC coding moves peaks a little, the delivered file is checked at -1.5

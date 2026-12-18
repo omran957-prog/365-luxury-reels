@@ -1,15 +1,18 @@
-# Episode 3 · Cosmograph Daytona 126500LN ("Panda"): three circles
+# Episode 3 · Cosmograph Daytona 126500LN ("Panda"): five minutes
 
-Status: **drawing and animation built, silent, estimated timing (25.7 s). No voice yet.** Six scenes: question, it counts s/m/h, press, left counter one step = one hour, joke, comment word «ديتونا». 273 characters of voice text (about 273 ElevenLabs credits, waiting for approval).
+Status: **voiced and rendered, not posted.** Reel: `publish/365_Daytona_Panda_003_reel.mp4` (26.9 s, 1080×1920, 30 fps),
+cover `publish/cover.jpg`, caption `publish/caption.txt`, script and DM reply in `SCRIPT.md`.
 
-- Script and scenes: `config/film.json` (8 scenes, comment word «باندا» at the end, "available on order").
+- Six scenes: question hook, it counts seconds/minutes/hours (each ring lit as it is named), press, left counter one step = one hour,
+  joke, comment word «ديتونا». The watch is on order: the end tag says "AVAILABLE ON ORDER".
+- Voice: ElevenLabs `eleven_v4`, the owner's cloned voice ("365"), one take of 273 characters (136.5 credits). Two silences
+  lengthened afterwards: +0.35 s after «شو تسوي؟», +0.25 s before «غيّره أحسن». Captions aligned to ElevenLabs word times,
+  corrected against the sound (`config/word_times.json`).
 - Drawing: `src/watch_svg.py`. Sub-dial positions, markers and lettering were measured on Rolex's catalogue image of
   m126500ln-0001 (dial radius 449.5 px = 15 units; sub-dials at (±7.16, −0.9) and (0, 7.2), outer radius 4.74, inner 3.46).
-  The image itself is not committed and not used in the film. It is a drawing, not a photograph.
-- Tachymetre numerals follow angle = 21600 / n degrees from 12 o'clock (400 at 54°, 240 at 90°, 60 at 360°); only the numerals
-  visible on Rolex's image are drawn.
-- Sped-up parts are labelled on screen (centre hand in scene 4, counters shown as one full turn in scene 5). The small seconds
-  run at real speed.
-- Build: `python3 src/build_page.py`, `node src/render.js`, `python3 tools/voice.py align ...`, `python3 tools/mix.py` (same as episode 4 of the series folder `365-oyster-perpetual-41-count`).
-- Voice text: 273 characters. Not generated: waits for approval.
-- Not checked: Arabic wording by a native speaker; "12 ساعة" is spoken as "اثني عشر".
+  The image itself is not committed and not used in the film. It is a drawing, not a photograph. Case, pushers and bracelet were not measured.
+- Tachymetre numerals follow angle = 21600 / n degrees from 12 o'clock (400 at 54°, 240 at 90°, 60 at 360°).
+- The centre hand in scene 3 is sped up and labelled SPED UP; the small seconds run at real speed.
+- Build: `python3 src/build_page.py`, `node src/render.js`, `python3 tools/voice.py align TAKE --asr WORDS.json`,
+  `python3 tools/mix.py` (−15.5 LUFS), `python3 src/quality_control.py`.
+- Not checked: nobody has listened to the voice yet (pronunciation of «ربيعك», «بوصل», «ديتونا», tone of the joke).

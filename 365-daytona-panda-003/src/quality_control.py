@@ -25,7 +25,7 @@ import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-DEFAULT = os.path.join(ROOT, "output", "365_How_Many_Times_OP41.mp4")
+DEFAULT = os.path.join(ROOT, "output", "365_Daytona_Panda_003.mp4")
 
 # Sound.  The reference reel measures -15.4 LUFS with a true peak of -1.4 dBFS; the mix aims at -15.5.
 LUFS_RANGE = (-16.5, -14.5)

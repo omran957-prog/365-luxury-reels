@@ -1,0 +1,275 @@
+{
+ "file": "output/365_Daytona_Panda_003.mp4",
+ "timing": "measured",
+ "checks": {
+  "file": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "frames": 806,
+   "duration": 26.867,
+   "pix_fmt": "yuv420p",
+   "audio": "aac,48000,2,26.867000",
+   "frames_expected": 806,
+   "ok": true
+  },
+  "stillness": {
+   "threshold": 0.054,
+   "reference_reel": {
+    "mean_change": 0.57,
+    "quiet_half_seconds": [
+     0.014,
+     0.054
+    ],
+    "closing_card": 0.0
+   },
+   "scenes": [
+    {
+     "scene": "s1",
+     "mean_change": 0.24,
+     "quietest_half_second": 0.21,
+     "at_s": 2.4,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2",
+     "mean_change": 1.058,
+     "quietest_half_second": 0.279,
+     "at_s": 5.73,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s3",
+     "mean_change": 2.429,
+     "quietest_half_second": 0.472,
+     "at_s": 11.03,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s4",
+     "mean_change": 2.538,
+     "quietest_half_second": 0.511,
+     "at_s": 14.8,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s5",
+     "mean_change": 0.85,
+     "quietest_half_second": 0.505,
+     "at_s": 17.47,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s6",
+     "mean_change": 2.061,
+     "quietest_half_second": 0.146,
+     "at_s": 23.33,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "end",
+     "mean_change": 0.308,
+     "quietest_half_second": 0.02,
+     "at_s": 26.33,
+     "judged": false,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "first_frame": {
+   "caption_ink_px": 810,
+   "drawing_dark_px": 4822,
+   "ok": true
+  },
+  "words": {
+   "max_letters_per_s": 21,
+   "phrases": [
+    {
+     "phrase": "إذا ربيعك قال لك: خمس دقايق بوصل، شو تسوي؟",
+     "letters": 31,
+     "on_screen_s": 4.24,
+     "complete_for_s": 0.74,
+     "letters_per_s": 7.8,
+     "ok": true
+    },
+    {
+     "phrase": "لازم يكون عندك ديتونا، تحسب لك الثواني، والدقايق، والساعات.",
+     "letters": 47,
+     "on_screen_s": 5.19,
+     "complete_for_s": 0.78,
+     "letters_per_s": 9.5,
+     "ok": true
+    },
+    {
+     "phrase": "اضغط الزر، والعقرب الكبير يبدأ يعد.",
+     "letters": 28,
+     "on_screen_s": 3.01,
+     "complete_for_s": 0.43,
+     "letters_per_s": 10.1,
+     "ok": true
+    },
+    {
+     "phrase": "واليسار؟ كل ما تقدم خطوة، يعني مرت ساعة.",
+     "letters": 30,
+     "on_screen_s": 3.5,
+     "complete_for_s": 0.41,
+     "letters_per_s": 9.2,
+     "ok": true
+    },
+    {
+     "phrase": "وإذا ربيعك وصل بعد ساعة؟ غيّره أحسن.",
+     "letters": 27,
+     "on_screen_s": 3.36,
+     "complete_for_s": 0.48,
+     "letters_per_s": 8.7,
+     "ok": true
+    },
+    {
+     "phrase": "اكتب لنا ديتونا في التعليقات، ونرسل لك تفاصيل الساعة.",
+     "letters": 43,
+     "on_screen_s": 4.86,
+     "complete_for_s": 1.57,
+     "letters_per_s": 9.3,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "edges": {
+   "safe": {
+    "top": 130,
+    "bottom": 1560,
+    "right": 1000
+   },
+   "text_boxes": 70,
+   "outside": [],
+   "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 26.867,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.5,
+    "lra": 3.8,
+    "true_peak_dbfs": -2.6,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 11,
+    "of_words": 48,
+    "worst_s": 0.01,
+    "allowed_s": 0.05,
+    "speech_ends_s": 22.96,
+    "closing_card_from_s": 24.255,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.11,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "إذا",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 2.99,
+      "pause_before_s": 0.29,
+      "where": "word start",
+      "word": "شو",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 4.34,
+      "pause_before_s": 0.68,
+      "where": "word start",
+      "word": "لازم",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 6.3,
+      "pause_before_s": 0.33,
+      "where": "word start",
+      "word": "تحسب",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 9.54,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "اضغط",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 10.49,
+      "pause_before_s": 0.12,
+      "where": "word start",
+      "word": "والعقرب",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 12.54,
+      "pause_before_s": 0.39,
+      "where": "word start",
+      "word": "واليسار؟",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 13.38,
+      "pause_before_s": 0.23,
+      "where": "word start",
+      "word": "كل",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 16.04,
+      "pause_before_s": 0.27,
+      "where": "word start",
+      "word": "وإذا",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 18.28,
+      "pause_before_s": 0.59,
+      "where": "word start",
+      "word": "غيّره",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 19.4,
+      "pause_before_s": 0.33,
+      "where": "word start",
+      "word": "اكتب",
+      "caption_minus_sound_s": -0.0
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, cloned voice of the owner (artificial voice); two pauses lengthened by 0.35 s and 0.25 s",
+   "music": null,
+   "sound_effects": null
+  }
+ },
+ "passed": true,
+ "not_checked": [
+  "how it looks to a person",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
+  "the wording of the Arabic"
+ ]
+}

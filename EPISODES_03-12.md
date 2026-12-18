@@ -8,7 +8,9 @@ Arabic: to be read by a native speaker. Facts checked by web search on
 
 ---
 
-## 3 · Cosmograph Daytona 126500LN, white dial ("Panda") · word: باندا
+## 3 · Cosmograph Daytona 126500LN, white dial ("Panda") · word: ديتونا
+
+**Made (18 Dec 2026):** `365-daytona-panda-003/`, new story script in its `SCRIPT.md` (friend says "five minutes", the watch counts, joke ending, comment «ديتونا»). The draft below was replaced.
 
 1. ثلاث دوائر في الباندا… / وحدة بس تمشي على طول. ليش؟
 2. لأن الديتونة / ساعة إيقاف.
