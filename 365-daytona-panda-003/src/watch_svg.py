@@ -225,20 +225,25 @@ def _sub_ring(key: str) -> str:
         a = i * step
         if i in labels:
             continue
+        if key == "sec" and i % 10:                         # the seconds ring carries one mark every ten seconds
+            continue
         r0 = SUB_IN + 0.08
-        r1 = SUB_IN + (0.62 if i % major == 0 else 0.34)
+        r1 = SUB_IN + (0.62 if (i % major == 0 or key == "sec") else 0.34)
         x0, y0 = _pol(r0, a)
         x1, y1 = _pol(r1, a)
         ticks.append(f"M{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)}")
     for i, s in labels.items():
         a = i * step
         x, y = _pol(rt + 0.02, a)
+        y += 0.08
         rot = 0.0 if (key == "hr" and i in (0, 6)) else a
         nums.append(f'<text x="{_f(x)}" y="{_f(y + 0.3)}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" '
-                    f'font-size="0.95" fill="#FFFFFF" transform="rotate({_f(rot)},{_f(x)},{_f(y)})">{s}</text>')
+                    f'font-size="1.2" fill="#FFFFFF" transform="rotate({_f(rot)},{_f(x)},{_f(y)})">{s}</text>')
     return (f'<g id="w-sub-{key}-ring" transform="translate({_f(cx)},{_f(cy)})">'
             f'<circle r="{_f(SUB_OUT + 0.1)}" fill="{INK}" opacity="0.22" transform="translate(0.12,0.16)"/>'
-            f'<circle r="{_f(SUB_OUT)}" fill="{INK}"/><circle r="{_f(SUB_IN)}" fill="#FFFFFF" stroke="{INK}" stroke-width="0.07"/>'
+            f'<circle r="{_f(SUB_OUT)}" fill="{INK}"/>'
+            + "".join(f'<circle r="{_f(SUB_IN + 0.09 + 0.085 * i)}" fill="none" stroke="#FFFFFF" stroke-width="0.022" opacity="0.22"/>' for i in range(14))
+            + f'<circle r="{_f(SUB_IN)}" fill="#FFFFFF" stroke="{INK}" stroke-width="0.07"/>'
             f'<path d="{" ".join(ticks)}" stroke="#FFFFFF" stroke-width="0.11" fill="none" stroke-linecap="butt"/>'
             f'{"".join(nums)}</g>')
 
@@ -250,35 +255,70 @@ def _needle(hid: str, key: str, length: float, tail: float = 0.9) -> str:
             f'<circle r="0.3" fill="{METAL}" stroke="{INK}" stroke-width="0.06"/></g><circle r="0.1" fill="{INK}"/></g>')
 
 
+def _pencil(h: int, r0: float, r1: float, w: float) -> str:
+    """An applied hour marker as on the Daytona dial: a bar with a flat outer end and a point towards the centre."""
+    tip = w * 0.85
+    pts = [(-w / 2, -r1), (w / 2, -r1), (w / 2, -r0 - tip), (0, -r0), (-w / 2, -r0 - tip)]
+    d = "M" + " L".join(f"{_f(x)},{_f(y)}" for x, y in pts) + " Z"
+    k = 0.16
+    pin = [(-w / 2 + k, -r1 + k), (w / 2 - k, -r1 + k), (w / 2 - k, -r0 - tip + k * 0.4), (0, -r0 - k * 1.3), (-w / 2 + k, -r0 - tip + k * 0.4)]
+    di = "M" + " L".join(f"{_f(x)},{_f(y)}" for x, y in pin) + " Z"
+    return (f'<g transform="rotate({h * 30})">'
+            f'<path d="{d}" fill="{INK}" opacity="0.28" transform="translate(0.1,0.14)"/>'
+            f'<path d="{d}" fill="{METAL}" stroke="{INK}" stroke-width="0.06" stroke-linejoin="round"/>'
+            f'<path d="{di}" fill="#FFFFFF" stroke="{INK}" stroke-width="0.025" stroke-opacity="0.5" stroke-linejoin="round"/></g>')
+
+
+def _block(h: int, r0: float, r1: float, w: float) -> str:
+    """The short rectangular markers at 3, 6 and 9."""
+    rim = 0.15
+    return (f'<g transform="rotate({h * 30})">'
+            f'{_rrect(-w / 2 + 0.1, -r1 + 0.14, w, r1 - r0, 0.16, fill=INK, opacity=0.28)}'
+            f'{_rrect(-w / 2, -r1, w, r1 - r0, 0.16, fill=METAL, stroke=INK, stroke_width=0.06)}'
+            f'{_rrect(-w / 2 + rim, -r1 + rim, w - 2 * rim, r1 - r0 - 2 * rim, 0.08, fill="#FFFFFF", stroke=INK, stroke_width=0.025, stroke_opacity=0.5)}</g>')
+
+
 def _crown() -> str:
-    """The coronet at 12, drawn plainly, set a little higher than on the plain Oyster dial."""
-    tips = [(-1.42, -12.95), (-0.74, -13.65), (0.0, -13.95), (0.74, -13.65), (1.42, -12.95)]
-    base_y, half = -11.45, 0.86
-    d = f"M{_f(-half)},{_f(base_y)} "
-    for i, (x, y) in enumerate(tips):
-        d += f"L{_f(x)},{_f(y)} "
-        if i < 4:
-            nx = (x + tips[i + 1][0]) / 2
-            d += f"L{_f(nx * 0.62)},{_f(base_y - 0.55)} "
-    d += f"L{_f(half)},{_f(base_y)} Z"
-    balls = "".join(f'<circle cx="{_f(x)}" cy="{_f(y)}" r="0.2"/>' for x, y in tips)
-    return (f'<g fill="#FFFFFF" stroke="{INK}" stroke-width="0.07" stroke-linejoin="round"><path d="{d}"/>{balls}'
-            f'<ellipse cx="0" cy="-11.12" rx="0.86" ry="0.36"/><ellipse cx="0" cy="-11.12" rx="0.5" ry="0.15" fill="{INK}" stroke="none" opacity="0.55"/></g>')
+    """The coronet at 12: five prongs with a ball at each tip on an oval base, drawn as a line drawing."""
+    base = (0.0, -11.35)
+    tips = [(-1.5, -13.0), (-0.78, -13.75), (0.0, -14.05), (0.78, -13.75), (1.5, -13.0)]
+    feet = [(-0.62, -11.75), (-0.3, -11.85), (0.0, -11.88), (0.3, -11.85), (0.62, -11.75)]
+    prongs = []
+    for (tx, ty), (fx, fy) in zip(tips, feet):
+        nx, ny = ty - fy, -(tx - fx)
+        n = (nx * nx + ny * ny) ** 0.5
+        ux, uy = nx / n, ny / n
+        wb, wt = 0.2, 0.08
+        prongs.append(f"M{_f(fx - ux * wb)},{_f(fy - uy * wb)} L{_f(tx - ux * wt)},{_f(ty - uy * wt)} L{_f(tx + ux * wt)},{_f(ty + uy * wt)} L{_f(fx + ux * wb)},{_f(fy + uy * wb)} Z")
+    balls = "".join(f'<circle cx="{_f(x)}" cy="{_f(y - 0.05)}" r="0.24"/>' for x, y in tips)
+    return (f'<g fill="{METAL}" stroke="{INK}" stroke-width="0.06" stroke-linejoin="round">'
+            f'<path d="{" ".join(prongs)}"/>{balls}'
+            f'<path d="M-0.95,-11.75 Q0,-12.25 0.95,-11.75 L0.75,-11.2 Q0,-11.5 -0.75,-11.2 Z"/>'
+            f'<ellipse cx="0" cy="{_f(base[1])}" rx="0.78" ry="0.32"/><ellipse cx="0" cy="{_f(base[1])}" rx="0.46" ry="0.14" fill="#FFFFFF" stroke-width="0.04"/></g>')
 
 
 def _furniture() -> str:
     parts = []
-    dashes, fat = [], []
-    for m in range(60):
-        x0, y0 = _pol(0.936 * R, m * 6)
-        x1, y1 = _pol((0.975 if m % 5 == 0 else 0.968) * R, m * 6)
-        (fat if m % 5 == 0 else dashes).append(f"M{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)}")
-    parts.append(f'<path d="{" ".join(dashes)}" stroke="{INK}" stroke-width="0.07" fill="none"/>')
-    parts.append(f'<path d="{" ".join(fat)}" stroke="{INK}" stroke-width="0.14" fill="none"/>')
+    fine, sec, fat = [], [], []
+    for k in range(300):                                    # fifths of a second, as on the dial
+        a = k * 1.2
+        if k % 25 == 0:
+            r0, r1, lst = 0.925, 0.978, fat
+        elif k % 5 == 0:
+            r0, r1, lst = 0.935, 0.978, sec
+        else:
+            r0, r1, lst = 0.955, 0.978, fine
+        x0, y0 = _pol(r0 * R, a)
+        x1, y1 = _pol(r1 * R, a)
+        lst.append(f"M{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)}")
+    parts.append(f'<path d="{" ".join(fine)}" stroke="{INK}" stroke-width="0.035" fill="none" opacity="0.8"/>')
+    parts.append(f'<path d="{" ".join(sec)}" stroke="{INK}" stroke-width="0.065" fill="none"/>')
+    parts.append(f'<path d="{" ".join(fat)}" stroke="{INK}" stroke-width="0.13" fill="none"/>')
     for h in (1, 2, 4, 5, 7, 8, 10, 11):
-        parts.append(_baton(h, 0.735 * R, 0.895 * R, 0.95))
-    for h in (3, 6, 9):
-        parts.append(_baton(h, 0.858 * R, 0.93 * R, 0.8))
+        parts.append(_pencil(h, 0.735 * R, 0.915 * R, 0.9))
+    for h in (3, 9):
+        parts.append(_block(h, 0.832 * R, 0.915 * R, 1.05))
+    parts.append(_block(6, 0.85 * R, 0.915 * R, 0.8))
     parts.append(_crown())
     for key in SUB:
         parts.append(_sub_ring(key))
@@ -287,9 +327,14 @@ def _furniture() -> str:
     parts.append(_text(-0.49 * R, "SUPERLATIVE CHRONOMETER", 0.6, 9.6, 700))
     parts.append(_text(-0.427 * R, "OFFICIALLY CERTIFIED", 0.6, 7.3, 700))
     parts.append(_text(-0.37 * R, "COSMOGRAPH", 0.66, 6.1, 800))
-    parts.append(f'<text x="0" y="{_f(2.0)}" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="0.82" '
-                 f'textLength="3.7" lengthAdjust="spacingAndGlyphs" fill="{RED}" stroke="{INK}" stroke-opacity="0.35" stroke-width="0.05" paint-order="stroke">DAYTONA</text>')
-    parts.append(_text(0.915 * R, "SWISS MADE", 0.4, 4.4, 700))
+    cx, cy = SUB["sec"]
+    ra = SUB_OUT + 0.42
+    parts.append(f'<path id="daytona-arc" d="M{_f(cx + ra * math.sin(math.radians(-48)))},{_f(cy - ra * math.cos(math.radians(-48)))} '
+                 f'A{_f(ra)},{_f(ra)} 0 0 1 {_f(cx + ra * math.sin(math.radians(48)))},{_f(cy - ra * math.cos(math.radians(48)))}" fill="none"/>')
+    parts.append(f'<text font-family="JetBrains Mono" font-weight="800" font-size="0.78" fill="{RED}" letter-spacing="0.05">'
+                 f'<textPath href="#daytona-arc" startOffset="50%" text-anchor="middle">DAYTONA</textPath></text>')
+    parts.append(f'<text x="-1.45" y="{_f(0.935 * R)}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="0.4" fill="{INK}">SWISS</text>')
+    parts.append(f'<text x="1.45" y="{_f(0.935 * R)}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="0.4" fill="{INK}">MADE</text>')
     return "\n".join(parts)
 
 
