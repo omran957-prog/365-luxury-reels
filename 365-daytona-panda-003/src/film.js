@@ -145,9 +145,9 @@
     // ---- the small seconds: the only circle that never stops (real speed)
     $("w-sub-sec").setAttribute("transform", `rotate(${n2((t * 6 + 24) % 360)})`);
     // ---- the counters in scene 3: the minutes make a full turn (30 min), the hours reach one hour
-    const pr = eio(prog(t, C.right + 0.1, Math.max(0.6, C.left - C.right - 0.1)));
-    const pl = eio(prog(t, C.left + 0.1, 0.9));
-    $("w-sub-min").setAttribute("transform", `rotate(${n2(360 * pr)})`);
+    const pr = eio(prog(t, C.late + 0.1, Math.max(0.8, C.change - C.late - 0.2)));
+    const pl = eio(prog(t, C.late + 0.1, Math.max(0.8, C.change - C.late - 0.2)));
+    $("w-sub-min").setAttribute("transform", `rotate(${n2(720 * pr)})`);
     $("w-sub-hr").setAttribute("transform", `rotate(${n2(30 * pl)})`);
 
     // ---- the pusher at 2 goes in when it is pressed
@@ -156,8 +156,13 @@
 
     // ---- blue rings on what the sentence is about
     ring("w-hi-sec", 0, t);
-    ring("w-hi-hr", win(t, C.left - 0.05, S.s4.t1 + 0.1, 0.2, 0.3), t);
-    ring("w-hi-min", win(t, C.right - 0.05, C.left + 0.2, 0.2, 0.3), t);
+    // scene 2: the sentence names the three counters one after the other, and each one lights up as it is named
+    const w2 = (a, b) => win(t, a - 0.05, b, 0.15, 0.2);
+    ring("w-hi-hr", w2(C.hrs, S.s2.t1) + win(t, C.late, S.s4.t1 + 0.1, 0.2, 0.3), t);
+    ring("w-hi-min", w2(C.mins, C.hrs + 0.1) + win(t, C.late, S.s4.t1 + 0.1, 0.2, 0.3), t);
+    $("w-hi-hand").setAttribute("opacity", n2(w2(C.secs, C.mins + 0.1) * (0.8 + 0.2 * Math.sin(t * 6.5))));
+    const bv = $("bx-s2-v"), word = t < C.mins ? "SECONDS" : t < C.hrs ? "MINUTES" : "HOURS";
+    if (bv && bv.textContent !== word) bv.textContent = word;
     ring("w-hi-push-top", win(t, S.s3.t0 + 0.1, C.press + 0.8, 0.2, 0.3), t);
     ring("w-hi-push-bot", 0, t);
     $("w-bezel-hi").setAttribute("opacity", 0);

@@ -297,7 +297,9 @@ def _hands() -> str:
     """Hour, minute and the centre seconds hand of the chronograph; the three sub-dial hands are drawn with their dials."""
     chrono = (f'<g id="w-hand-chrono"><rect x="-0.07" y="{_f(-0.93 * R)}" width="0.14" height="{_f(0.93 * R + 4.4)}" fill="{METAL}" stroke="{INK}" stroke-width="0.04"/>'
               f'<rect x="-0.07" y="{_f(-0.93 * R)}" width="0.14" height="{_f(0.2 * R)}" fill="{RED}" stroke="none"/>'
-              f'<circle cx="0" cy="3.5" r="0.42" fill="{METAL}" stroke="{INK}" stroke-width="0.05"/></g>')
+              f'<circle cx="0" cy="3.5" r="0.42" fill="{METAL}" stroke="{INK}" stroke-width="0.05"/>'
+              f'<g id="w-hi-hand" opacity="0"><rect x="-0.3" y="{_f(-0.93 * R - 0.2)}" width="0.6" height="{_f(0.93 * R + 4.9)}" rx="0.3" fill="none" stroke="#FFFFFF" stroke-width="0.34"/>'
+              f'<rect x="-0.3" y="{_f(-0.93 * R - 0.2)}" width="0.6" height="{_f(0.93 * R + 4.9)}" rx="0.3" fill="none" stroke="{BLUE}" stroke-width="0.16"/></g></g>')
     return (f'{_hand("w-hand-hour", 0.5 * R, 1.1, 1.7)}{_hand("w-hand-min", 0.8 * R, 0.84, 1.7)}{chrono}'
             f'<circle r="0.62" fill="{METAL}" stroke="{INK}" stroke-width="0.06"/><circle r="0.2" fill="{INK}"/>')
 
