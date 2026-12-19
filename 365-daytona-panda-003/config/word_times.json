@@ -1,90 +1,97 @@
 {
- "voice": "ElevenLabs eleven_v4, cloned voice of the owner (artificial voice); two pauses lengthened by 0.35 s and 0.25 s",
+ "voice": "ElevenLabs eleven_v4, library voice Sultan (artificial voice); two pauses lengthened by 0.30 s and 0.25 s",
  "source_file": "take_paused.wav",
- "method": "recognised words (48 of 48 matched), starts corrected against the sound: 14 words that follow a pause set to the measured start of sound (the stated times were -0.03 to 0.20 s later, median 0.08 s), the others to the stated end of the word before",
+ "method": "recognised words (48 of 48 matched), starts corrected against the sound: 13 words that follow a pause set to the measured start of sound (the stated times were -0.04 to 0.25 s later, median 0.07 s), the others to the stated end of the word before",
  "speech_starts_s": 0.1,
- "speech_ends_s": 22.955,
- "pauses_found": 11,
- "level_threshold_dbfs": -45.7,
+ "speech_ends_s": 22.655,
+ "pauses_found": 12,
+ "level_threshold_dbfs": -46.7,
  "check_at_pauses": {
   "worst_s": 0.0,
   "places": [
    {
-    "pause_s": 0.27,
-    "sound_resumes_s": 2.98,
+    "pause_s": 0.34,
+    "sound_resumes_s": 2.89,
     "where": "between words",
     "word": "شو",
     "caption_minus_sound_s": 0.0
    },
    {
-    "pause_s": 0.7,
-    "sound_resumes_s": 4.34,
+    "pause_s": 0.65,
+    "sound_resumes_s": 4.15,
     "where": "between words",
     "word": "لازم",
-    "caption_minus_sound_s": -0.0
+    "caption_minus_sound_s": 0.0
    },
    {
-    "pause_s": 0.35,
-    "sound_resumes_s": 6.3,
+    "pause_s": 0.3,
+    "sound_resumes_s": 6.07,
     "where": "between words",
     "word": "تحسب",
-    "caption_minus_sound_s": -0.0
+    "caption_minus_sound_s": 0.0
    },
    {
-    "pause_s": 0.32,
-    "sound_resumes_s": 9.53,
+    "pause_s": 0.29,
+    "sound_resumes_s": 9.26,
     "where": "between words",
     "word": "اضغط",
     "caption_minus_sound_s": -0.0
    },
    {
     "pause_s": 0.12,
-    "sound_resumes_s": 10.49,
+    "sound_resumes_s": 10.17,
     "where": "between words",
     "word": "والعقرب",
     "caption_minus_sound_s": 0.0
    },
    {
-    "pause_s": 0.25,
-    "sound_resumes_s": 12.54,
+    "pause_s": 0.48,
+    "sound_resumes_s": 12.44,
     "where": "between words",
     "word": "واليسار؟",
     "caption_minus_sound_s": -0.0
    },
    {
-    "pause_s": 0.22,
-    "sound_resumes_s": 13.37,
+    "pause_s": 0.25,
+    "sound_resumes_s": 13.26,
     "where": "between words",
     "word": "كل",
     "caption_minus_sound_s": -0.0
    },
    {
-    "pause_s": 0.1,
-    "sound_resumes_s": 14.7,
+    "pause_s": 0.13,
+    "sound_resumes_s": 14.6,
     "where": "between words",
     "word": "يعني",
     "caption_minus_sound_s": -0.0
    },
    {
-    "pause_s": 0.29,
-    "sound_resumes_s": 16.04,
+    "pause_s": 0.28,
+    "sound_resumes_s": 15.95,
     "where": "between words",
     "word": "وإذا",
-    "caption_minus_sound_s": 0.0
+    "caption_minus_sound_s": -0.0
    },
    {
-    "pause_s": 0.59,
-    "sound_resumes_s": 18.28,
+    "pause_s": 0.55,
+    "sound_resumes_s": 18.08,
     "where": "between words",
     "word": "غيّره",
     "caption_minus_sound_s": 0.0
    },
    {
-    "pause_s": 0.34,
-    "sound_resumes_s": 19.4,
+    "pause_s": 0.27,
+    "sound_resumes_s": 19.18,
     "where": "between words",
     "word": "اكتب",
-    "caption_minus_sound_s": -0.0
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.1,
+    "sound_resumes_s": 21.1,
+    "where": "between words",
+    "word": "ونرسل",
+    "caption_minus_sound_s": 0.0
    }
   ]
  },
@@ -92,242 +99,242 @@
   {
    "text": "إذا",
    "t": 0.1,
-   "end": 0.31
+   "end": 0.3
   },
   {
    "text": "ربيعك",
-   "t": 0.31,
-   "end": 0.79
+   "t": 0.3,
+   "end": 0.78
   },
   {
    "text": "قال",
-   "t": 0.79,
-   "end": 1.03
+   "t": 0.78,
+   "end": 1.02
   },
   {
    "text": "لك:",
-   "t": 1.03,
+   "t": 1.02,
    "end": 1.5
   },
   {
    "text": "خمس",
    "t": 1.5,
-   "end": 1.75
+   "end": 1.74
   },
   {
    "text": "دقايق",
-   "t": 1.75,
-   "end": 2.23
+   "t": 1.74,
+   "end": 2.14
   },
   {
    "text": "بوصل،",
-   "t": 2.23,
-   "end": 2.95
+   "t": 2.14,
+   "end": 2.86
   },
   {
    "text": "شو",
-   "t": 2.98,
-   "end": 3.11
+   "t": 2.89,
+   "end": 3.02
   },
   {
    "text": "تسوي؟",
-   "t": 3.35,
-   "end": 3.99
+   "t": 3.22,
+   "end": 3.9
   },
   {
    "text": "لازم",
-   "t": 4.34,
-   "end": 4.74
+   "t": 4.15,
+   "end": 4.6
   },
   {
    "text": "يكون",
-   "t": 4.74,
-   "end": 5.06
+   "t": 4.6,
+   "end": 4.92
   },
   {
    "text": "عندك",
-   "t": 5.06,
-   "end": 5.38
+   "t": 4.92,
+   "end": 5.24
   },
   {
    "text": "ديتونا،",
-   "t": 5.38,
-   "end": 6.26
+   "t": 5.24,
+   "end": 6.04
   },
   {
    "text": "تحسب",
-   "t": 6.3,
-   "end": 6.58
+   "t": 6.07,
+   "end": 6.52
   },
   {
    "text": "لك",
-   "t": 6.58,
-   "end": 6.82
+   "t": 6.52,
+   "end": 6.68
   },
   {
    "text": "الثواني،",
-   "t": 6.82,
-   "end": 7.62
+   "t": 6.68,
+   "end": 7.4
   },
   {
    "text": "والدقايق،",
-   "t": 7.62,
-   "end": 8.5
+   "t": 7.4,
+   "end": 8.28
   },
   {
    "text": "والساعات.",
-   "t": 8.5,
-   "end": 9.22
+   "t": 8.28,
+   "end": 9.24
   },
   {
    "text": "اضغط",
-   "t": 9.53,
-   "end": 9.86
+   "t": 9.26,
+   "end": 9.56
   },
   {
    "text": "الزر،",
-   "t": 9.86,
-   "end": 10.49
+   "t": 9.56,
+   "end": 10.17
   },
   {
    "text": "والعقرب",
-   "t": 10.49,
-   "end": 10.98
+   "t": 10.17,
+   "end": 10.76
   },
   {
    "text": "الكبير",
-   "t": 10.98,
-   "end": 11.54
+   "t": 10.76,
+   "end": 11.32
   },
   {
    "text": "يبدأ",
-   "t": 11.54,
-   "end": 11.86
+   "t": 11.32,
+   "end": 11.72
   },
   {
    "text": "يعد.",
-   "t": 11.86,
-   "end": 12.5
+   "t": 11.72,
+   "end": 12.44
   },
   {
    "text": "واليسار؟",
-   "t": 12.54,
-   "end": 13.37
+   "t": 12.44,
+   "end": 13.24
   },
   {
    "text": "كل",
-   "t": 13.37,
-   "end": 13.54
+   "t": 13.26,
+   "end": 13.4
   },
   {
    "text": "ما",
-   "t": 13.54,
-   "end": 13.7
+   "t": 13.4,
+   "end": 13.56
   },
   {
    "text": "تقدم",
-   "t": 13.7,
-   "end": 14.1
+   "t": 13.56,
+   "end": 13.96
   },
   {
    "text": "خطوة،",
-   "t": 14.1,
-   "end": 14.7
+   "t": 13.96,
+   "end": 14.6
   },
   {
    "text": "يعني",
-   "t": 14.7,
-   "end": 14.98
+   "t": 14.6,
+   "end": 14.92
   },
   {
    "text": "مرت",
-   "t": 14.98,
-   "end": 15.38
+   "t": 14.92,
+   "end": 15.32
   },
   {
    "text": "ساعة.",
-   "t": 15.38,
-   "end": 16.02
+   "t": 15.32,
+   "end": 15.95
   },
   {
    "text": "وإذا",
-   "t": 16.04,
-   "end": 16.26
+   "t": 15.95,
+   "end": 16.12
   },
   {
    "text": "ربيعك",
-   "t": 16.26,
-   "end": 16.74
+   "t": 16.12,
+   "end": 16.6
   },
   {
    "text": "وصل",
-   "t": 16.74,
-   "end": 17.06
+   "t": 16.6,
+   "end": 16.92
   },
   {
    "text": "بعد",
-   "t": 17.06,
-   "end": 17.3
+   "t": 16.92,
+   "end": 17.16
   },
   {
    "text": "ساعة؟",
-   "t": 17.3,
-   "end": 18.02
+   "t": 17.16,
+   "end": 17.88
   },
   {
    "text": "غيّره",
-   "t": 18.28,
-   "end": 18.67
+   "t": 18.08,
+   "end": 18.53
   },
   {
    "text": "أحسن.",
-   "t": 18.67,
-   "end": 19.39
+   "t": 18.53,
+   "end": 19.17
   },
   {
    "text": "اكتب",
-   "t": 19.4,
-   "end": 19.71
+   "t": 19.18,
+   "end": 19.49
   },
   {
    "text": "لنا",
-   "t": 19.71,
-   "end": 19.95
+   "t": 19.49,
+   "end": 19.73
   },
   {
    "text": "ديتونا",
-   "t": 19.95,
-   "end": 20.39
+   "t": 19.73,
+   "end": 20.13
   },
   {
    "text": "في",
-   "t": 20.39,
-   "end": 20.47
+   "t": 20.13,
+   "end": 20.21
   },
   {
    "text": "التعليقات،",
-   "t": 20.47,
-   "end": 21.39
+   "t": 20.21,
+   "end": 21.09
   },
   {
    "text": "ونرسل",
-   "t": 21.39,
-   "end": 21.79
+   "t": 21.1,
+   "end": 21.57
   },
   {
    "text": "لك",
-   "t": 21.79,
-   "end": 21.95
+   "t": 21.57,
+   "end": 21.73
   },
   {
    "text": "تفاصيل",
-   "t": 22.19,
-   "end": 22.43
+   "t": 21.97,
+   "end": 22.21
   },
   {
    "text": "الساعة.",
-   "t": 22.43,
-   "end": 22.955
+   "t": 22.21,
+   "end": 22.655
   }
  ]
 }

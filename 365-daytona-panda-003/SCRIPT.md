@@ -1,7 +1,8 @@
 # Episode 3 · Daytona 126500LN · script as spoken
 
-Voice: ElevenLabs `eleven_v4`, the owner's cloned voice ("365"), one take, 22.48 s.
-Two silences lengthened afterwards (no words changed): +0.35 s after «شو تسوي؟», +0.25 s before «غيّره أحسن».
+Voice: ElevenLabs `eleven_v4`, library voice "Sultan" (Emirati, the same voice as episodes 2 and the OP41 extra), one take, 22.24 s.
+Two silences lengthened afterwards (no words changed): +0.30 s after «شو تسوي؟», +0.25 s before «غيّره أحسن».
+A first take in the owner's cloned voice was made and dropped: the owner judged it robotic.
 
 | Scene | On screen | Spoken |
 |---|---|---|

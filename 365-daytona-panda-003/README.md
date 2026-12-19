@@ -1,12 +1,13 @@
 # Episode 3 · Cosmograph Daytona 126500LN ("Panda"): five minutes
 
-Status: **voiced and rendered, not posted.** Reel: `publish/365_Daytona_Panda_003_reel.mp4` (26.9 s, 1080×1920, 30 fps),
+Status: **voiced and rendered, not posted.** Reel: `publish/365_Daytona_Panda_003_reel.mp4` (26.6 s, 1080×1920, 30 fps),
 cover `publish/cover.jpg`, caption `publish/caption.txt`, script and DM reply in `SCRIPT.md`.
 
 - Six scenes: question hook, it counts seconds/minutes/hours (each ring lit as it is named), press, left counter one step = one hour,
   joke, comment word «ديتونا». The watch is on order: the end tag says "AVAILABLE ON ORDER".
-- Voice: ElevenLabs `eleven_v4`, the owner's cloned voice ("365"), one take of 273 characters (136.5 credits). Two silences
-  lengthened afterwards: +0.35 s after «شو تسوي؟», +0.25 s before «غيّره أحسن». Captions aligned to ElevenLabs word times,
+- Voice: ElevenLabs `eleven_v4`, library voice "Sultan", one take of 273 characters (136.5 credits). Two silences
+  lengthened afterwards: +0.30 s after «شو تسوي؟», +0.25 s before «غيّره أحسن». An earlier take in the owner's cloned voice
+  (also 136.5 credits) was dropped because it sounded robotic to the owner. Captions aligned to ElevenLabs word times,
   corrected against the sound (`config/word_times.json`).
 - Drawing: `src/watch_svg.py`. Sub-dial positions, markers and lettering were measured on Rolex's catalogue image of
   m126500ln-0001 (dial radius 449.5 px = 15 units; sub-dials at (±7.16, −0.9) and (0, 7.2), outer radius 4.74, inner 3.46).
