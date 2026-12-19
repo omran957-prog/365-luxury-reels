@@ -1,81 +1,82 @@
 {
-  "title": "If your friend says five minutes (Cosmograph Daytona, ref. 126500LN, white dial)",
-  "fps": 30,
-  "handle": "@365_LUXURY_AE",
-  "cta": "اكتب لنا «ديتونا» بالتعليقات",
-  "start": 0.1,
-  "pause_comma": 0.15,
-  "pause_phrase": 0.22,
-  "pause_scene": 0.4,
-  "hold_last": 0.9,
-  "end_card": 2.6,
-  "spoken": {
-    "تسوي؟": "تسوي؟..."
+ "title": "If your friend says five minutes (Cosmograph Daytona, ref. 126500LN, white dial)",
+ "fps": 30,
+ "handle": "@365_LUXURY_AE",
+ "cta": "اكتب لنا «ديتونا» بالتعليقات",
+ "start": 0.1,
+ "pause_comma": 0.15,
+ "pause_phrase": 0.22,
+ "pause_scene": 0.4,
+ "hold_last": 0.9,
+ "end_card": 2.6,
+ "spoken": {
+  "تسوي؟": "تسوي؟...",
+  "ربيعك": "رْبيعك"
+ },
+ "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
+ "scenes": [
+  {
+   "id": "s1",
+   "label": "COSMOGRAPH DAYTONA · REF. 126500LN",
+   "phrases": [
+    "إذا ربيعك@friend قال لك: خمس@five دقايق بوصل، / شو تسوي؟@what"
+   ]
   },
-  "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
-  "scenes": [
-    {
-      "id": "s1",
-      "label": "COSMOGRAPH DAYTONA · REF. 126500LN",
-      "phrases": [
-        "إذا ربيعك@friend قال لك: خمس@five دقايق بوصل، / شو تسوي؟@what"
-      ]
-    },
-    {
-      "id": "s2",
-      "label": "IT COUNTS FOR YOU",
-      "box": [
-        "THE DAYTONA COUNTS",
-        "SECONDS"
-      ],
-      "phrases": [
-        "لازم يكون عندك ديتونا، / تحسب@counts لك الثواني،@secs والدقايق،@mins والساعات.@hrs"
-      ]
-    },
-    {
-      "id": "s3",
-      "label": "PRESS · THE CENTRE HAND COUNTS · SPED UP",
-      "box": [
-        "PUSHER AT 2",
-        "START"
-      ],
-      "phrases": [
-        "اضغط@press الزر، / والعقرب@big الكبير يبدأ يعد."
-      ]
-    },
-    {
-      "id": "s4",
-      "label": "LEFT · ONE STEP = ONE HOUR",
-      "box": [
-        "ONE STEP",
-        "= 1 HOUR"
-      ],
-      "phrases": [
-        "واليسار؟@leftc / كل ما تقدم خطوة،@step يعني مرت ساعة."
-      ]
-    },
-    {
-      "id": "s5",
-      "label": "ONE HOUR LATER",
-      "box": [
-        "AFTER AN HOUR",
-        "LEFT COUNTER +1"
-      ],
-      "phrases": [
-        "وإذا@late ربيعك وصل بعد ساعة؟ / غيّره@change أحسن."
-      ]
-    },
-    {
-      "id": "s6",
-      "label": "WRITE THE WORD · WE SEND THE DETAILS",
-      "box": [
-        "COMMENT",
-        "ديتونا"
-      ],
-      "box_arabic": true,
-      "phrases": [
-        "اكتب@write لنا ديتونا|b@word في التعليقات، / ونرسل لك@send تفاصيل الساعة."
-      ]
-    }
-  ]
+  {
+   "id": "s2",
+   "label": "IT COUNTS FOR YOU",
+   "box": [
+    "THE DAYTONA COUNTS",
+    "SECONDS"
+   ],
+   "phrases": [
+    "لازم يكون عندك ديتونا، / تحسب@counts لك الثواني،@secs والدقايق،@mins والساعات.@hrs"
+   ]
+  },
+  {
+   "id": "s3",
+   "label": "PRESS · THE CENTRE HAND COUNTS · SPED UP",
+   "box": [
+    "PUSHER AT 2",
+    "START"
+   ],
+   "phrases": [
+    "اضغط@press الزر، / والعقرب@big الكبير يبدأ يعد."
+   ]
+  },
+  {
+   "id": "s4",
+   "label": "LEFT · ONE STEP = ONE HOUR",
+   "box": [
+    "ONE STEP",
+    "= 1 HOUR"
+   ],
+   "phrases": [
+    "واليسار؟@leftc / كل ما تقدم خطوة،@step يعني مرت ساعة."
+   ]
+  },
+  {
+   "id": "s5",
+   "label": "ONE HOUR LATER",
+   "box": [
+    "AFTER AN HOUR",
+    "LEFT COUNTER +1"
+   ],
+   "phrases": [
+    "وإذا@late ربيعك وصل بعد ساعة؟ / غيّره@change أحسن."
+   ]
+  },
+  {
+   "id": "s6",
+   "label": "WRITE THE WORD · WE SEND THE DETAILS",
+   "box": [
+    "COMMENT",
+    "ديتونا"
+   ],
+   "box_arabic": true,
+   "phrases": [
+    "اكتب@write لنا ديتونا|b@word في التعليقات، / ونرسل لك@send تفاصيل الساعة."
+   ]
+  }
+ ]
 }

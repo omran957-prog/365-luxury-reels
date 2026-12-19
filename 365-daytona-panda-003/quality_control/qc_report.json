@@ -6,11 +6,11 @@
    "width": 1080,
    "height": 1920,
    "fps": 30.0,
-   "frames": 797,
-   "duration": 26.567,
+   "frames": 801,
+   "duration": 26.7,
    "pix_fmt": "yuv420p",
-   "audio": "aac,48000,2,26.567000",
-   "frames_expected": 797,
+   "audio": "aac,48000,2,26.700000",
+   "frames_expected": 801,
    "ok": true
   },
   "stillness": {
@@ -26,57 +26,57 @@
    "scenes": [
     {
      "scene": "s1",
-     "mean_change": 0.254,
-     "quietest_half_second": 0.219,
-     "at_s": 0.17,
+     "mean_change": 0.244,
+     "quietest_half_second": 0.214,
+     "at_s": 0.23,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s2",
-     "mean_change": 1.07,
-     "quietest_half_second": 0.279,
-     "at_s": 5.37,
+     "mean_change": 1.086,
+     "quietest_half_second": 0.282,
+     "at_s": 5.47,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s3",
-     "mean_change": 2.305,
-     "quietest_half_second": 0.449,
-     "at_s": 10.27,
+     "mean_change": 2.293,
+     "quietest_half_second": 0.44,
+     "at_s": 11.73,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s4",
-     "mean_change": 2.535,
-     "quietest_half_second": 0.514,
-     "at_s": 14.03,
+     "mean_change": 2.468,
+     "quietest_half_second": 0.506,
+     "at_s": 14.83,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s5",
-     "mean_change": 0.868,
-     "quietest_half_second": 0.51,
-     "at_s": 17.27,
+     "mean_change": 0.859,
+     "quietest_half_second": 0.507,
+     "at_s": 17.47,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s6",
-     "mean_change": 2.108,
-     "quietest_half_second": 0.148,
-     "at_s": 23.2,
+     "mean_change": 2.151,
+     "quietest_half_second": 0.15,
+     "at_s": 23.13,
      "judged": true,
      "ok": true
     },
     {
      "scene": "end",
-     "mean_change": 0.309,
+     "mean_change": 0.313,
      "quietest_half_second": 0.02,
-     "at_s": 25.0,
+     "at_s": 25.7,
      "judged": false,
      "ok": true
     }
@@ -84,8 +84,8 @@
    "ok": true
   },
   "first_frame": {
-   "caption_ink_px": 809,
-   "drawing_dark_px": 4807,
+   "caption_ink_px": 807,
+   "drawing_dark_px": 4825,
    "ok": true
   },
   "words": {
@@ -94,49 +94,49 @@
     {
      "phrase": "إذا ربيعك قال لك: خمس دقايق بوصل، شو تسوي؟",
      "letters": 31,
-     "on_screen_s": 4.05,
-     "complete_for_s": 0.68,
-     "letters_per_s": 8.2,
+     "on_screen_s": 4.17,
+     "complete_for_s": 0.7,
+     "letters_per_s": 7.9,
      "ok": true
     },
     {
      "phrase": "لازم يكون عندك ديتونا، تحسب لك الثواني، والدقايق، والساعات.",
      "letters": 47,
-     "on_screen_s": 5.11,
+     "on_screen_s": 5.03,
      "complete_for_s": 0.73,
-     "letters_per_s": 9.7,
+     "letters_per_s": 9.8,
      "ok": true
     },
     {
      "phrase": "اضغط الزر، والعقرب الكبير يبدأ يعد.",
      "letters": 28,
-     "on_screen_s": 3.18,
-     "complete_for_s": 0.47,
-     "letters_per_s": 9.6,
+     "on_screen_s": 3.2,
+     "complete_for_s": 0.57,
+     "letters_per_s": 9.5,
      "ok": true
     },
     {
      "phrase": "واليسار؟ كل ما تقدم خطوة، يعني مرت ساعة.",
      "letters": 30,
-     "on_screen_s": 3.51,
-     "complete_for_s": 0.38,
-     "letters_per_s": 9.2,
+     "on_screen_s": 3.59,
+     "complete_for_s": 0.4,
+     "letters_per_s": 9.0,
      "ok": true
     },
     {
      "phrase": "وإذا ربيعك وصل بعد ساعة؟ غيّره أحسن.",
      "letters": 27,
-     "on_screen_s": 3.23,
-     "complete_for_s": 0.4,
-     "letters_per_s": 9.1,
+     "on_screen_s": 3.29,
+     "complete_for_s": 0.48,
+     "letters_per_s": 8.9,
      "ok": true
     },
     {
      "phrase": "اكتب لنا ديتونا في التعليقات، ونرسل لك تفاصيل الساعة.",
      "letters": 43,
-     "on_screen_s": 4.77,
-     "complete_for_s": 1.49,
-     "letters_per_s": 9.5,
+     "on_screen_s": 4.7,
+     "complete_for_s": 1.5,
+     "letters_per_s": 9.7,
      "ok": true
     }
    ],
@@ -157,12 +157,12 @@
     "codec": "aac",
     "sample_rate": 48000,
     "channels": 2,
-    "duration": 26.567,
+    "duration": 26.7,
     "ok": true
    },
    "loudness": {
     "lufs": -15.5,
-    "lra": 3.5,
+    "lra": 3.9,
     "true_peak_dbfs": -1.9,
     "wanted_lufs": [
      -16.5,
@@ -176,99 +176,99 @@
     "of_words": 48,
     "worst_s": 0.01,
     "allowed_s": 0.05,
-    "speech_ends_s": 22.68,
-    "closing_card_from_s": 23.955,
+    "speech_ends_s": 22.8,
+    "closing_card_from_s": 24.075,
     "level_after_speech_dbfs": -180.0,
     "places": [
      {
-      "sound_starts_s": 0.1,
+      "sound_starts_s": 0.11,
       "pause_before_s": null,
       "where": "word start",
       "word": "إذا",
-      "caption_minus_sound_s": 0.0
+      "caption_minus_sound_s": -0.01
      },
      {
-      "sound_starts_s": 2.89,
-      "pause_before_s": 0.31,
+      "sound_starts_s": 3.0,
+      "pause_before_s": 0.35,
       "where": "word start",
       "word": "شو",
       "caption_minus_sound_s": 0.0
      },
      {
-      "sound_starts_s": 4.15,
-      "pause_before_s": 0.64,
+      "sound_starts_s": 4.27,
+      "pause_before_s": 0.7,
       "where": "word start",
       "word": "لازم",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 6.13,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "تحسب",
       "caption_minus_sound_s": 0.0
      },
      {
-      "sound_starts_s": 6.08,
-      "pause_before_s": 0.25,
-      "where": "word start",
-      "word": "تحسب",
-      "caption_minus_sound_s": -0.01
-     },
-     {
-      "sound_starts_s": 9.26,
+      "sound_starts_s": 9.3,
       "pause_before_s": 0.27,
       "where": "word start",
       "word": "اضغط",
       "caption_minus_sound_s": 0.0
      },
      {
-      "sound_starts_s": 10.17,
+      "sound_starts_s": 10.2,
       "pause_before_s": 0.11,
       "where": "word start",
       "word": "والعقرب",
-      "caption_minus_sound_s": 0.0
+      "caption_minus_sound_s": -0.0
      },
      {
-      "sound_starts_s": 12.44,
-      "pause_before_s": 0.29,
+      "sound_starts_s": 12.51,
+      "pause_before_s": 0.54,
       "where": "word start",
       "word": "واليسار؟",
-      "caption_minus_sound_s": 0.0
+      "caption_minus_sound_s": -0.01
      },
      {
-      "sound_starts_s": 13.26,
-      "pause_before_s": 0.21,
+      "sound_starts_s": 13.35,
+      "pause_before_s": 0.27,
       "where": "word start",
       "word": "كل",
       "caption_minus_sound_s": 0.0
      },
      {
-      "sound_starts_s": 14.6,
-      "pause_before_s": 0.1,
-      "where": "word start",
-      "word": "يعني",
-      "caption_minus_sound_s": 0.0
-     },
-     {
-      "sound_starts_s": 15.95,
-      "pause_before_s": 0.26,
+      "sound_starts_s": 16.1,
+      "pause_before_s": 0.29,
       "where": "word start",
       "word": "وإذا",
-      "caption_minus_sound_s": -0.0
+      "caption_minus_sound_s": -0.01
      },
      {
-      "sound_starts_s": 18.08,
-      "pause_before_s": 0.52,
+      "sound_starts_s": 18.2,
+      "pause_before_s": 0.55,
       "where": "word start",
       "word": "غيّره",
-      "caption_minus_sound_s": -0.0
+      "caption_minus_sound_s": 0.0
      },
      {
-      "sound_starts_s": 19.18,
-      "pause_before_s": 0.21,
+      "sound_starts_s": 19.39,
+      "pause_before_s": 0.36,
       "where": "word start",
       "word": "اكتب",
-      "caption_minus_sound_s": 0.0
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 21.28,
+      "pause_before_s": 0.18,
+      "where": "word start",
+      "word": "ونرسل",
+      "caption_minus_sound_s": -0.01
      }
     ],
     "ok": true,
     "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
    },
-   "voice": "ElevenLabs eleven_v4, library voice Sultan (artificial voice); two pauses lengthened by 0.30 s and 0.25 s",
+   "voice": "ElevenLabs eleven_v4, library voice Sultan (artificial voice), «رْبيعك» written with sukun; two pauses lengthened by 0.32 s and 0.25 s",
    "music": null,
    "sound_effects": null
   }

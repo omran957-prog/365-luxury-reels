@@ -1,8 +1,9 @@
 # Episode 3 · Daytona 126500LN · script as spoken
 
-Voice: ElevenLabs `eleven_v4`, library voice "Sultan" (Emirati, the same voice as episodes 2 and the OP41 extra), one take, 22.24 s.
-Two silences lengthened afterwards (no words changed): +0.30 s after «شو تسوي؟», +0.25 s before «غيّره أحسن».
-A first take in the owner's cloned voice was made and dropped: the owner judged it robotic.
+Voice: ElevenLabs `eleven_v4`, library voice "Sultan" (Emirati, the same voice as episodes 2 and the OP41 extra), one take, 22.32 s.
+«ربيعك» is sent to the voice as «رْبيعك» (sukun on the ra, as the owner asked); captions keep «ربيعك».
+Two silences lengthened afterwards (no words changed): +0.32 s after «شو تسوي؟», +0.25 s before «غيّره أحسن».
+A first take in the owner's cloned voice was made and dropped: the owner judged it robotic. A first Sultan take was dropped: the ra of «ربيعك» was voiced with a fatha.
 
 | Scene | On screen | Spoken |
 |---|---|---|
