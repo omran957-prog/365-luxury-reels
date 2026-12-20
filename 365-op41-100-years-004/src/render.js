@@ -3,6 +3,7 @@
      node src/render.js                      the whole film  -> build/picture.mp4 (silent; tools/mix.py adds the voice)
      node src/render.js --still 2.3 out.png  one frame
      node src/render.js --sheet              one still per scene -> previews/
+     node src/render.js --page build/film_x.html --still 2.3 out.png    the same from another page
 
    Frames go straight into FFmpeg; nothing but the result is written to disk. */
 const { chromium } = require("playwright");
@@ -11,9 +12,9 @@ const path = require("path");
 const fs = require("fs");
 
 const ROOT = path.dirname(__dirname);
-const PAGE = "file://" + path.join(ROOT, "build", "film.html");
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i < 0 ? dflt : process.argv[i + 1]; };
 const has = (name) => process.argv.includes(name);
+const PAGE = "file://" + path.resolve(arg("--page", path.join(ROOT, "build", "film.html")));
 
 (async () => {
   const scale = parseFloat(arg("--scale", "1"));

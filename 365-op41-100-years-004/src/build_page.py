@@ -6,7 +6,10 @@ The page is 1080 x 1920 and has a single entry point, window.seek(t), that puts 
 belongs at time t (seconds).  src/render.js steps through the frames with a headless browser and FFmpeg
 encodes them.
 
+    python3 src/build_page.py --only water,loupe --out build/film_water.html     a page with some effects only
+
 Inputs
+    src/film.js, src/fx/*.js  the animation: core and one file per effect
     config/film.json          script, labels, colours of the words
     config/word_times.json    optional: measured word times of a recorded voice
     assets/fonts, assets/brand
@@ -202,45 +205,9 @@ def scene_boxes(cfg: dict) -> str:
     return "\n".join(out)
 
 
-def art_layers(cfg: dict) -> tuple[str, str]:
-    """(in the watch's own units, in front of the watch).
-
-    In front: the loupe (a second copy of the watch, enlarged, inside a lens), the water (two waves, light
-    on the bottom, bubbles), the year counter, the scene boxes and the closing tag.
-    """
-    bubbles = "".join(f'<circle id="bb{i}" r="1" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.75" opacity="0"/>' for i in range(70))
-    digits = []
-    for k, (a, b) in enumerate([("1", "2"), ("9", "0"), ("2", "2"), ("6", "6")]):
-        x = -138 + k * 92
-        digits.append(f'<g clip-path="url(#yr-clip{k})"><g id="yr-c{k}"><text class="yr" x="{x}" y="0">{a}</text><text class="yr" x="{x}" y="176">{b}</text></g></g>')
-    clips = "".join(f'<clipPath id="yr-clip{k}"><rect x="{-138 + k * 92 - 50}" y="-128" width="100" height="160"/></clipPath>' for k in range(4))
-    front = f"""
-<g id="loupe" opacity="0">
-  <clipPath id="loupe-clip"><circle id="loupe-cc" r="150"/></clipPath>
-  <line id="loupe-handle" x1="0" y1="0" x2="0" y2="0" stroke="{INK}" stroke-width="30" stroke-linecap="round"/>
-  <circle id="loupe-back" r="150" fill="#EBE6DC"/>
-  <g clip-path="url(#loupe-clip)"><use id="loupe-use" href="#w"/></g>
-  <circle id="loupe-ring" r="150" fill="none" stroke="{INK}" stroke-width="13"/>
-  <circle id="loupe-ring2" r="140" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
-  <path id="loupe-glint" d="" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
-</g>
-<g id="water" opacity="0">
-  <path id="wv-back" d="" fill="#2C6A88" opacity="0.26"/>
-  <path id="wv-front" d="" fill="url(#water-body)"/>
-  <clipPath id="wv-clip"><path id="wv-clip-p" d=""/></clipPath>
-  <g clip-path="url(#wv-clip)">
-    <rect id="caustic-a" x="0" y="0" width="1080" height="1920" filter="url(#caustic1)" opacity="0.5"/>
-    <rect id="caustic-b" x="0" y="0" width="1080" height="1920" filter="url(#caustic2)" opacity="0.3"/>
-    <g id="rays">{"".join(f'<path id="ray{i}" d="" fill="#FFFFFF" opacity="0"/>' for i in range(5))}</g>
-    {bubbles}
-  </g>
-  <path id="wv-line" d="" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" opacity="0.8"/>
-  <path id="wv-line2" d="" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" opacity="0.35"/>
-  <g id="splash">{"".join(f'<circle id="sp{i}" r="1" fill="#FFFFFF" stroke="#2C6A88" stroke-width="2" opacity="0"/>' for i in range(18))}</g>
-</g>
-<g id="yr" opacity="0" transform="translate(540,820)">{clips}{"".join(digits)}
-  <text class="yr2" id="yr-sub" x="0" y="74" opacity="0">THE OYSTER · 100 YEARS</text></g>
-""" + scene_boxes(cfg) + f"""
+def art_layers(cfg: dict) -> str:
+    """What sits in front of every effect: the scene boxes and the closing tag (animated by src/fx/70_boxes_tag.js)."""
+    return scene_boxes(cfg) + f"""
 <g id="tag" opacity="0">
   <line x1="0" y1="-150" x2="0" y2="8" stroke="{INK}" stroke-width="2"/>
   <path d="M-128,2 L-152,26 L-152,128 L152,128 L152,26 L128,2 Z" fill="#5C4E38" opacity="0.14" transform="translate(4,5)"/>
@@ -248,29 +215,21 @@ def art_layers(cfg: dict) -> tuple[str, str]:
   <circle cx="0" cy="22" r="6" fill="#EBE6DC" stroke="{INK}" stroke-width="2"/>
   <text class="tg" x="0" y="72" fill="{INK}">OYSTER PERPETUAL 41</text><text class="tg2" x="0" y="106" fill="{GREEN}">IN STOCK NOW</text></g>
 """
-    return "", front
 
 
-WATER_DEFS = """
-<linearGradient id="water-body" gradientUnits="userSpaceOnUse" x1="0" y1="600" x2="0" y2="1920">
-  <stop offset="0" stop-color="#6FB4CE" stop-opacity="0.30"/><stop offset="0.45" stop-color="#2D6E8E" stop-opacity="0.40"/>
-  <stop offset="1" stop-color="#123E58" stop-opacity="0.66"/></linearGradient>
-<filter id="caustic1" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
-  <feTurbulence type="turbulence" baseFrequency="0.0085 0.012" numOctaves="2" seed="11" result="n"/>
-  <feOffset id="caustic1-off" in="n" dx="0" dy="0" result="m"/>
-  <feColorMatrix in="m" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -9 0 0 0 1.9"/>
-</filter>
-<filter id="caustic2" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
-  <feTurbulence type="turbulence" baseFrequency="0.014 0.009" numOctaves="1" seed="37" result="n"/>
-  <feOffset id="caustic2-off" in="n" dx="0" dy="0" result="m"/>
-  <feColorMatrix in="m" type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.95  0 0 0 0 1  -11 0 0 0 2.1"/>
-</filter>
-<filter id="refract" x="-10%" y="-10%" width="120%" height="120%">
-  <feTurbulence type="fractalNoise" baseFrequency="0.16 0.22" numOctaves="2" seed="5" result="n"/>
-  <feOffset id="refract-off" in="n" dx="0" dy="0" result="m"/>
-  <feDisplacementMap id="refract-map" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-</filter>
-"""
+def fx_scripts(only: list[str] | None) -> tuple[str, list[str]]:
+    """The effects, src/fx/NN_name.js, one <script> each, in file-name order.  `only` keeps the named ones."""
+    d = os.path.join(HERE, "fx")
+    out, used = [], []
+    for name in sorted(os.listdir(d)):
+        if not name.endswith(".js"):
+            continue
+        key = re.sub(r"^\d+_", "", name[:-3])
+        if only is not None and key not in only:
+            continue
+        out.append(f"<script>/* {name} */\n" + open(os.path.join(d, name), encoding="utf-8").read().replace("</script", "<\\/script") + "</script>")
+        used.append(name)
+    return "\n".join(out), used
 
 
 # --------------------------------------------------------------------------- page
@@ -293,12 +252,13 @@ def caption_html(film: dict) -> str:
     return "\n".join(out)
 
 
-def build() -> str:
+def build(only: list[str] | None = None, out_path: str | None = None) -> str:
     cfg = json.load(open(os.path.join(ROOT, "config", "film.json"), encoding="utf-8"))
     mpath = os.path.join(ROOT, "config", "word_times.json")
     measured = json.load(open(mpath, encoding="utf-8")) if os.path.exists(mpath) else None
     film = schedule(cfg, measured)
-    on_watch, front = art_layers(cfg)
+    ui = art_layers(cfg)
+    fx, fx_used = fx_scripts(only)
     captions = caption_html(film)
     logo, logo_ar = logo_png()
     fonts = os.path.join(ROOT, "assets", "fonts")
@@ -345,12 +305,13 @@ svg text {{ font-family: "JetBrains Mono"; text-anchor: middle; }}
 <body><div id="stage">
 <img id="paper" src="data:image/jpeg;base64,{base64.b64encode(paper_jpeg()).decode()}">
 <svg id="art" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
-<defs>{W.defs()}{WATER_DEFS}
+<defs id="fx-defs">{W.defs()}
 <linearGradient id="top-fade" gradientUnits="userSpaceOnUse" x1="0" y1="556" x2="0" y2="606"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <mask id="top-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="url(#top-fade)"/></mask>
 </defs>
-<g mask="url(#top-mask)"><g id="watch">{W.watch()}{on_watch}</g></g>
-{front}
+<g mask="url(#top-mask)"><g id="fx-back"></g><g id="watch">{W.watch()}<g id="fx-watch"></g></g></g>
+<g id="fx-front"></g>
+<g id="ui">{ui}</g>
 </svg>
 <img id="logo" src="data:image/png;base64,{base64.b64encode(logo).decode()}">
 <div id="label"></div>
@@ -360,16 +321,24 @@ svg text {{ font-family: "JetBrains Mono"; text-anchor: middle; }}
 </div>
 <script>window.FILM = {json.dumps(film, ensure_ascii=False)};</script>
 <script>{js}</script>
+{fx}
 </body></html>"""
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
-    out = os.path.join(ROOT, "build", "film.html")
+    out = out_path or os.path.join(ROOT, "build", "film.html")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
     json.dump(film, open(os.path.join(ROOT, "build", "timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"wrote build/film.html  {os.path.getsize(out) / 1e6:.2f} MB   {film['duration']:.2f} s   {film['words']} words   timing: {film['timing']}")
+    print(f"wrote {os.path.relpath(out, ROOT)}  effects: {' '.join(n[:-3] for n in fx_used)}")
+    print(f"       {os.path.getsize(out) / 1e6:.2f} MB   {film['duration']:.2f} s   {film['words']} words   timing: {film['timing']}")
     for sc in film["scenes"]:
         print(f"  {sc['id']}  {sc['t0']:6.2f} -> {sc['t1']:6.2f}   {sc['label']}")
     return out
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", help="comma-separated effect names (file name without NN_ and .js); default: all")
+    ap.add_argument("--out", help="where to write the page; default build/film.html")
+    a = ap.parse_args()
+    build(a.only.split(",") if a.only is not None else None, a.out)
