@@ -1,0 +1,54 @@
+{
+ "title": "Something written on this watch (Oyster Perpetual 41, ref. 134303, slate dial, 100 YEARS)",
+ "fps": 30,
+ "handle": "@365_LUXURY_AE",
+ "cta": "اكتب لنا «100» بالتعليقات",
+ "start": 0.1,
+ "pause_comma": 0.15,
+ "pause_phrase": 0.22,
+ "pause_scene": 0.4,
+ "hold_last": 0.9,
+ "end_card": 2.6,
+ "spoken": {
+  "شفته؟": "شفته؟...",
+  "100": "مية"
+ },
+ "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
+ "scenes": [
+  {
+   "id": "s1",
+   "label": "OYSTER PERPETUAL 41 · REF. 134303",
+   "phrases": ["في هالساعة شي مكتوب، / ما بتلقاه في أي أويستر@any قبل هالسنة."]
+  },
+  {
+   "id": "s2",
+   "label": "LOOK CLOSELY",
+   "big": true,
+   "phrases": ["شفته؟@seen"]
+  },
+  {
+   "id": "s3",
+   "label": "AT 6 O'CLOCK · THE USUAL DIAL",
+   "box": ["USUALLY AT 6", "SWISS MADE"],
+   "phrases": ["شوف@look تحت الستة. / عادة@usual مكتوب هني: سويس@swiss ميد."]
+  },
+  {
+   "id": "s4",
+   "label": "2026 · THIS DIAL",
+   "box": ["THIS YEAR AT 6", "100 YEARS"],
+   "phrases": ["بس@but هالسنة كتبوا: / مية@hundred سنة."]
+  },
+  {
+   "id": "s5",
+   "label": "THE OYSTER CASE · SINCE 1926",
+   "box": ["BEZEL · CASE BACK · CROWN", "SCREWED DOWN"],
+   "phrases": ["لأن@because الأويستر،@seal / أول@first ساعة يد ضد@water الماي،", "صار@age عمرها مية@yrs سنة."]
+  },
+  {
+   "id": "s6",
+   "label": "IN STOCK · WRITE THE NUMBER",
+   "box": ["COMMENT", "100"],
+   "phrases": ["وموجودة@now عندنا الحين. / اكتب@write لنا 100|b@word في التعليقات،", "ونرسل@send لك التفاصيل."]
+  }
+ ]
+}
