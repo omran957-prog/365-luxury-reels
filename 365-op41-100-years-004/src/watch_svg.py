@@ -13,12 +13,24 @@ Units: the dial's radius is 15.  Origin at the dial centre, y down.
     defs(), watch() -> SVG markup
 
 Ids:  w-hands (w-hand-hour, w-hand-min, w-hand-sec rotate about the origin), w-crown-knob (moves along x),
-      w-knurl (its grip lines, moves along y), w-bezel-shine (rotates), w-six-swiss, w-six-100 (the two texts at 6),
-      w-six-hi (a ring round the text at 6), w-drops (water drops on the crystal).
+      w-knurl with its 18 lines w-knurl-0..17 (the grip of the crown as a cylinder: the effect rewrites y1, y2,
+      stroke-width and opacity of each line), w-crown-threads (the thread on the tube, uncovered when the knob moves out),
+      w-bezel-shine (rotates), w-sunray-a and w-sunray-b (the two fans of the sunray, rotate about the origin),
+      w-dial-hot (a soft pool of light on the dial, cx/cy move), w-six-swiss, w-six-100 (the two texts at 6),
+      w-six-hi (a ring round the text at 6), w-drops (water drops on the crystal), w-shadow (a picture, see below).
+
+Every id is written in its REST state: the effects return to it, and the water effect copies the drawing once.
+
+The shadow under the watch is not a live blur (that cost one to two seconds a frame in the close-ups): it is drawn
+once here, blurred with numpy, and put into the page as a small PNG.
 """
 from __future__ import annotations
 
+import base64
+import functools
+import io
 import math
+import re
 
 INK = "#151914"
 CREAM = "#F6F2E8"
@@ -35,6 +47,11 @@ PAPER = "#EBE6DC"
 R = 15.0            # dial
 LW = 0.17
 LW_FINE = 0.075
+# The wedges of the narrow fan are see-through, so they must not reach under their neighbours: an overlap of 0.2 degrees
+# doubled the tint there and drew a pinstripe on every degree (seen at 56 px per unit).  They meet edge to edge instead;
+# at rest every joint lies under one of the brushing lines.
+SUNRAY_B_OVERLAP = 0.0
+BEVEL = True               # the hour markers have a bevelled gold frame (light from the upper left)
 
 DIM = {
     "rehaut_r": 16.65, "bezel_r": 19.0, "case_r": 19.3,
@@ -68,7 +85,6 @@ def defs() -> str:
   <feTurbulence type="fractalNoise" baseFrequency="0.31" numOctaves="2" seed="23" result="n"/>
   <feDisplacementMap in="SourceGraphic" in2="n" scale="0.4" xChannelSelector="G" yChannelSelector="R"/>
 </filter>
-<filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
 <pattern id="hatch" patternUnits="userSpaceOnUse" width="0.58" height="0.58" patternTransform="rotate(-52)">
   <line x1="0" y1="0.29" x2="0.58" y2="0.29" stroke="{INK}" stroke-width="0.05" opacity="0.42"/>
 </pattern>
@@ -86,6 +102,9 @@ def defs() -> str:
 <radialGradient id="dial-edge" gradientUnits="userSpaceOnUse" r="{_f(R)}">
   <stop offset="0.7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/>
 </radialGradient>
+<radialGradient id="dial-hot" gradientUnits="objectBoundingBox" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</radialGradient>
 <radialGradient id="drop" cx="0.35" cy="0.3" r="0.8">
   <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.35" stop-color="#FFFFFF" stop-opacity="0.25"/>
   <stop offset="1" stop-color="#9CC6D8" stop-opacity="0.35"/>
@@ -94,33 +113,88 @@ def defs() -> str:
 
 
 def _sunray() -> str:
-    """Slate grey that catches the light at 3 and 9 and goes dark at 12 and 6, as on Rolex's image."""
-    out = []
-    n = 120
+    """Slate grey that catches the light at 3 and 9 and goes dark at 12 and 6, as on Rolex's image.
+
+    Two fans that an effect can turn about the centre (w-sunray-a: the broad light and dark; w-sunray-b: a narrower,
+    brighter streak inside it and a deeper dark), the brushing itself, which stays where it is, a soft pool of
+    light on the side the light comes from (w-dial-hot), and the darkening toward the edge.
+    """
+    fan_a, fan_b = [], []
+    n = 180
     for i in range(n):
         a0, a1 = i * 360 / n, (i + 1) * 360 / n + 0.4
-        mid = math.radians((a0 + a1) / 2)
-        v = int(round(95 - 20 * math.cos(2 * mid)))
+        mid = math.radians(i * 360 / n + 180 / n)
+        v = int(round(93 - 22 * math.cos(2 * mid)))
         x0, y0 = _pol(R + 0.2, a0)
         x1, y1 = _pol(R + 0.2, a1)
-        out.append(f'<path d="M0,0 L{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)} Z" fill="rgb({v},{v},{v})"/>')
-    lines = []
-    for i in range(240):
-        a = i * 1.5 + (0.6 if i % 2 else 0)
-        x0, y0 = _pol(1.2, a)
-        x1, y1 = _pol(R, a)
-        lines.append(f"M{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)}")
-    out.append(f'<path d="{" ".join(lines)}" stroke="#FFFFFF" stroke-width="0.03" opacity="0.07" fill="none"/>')
-    out.append(f'<circle r="{_f(R)}" fill="url(#dial-edge)"/>')
-    return "".join(out)
+        fan_a.append(f'<path d="M0,0 L{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)} Z" fill="rgb({v},{v + 1},{v + 2})"/>')
+    n = 360
+    for i in range(n):
+        a0, a1 = i * 360 / n, (i + 1) * 360 / n + SUNRAY_B_OVERLAP
+        mid = math.radians(i * 360 / n + 180 / n)
+        hi = 0.34 * (0.5 - 0.5 * math.cos(2 * mid)) ** 7
+        lo = 0.30 * (0.5 + 0.5 * math.cos(2 * mid)) ** 5
+        x0, y0 = _pol(R + 0.2, a0)
+        x1, y1 = _pol(R + 0.2, a1)
+        d = f"M0,0 L{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)} Z"
+        if hi > 0.012:
+            fan_b.append(f'<path d="{d}" fill="#FFFFFF" opacity="{_f(hi)}"/>')
+        if lo > 0.012:
+            fan_b.append(f'<path d="{d}" fill="#000000" opacity="{_f(lo)}"/>')
+    white, black = [], []
+    for i in range(360):
+        x0, y0 = _pol(1.2 + 2.0 * ((i * 7) % 10) / 10, i)
+        x1, y1 = _pol(R, i)
+        (black if i % 2 else white).append(f"M{_f(x0)},{_f(y0)} L{_f(x1)},{_f(y1)}")
+    return (f'<g id="w-sunray-a">{"".join(fan_a)}</g><g id="w-sunray-b">{"".join(fan_b)}</g>'
+            f'<path d="{" ".join(white)}" stroke="#FFFFFF" stroke-width="0.028" opacity="0.06" fill="none"/>'
+            f'<path d="{" ".join(black)}" stroke="#000000" stroke-width="0.028" opacity="0.05" fill="none"/>'
+            f'<circle id="w-dial-hot" r="9.5" cx="-4.17" cy="-4.17" fill="url(#dial-hot)"/>'
+            f'<circle r="{_f(R)}" fill="url(#dial-edge)"/>')
 
 # --------------------------------------------------------------------------- what sits on the dial
+_GOLD_TONES = ((0.0, GOLD_DEEP), (0.5, GOLD), (1.0, "#FFF6D2"))
+
+
+def _tone(v: float) -> str:
+    """A yellow-gold tone: 0 = turned away from the light, 0.5 = the flat gold of the drawing, 1 = facing the light."""
+    v = min(1.0, max(0.0, v))
+    for (v0, c0), (v1, c1) in zip(_GOLD_TONES, _GOLD_TONES[1:]):
+        if v <= v1:
+            u = (v - v0) / (v1 - v0)
+            return "#" + "".join(f"{round(int(c0[k:k + 2], 16) + (int(c1[k:k + 2], 16) - int(c0[k:k + 2], 16)) * u):02X}" for k in (1, 3, 5))
+    return _GOLD_TONES[-1][1]
+
+
+def _bevel(x: float, y: float, w: float, h: float, rim: float, rot: float) -> str:
+    """Four faces between a rectangle and the same one set in by `rim`; each takes the tone of the way it faces.
+
+    rot = how far the rectangle itself is turned (degrees clockwise); the light comes from 315 (upper left).
+    """
+    e = 0.012                                                # the outer corners stay under the ink outline
+    o = [(x + e, y + e), (x + w - e, y + e), (x + w - e, y + h - e), (x + e, y + h - e)]
+    i = [(x + rim, y + rim), (x + w - rim, y + rim), (x + w - rim, y + h - rim), (x + rim, y + h - rim)]
+    out = []
+    for k in range(4):                                       # top, right, bottom, left: facing 0, 90, 180, 270
+        tone = _tone(0.5 + 0.42 * math.cos(math.radians(rot + 90 * k - 315)))
+        pts = (o[k], o[(k + 1) % 4], i[(k + 1) % 4], i[k])
+        out.append(f'<path d="M{" L".join(f"{_f(px)},{_f(py)}" for px, py in pts)} Z" fill="{tone}"/>')
+    return "".join(out)
+
+
 def _baton(h: int, r0: float, r1: float, w: float, dx: float = 0.0) -> str:
     """An applied marker: metal surround with a white fill, pointing at hour h."""
-    rim = 0.19
+    if not BEVEL:
+        rim = 0.19
+        return (f'<g transform="rotate({h * 30})">'
+                f'{_rrect(dx - w / 2 + 0.1, -r1 + 0.14, w, r1 - r0, 0.08, fill=INK, opacity=0.32)}'
+                f'{_rrect(dx - w / 2, -r1, w, r1 - r0, 0.08, fill=GOLD, stroke=INK, stroke_width=0.055)}'
+                f'{_rrect(dx - w / 2 + rim, -r1 + rim, w - 2 * rim, r1 - r0 - 2 * rim, 0.04, fill="#FFFFFF")}</g>')
+    rim = 0.21
     return (f'<g transform="rotate({h * 30})">'
             f'{_rrect(dx - w / 2 + 0.1, -r1 + 0.14, w, r1 - r0, 0.08, fill=INK, opacity=0.32)}'
-            f'{_rrect(dx - w / 2, -r1, w, r1 - r0, 0.08, fill=GOLD, stroke=INK, stroke_width=0.055)}'
+            f'{_bevel(dx - w / 2, -r1, w, r1 - r0, rim, h * 30)}'
+            f'{_rrect(dx - w / 2, -r1, w, r1 - r0, 0.08, fill="none", stroke=INK, stroke_width=0.055)}'
             f'{_rrect(dx - w / 2 + rim, -r1 + rim, w - 2 * rim, r1 - r0 - 2 * rim, 0.04, fill="#FFFFFF")}</g>')
 
 
@@ -232,22 +306,36 @@ def _lug_lines() -> str:
 
 
 def _crown_knob() -> str:
+    """The screw-down crown: a tube with its thread, and the knurled knob that an effect moves out along x.
+
+    The knob is drawn as a cylinder seen from the side: 18 grip lines round it, the nine that face us are seen,
+    crowded toward the top and bottom edges, with a band of light above the middle and a deeper tone below.
+    """
     d = DIM
     x0, x1, r = d["crown_x0"], d["crown_x1"], d["crown_r"]
-    tube = _rrect(x0 - 0.5, -1.7, 1.6, 3.4, 0.2, fill=CASE, stroke=INK, stroke_width=LW_FINE)
-    n = 7
+    tube = _rrect(x0 - 0.5, -1.7, 1.75, 3.4, 0.2, fill=CASE, stroke=INK, stroke_width=LW_FINE)
+    # the knob covers the thread when it is screwed down and uncovers it as it moves out
+    thread = " ".join(f"M{_f(19.27 + 0.2 * i)},-1.7 L{_f(19.27 + 0.2 * i + 0.16)},1.7" for i in range(9))
+    threads = f'<path id="w-crown-threads" d="{thread}" stroke="{INK}" stroke-width="0.06" opacity="0.7" fill="none"/>'
+    n = 18
     lines = []
-    for i in range(-1, n + 1):
-        y = -r + 2 * r * i / n
-        lines.append(f'<line x1="{_f(x0 + 0.3)}" y1="{_f(y)}" x2="{_f(x1 - 0.3)}" y2="{_f(y)}" stroke="{INK}" stroke-width="{LW_FINE}" stroke-linecap="round"/>')
+    for i in range(n):
+        a = i * 2 * math.pi / n
+        y, c = r * math.sin(a), math.cos(a)
+        lines.append(f'<line id="w-knurl-{i}" x1="19.55" y1="{_f(y)}" x2="22.1" y2="{_f(y)}" stroke="{INK}" '
+                     f'stroke-width="{_f(0.05 + 0.07 * max(c, 0.0))}" stroke-linecap="round" opacity="{_f(0.25 + 0.75 * c) if c > 0.04 else 0}"/>')
+    bx, bw = x0 + LW / 2, x1 - x0 - LW                       # inside the ink outline of the knob
+    bands = (f'<rect x="{_f(bx)}" y="-1.95" width="{_f(bw)}" height="1.32" fill="#FFF8E2" opacity="0.55"/>'
+             f'<rect x="{_f(bx)}" y="1.4" width="{_f(bw)}" height="1.75" fill="{GOLD_DEEP}" opacity="0.6"/>')
     knob = (_rrect(x0, -r, x1 - x0, 2 * r, 0.5, fill=GOLD, stroke=INK, stroke_width=LW)
             + f'<clipPath id="knurl-clip">{_rrect(x0, -r + 0.2, x1 - x0, 2 * r - 0.4, 0.4)}</clipPath>'
-            + f'<g clip-path="url(#knurl-clip)"><g id="w-knurl">{"".join(lines)}</g></g>'
+            + f'<g clip-path="url(#knurl-clip)">{bands}<g id="w-knurl">{"".join(lines)}</g></g>'
             + _rrect(x0 + (x1 - x0) * 0.55, -r + 0.25, (x1 - x0) * 0.45 - 0.2, 2 * r - 0.5, 0.3, fill="url(#hatch-light)"))
-    return tube + f'<g id="w-crown-knob">{knob}</g>'
+    return tube + threads + f'<g id="w-crown-knob">{knob}</g>'
 
 
-def _bracelet() -> tuple[str, str]:
+def _bracelet() -> tuple[str, list[tuple[float, float, float, float]]]:
+    """The links, and the rectangles (x, y, w, h) that make the bracelet's silhouette for the shadow."""
     d = DIM
     w_lug, w_far, cf, pitch = d["bracelet_w_lug"], d["bracelet_w_far"], d["centre_frac"], d["pitch"]
     gap = 0.24
@@ -292,8 +380,7 @@ def _bracelet() -> tuple[str, str]:
             out.append(_rrect(-cw / 2 + 0.3, y + h - 1.4, cw - 0.6, 1.15, 0.2, fill="url(#hatch-light)"))
             sil.append((-W / 2, y_of(d0, d0 + pitch)[0], W, pitch))
             k += 1
-    silhouette = " ".join(f"M{_f(x)},{_f(y)} h{_f(w)} v{_f(h)} h{_f(-w)} Z" for x, y, w, h in sil)
-    return "\n".join(out), silhouette
+    return "\n".join(out), sil
 
 
 def _arc(r: float, a0: float, a1: float) -> str:
@@ -332,11 +419,107 @@ def _drops() -> str:
     return "".join(out)
 
 
+# --------------------------------------------------------------------------- the shadow on the paper
+SHADOW_BOX = (-34.0, -60.0, 68.0, 120.0)     # x, y, width, height in watch units
+SHADOW_PPU = 10                              # pixels per unit of the picture
+SHADOW_SIGMA = 1.2                           # blur, in units
+SHADOW_ALPHA = 0.2
+_FADE = ((0.0, 0.0), (0.216, 0.0), (0.262, 1.0), (0.738, 1.0), (0.784, 0.0), (1.0, 0.0))   # the stops of #bracelet-fade, y -52..52
+
+
+def _case_outline(step_deg: float = 2.0) -> list[tuple[float, float]]:
+    """The outline of the case as a polygon, read from case_path() itself so the two can never disagree."""
+    Rc = DIM["case_r"]
+    tok = re.findall(r"[MLAQZ]|-?\d+\.?\d*", case_path())
+    pts: list[tuple[float, float]] = []
+    k = 0
+    while k < len(tok):
+        c = tok[k]
+        if c in "ML":
+            pts.append((float(tok[k + 1]), float(tok[k + 2])))
+            k += 3
+        elif c == "Q":
+            (x0, y0), cx, cy, x1, y1 = pts[-1], *map(float, tok[k + 1:k + 5])
+            for j in range(1, 9):
+                u = j / 8
+                pts.append(((1 - u) ** 2 * x0 + 2 * u * (1 - u) * cx + u * u * x1, (1 - u) ** 2 * y0 + 2 * u * (1 - u) * cy + u * u * y1))
+            k += 5
+        elif c == "A":                                       # always: radius case_r about the centre, the short way, clockwise
+            (x0, y0), x1, y1 = pts[-1], float(tok[k + 6]), float(tok[k + 7])
+            assert tok[k + 4] == "0" and tok[k + 5] == "1" and abs(math.hypot(x1, y1) - Rc) < 0.01
+            a0, a1 = math.atan2(y0, x0), math.atan2(y1, x1)
+            if a1 < a0:
+                a1 += 2 * math.pi
+            m = max(1, int(math.ceil(math.degrees(a1 - a0) / step_deg)))
+            for j in range(1, m + 1):
+                a = a0 + (a1 - a0) * j / m
+                pts.append((Rc * math.cos(a), Rc * math.sin(a)))
+            k += 8
+        else:
+            k += 1
+    return pts
+
+
+@functools.lru_cache(maxsize=1)
+def _shadow_png() -> bytes:
+    """The soft shadow of case, bezel and bracelet as a picture: what the blur filter used to compute on every frame."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+
+    bx, by, bw, bh = SHADOW_BOX
+    ss = 4                                                   # drawn four times as large, then averaged
+    k = SHADOW_PPU * ss
+    W, H = round(bw * SHADOW_PPU), round(bh * SHADOW_PPU)
+
+    def px(p):
+        return ((p[0] - bx) * k, (p[1] - by) * k)
+
+    body = Image.new("L", (W * ss, H * ss), 0)
+    dr = ImageDraw.Draw(body)
+    dr.polygon([px(p) for p in _case_outline()], fill=255)
+    rb = DIM["bezel_r"]
+    dr.ellipse([px((-rb, -rb)), px((rb, rb))], fill=255)
+    brace = Image.new("L", (W * ss, H * ss), 0)
+    dr = ImageDraw.Draw(brace)
+    for x, y, w, h in _bracelet()[1]:
+        dr.rectangle([px((x, y)), px((x + w, y + h))], fill=255)
+
+    def small(im):
+        return np.asarray(im.resize((W, H), Image.BOX), np.float64) / 255.0
+
+    # the bracelet fades out along its length exactly as the drawing of it does (mask #bracelet-mask)
+    yy = by + (np.arange(H) + 0.5) / SHADOW_PPU
+    fade = np.interp((yy + 52.0) / 104.0, [s[0] for s in _FADE], [s[1] for s in _FADE])
+    fade[(yy < -54.0) | (yy > 54.0)] = 0.0
+    cov = 1.0 - (1.0 - small(body)) * (1.0 - small(brace) * fade[:, None])
+
+    sig = SHADOW_SIGMA * SHADOW_PPU
+    rad = int(math.ceil(sig * 4))
+    ker = np.exp(-0.5 * (np.arange(-rad, rad + 1) / sig) ** 2)
+    ker /= ker.sum()
+    for axis in (0, 1):
+        pad = [(rad, rad) if a == axis else (0, 0) for a in (0, 1)]
+        p = np.pad(cov, pad)
+        cov = sum(ker[j] * (p[j:j + H, :] if axis == 0 else p[:, j:j + W]) for j in range(2 * rad + 1))
+
+    rgba = np.empty((H, W, 4), np.uint8)
+    rgba[..., :3] = [int(SHADOW[j:j + 2], 16) for j in (1, 3, 5)]
+    rgba[..., 3] = np.clip(np.round(cov * SHADOW_ALPHA * 255.0), 0, 255).astype(np.uint8)
+    out = io.BytesIO()
+    Image.fromarray(rgba).save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def _shadow() -> str:
+    bx, by, bw, bh = SHADOW_BOX
+    return (f'<g id="w-shadow" transform="translate(1.1,1.35)"><image x="{_f(bx)}" y="{_f(by)}" width="{_f(bw)}" height="{_f(bh)}" '
+            f'preserveAspectRatio="none" href="data:image/png;base64,{base64.b64encode(_shadow_png()).decode()}"/></g>')
+
+
 def watch() -> str:
-    links, sil = _bracelet()
+    links, _ = _bracelet()
     cp = case_path()
-    shadow = (f'<g id="w-shadow" transform="translate(1.1,1.35)" opacity="0.2" filter="url(#soft-shadow)" fill="{SHADOW}">'
-              f'<path d="{cp}"/><circle r="{_f(DIM["bezel_r"])}"/><g mask="url(#bracelet-mask)"><path d="{sil}"/></g></g>')
+    shadow = _shadow()
     return f"""<g id="w">
 {shadow}
 <g id="w-bracelet" mask="url(#bracelet-mask)"><g filter="url(#ink-wobble)">{links}</g></g>
