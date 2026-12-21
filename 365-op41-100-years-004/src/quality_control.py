@@ -129,7 +129,10 @@ def main() -> int:
         lv = mix.loudness(path)
         loud_ok = LUFS_RANGE[0] <= lv["lufs"] <= LUFS_RANGE[1] and lv["true_peak_dbfs"] <= TRUE_PEAK_MAX
         # where the sound starts, and where it resumes after each pause, in the delivered file
-        x = voice.decode(path)
+        # with sound effects in the file the pause detector hears them too, so the captions are timed against
+        # the voice as it went into the mix (same gain, same limiter), which build/mix_voice_only.wav holds
+        vo = os.path.join(ROOT, "build", "mix_voice_only.wav")
+        x = voice.decode(vo if os.path.exists(vo) else path)
         chunks = voice.speech_chunks(x)
         words = [w for sc in tl["scenes"] for ph in sc["phrases"] for line in ph["lines"] for w in line]
         starts = np.array([w["t"] for w in words])

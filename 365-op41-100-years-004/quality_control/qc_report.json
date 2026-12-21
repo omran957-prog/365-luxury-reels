@@ -1,0 +1,281 @@
+{
+ "file": "output/365_OP41_100_Years_004.mp4",
+ "timing": "measured",
+ "checks": {
+  "file": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "frames": 791,
+   "duration": 26.367,
+   "pix_fmt": "yuv420p",
+   "audio": "aac,48000,2,26.367000",
+   "frames_expected": 791,
+   "ok": true
+  },
+  "stillness": {
+   "threshold": 0.054,
+   "reference_reel": {
+    "mean_change": 0.57,
+    "quiet_half_seconds": [
+     0.014,
+     0.054
+    ],
+    "closing_card": 0.0
+   },
+   "scenes": [
+    {
+     "scene": "s1",
+     "mean_change": 1.373,
+     "quietest_half_second": 0.206,
+     "at_s": 1.0,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2",
+     "mean_change": 5.894,
+     "quietest_half_second": 3.807,
+     "at_s": 5.0,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s3",
+     "mean_change": 2.859,
+     "quietest_half_second": 0.456,
+     "at_s": 6.43,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s4",
+     "mean_change": 6.373,
+     "quietest_half_second": 1.587,
+     "at_s": 12.4,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s5",
+     "mean_change": 5.75,
+     "quietest_half_second": 0.636,
+     "at_s": 13.7,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s6",
+     "mean_change": 1.028,
+     "quietest_half_second": 0.132,
+     "at_s": 22.97,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "end",
+     "mean_change": 0.406,
+     "quietest_half_second": 0.0,
+     "at_s": 25.83,
+     "judged": false,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "first_frame": {
+   "caption_ink_px": 1280,
+   "drawing_dark_px": 10726,
+   "ok": true
+  },
+  "words": {
+   "max_letters_per_s": 21,
+   "phrases": [
+    {
+     "phrase": "في هالساعة شي مكتوب، ما بتلقاه في أي أويستر قبل هالسنة.",
+     "letters": 43,
+     "on_screen_s": 4.39,
+     "complete_for_s": 0.67,
+     "letters_per_s": 10.4,
+     "ok": true
+    },
+    {
+     "phrase": "شفته؟",
+     "letters": 4,
+     "on_screen_s": 1.4,
+     "complete_for_s": 1.15,
+     "letters_per_s": 3.5,
+     "ok": true
+    },
+    {
+     "phrase": "شوف تحت الستة. عادة مكتوب هني: سويس ميد.",
+     "letters": 30,
+     "on_screen_s": 4.09,
+     "complete_for_s": 0.52,
+     "letters_per_s": 7.8,
+     "ok": true
+    },
+    {
+     "phrase": "بس هالسنة كتبوا: مية سنة.",
+     "letters": 19,
+     "on_screen_s": 3.02,
+     "complete_for_s": 0.82,
+     "letters_per_s": 6.9,
+     "ok": true
+    },
+    {
+     "phrase": "لأن الأويستر، أول ساعة يد ضد الماي،",
+     "letters": 27,
+     "on_screen_s": 2.87,
+     "complete_for_s": 0.27,
+     "letters_per_s": 10.3,
+     "ok": true
+    },
+    {
+     "phrase": "صار عمرها مية سنة.",
+     "letters": 14,
+     "on_screen_s": 2.04,
+     "complete_for_s": 0.71,
+     "letters_per_s": 7.8,
+     "ok": true
+    },
+    {
+     "phrase": "وموجودة عندنا الحين. اكتب لنا 100 في التعليقات،",
+     "letters": 38,
+     "on_screen_s": 3.39,
+     "complete_for_s": 0.63,
+     "letters_per_s": 12.1,
+     "ok": true
+    },
+    {
+     "phrase": "ونرسل لك التفاصيل.",
+     "letters": 15,
+     "on_screen_s": 2.45,
+     "complete_for_s": 1.71,
+     "letters_per_s": 6.8,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 26.367,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.6,
+    "lra": 5.8,
+    "true_peak_dbfs": -1.9,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 11,
+    "of_words": 47,
+    "worst_s": 0.04,
+    "allowed_s": 0.05,
+    "speech_ends_s": 22.48,
+    "closing_card_from_s": 23.745,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.1,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "في",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 1.79,
+      "pause_before_s": 0.27,
+      "where": "word start",
+      "word": "ما",
+      "caption_minus_sound_s": -0.03
+     },
+     {
+      "sound_starts_s": 4.49,
+      "pause_before_s": 0.41,
+      "where": "word start",
+      "word": "شفته؟",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 5.9,
+      "pause_before_s": 0.93,
+      "where": "word start",
+      "word": "شوف",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 7.18,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "عادة",
+      "caption_minus_sound_s": 0.04
+     },
+     {
+      "sound_starts_s": 9.99,
+      "pause_before_s": 0.37,
+      "where": "word start",
+      "word": "بس",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 10.82,
+      "pause_before_s": 0.12,
+      "where": "word start",
+      "word": "كتبوا:",
+      "caption_minus_sound_s": 0.01
+     },
+     {
+      "sound_starts_s": 12.97,
+      "pause_before_s": 0.65,
+      "where": "word start",
+      "word": "لأن",
+      "caption_minus_sound_s": 0.03
+     },
+     {
+      "sound_starts_s": 14.08,
+      "pause_before_s": 0.12,
+      "where": "word start",
+      "word": "أول",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 17.92,
+      "pause_before_s": 0.64,
+      "where": "word start",
+      "word": "وموجودة",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 19.45,
+      "pause_before_s": 0.33,
+      "where": "word start",
+      "word": "اكتب",
+      "caption_minus_sound_s": 0.0
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, library voice Sultan (generated)",
+   "music": null,
+   "sound_effects": null
+  }
+ },
+ "passed": true,
+ "not_checked": [
+  "how it looks to a person",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
+  "the wording of the Arabic"
+ ]
+}

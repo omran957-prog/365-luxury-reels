@@ -18,3 +18,16 @@ Status: **drawing and animation built, silent draft, estimated timing (about 25 
 - Build: `python3 src/build_page.py`, `node src/render.js`, `python3 tools/voice.py align TAKE --asr WORDS.json`,
   `python3 tools/mix.py`, `python3 src/quality_control.py`.
 - Not done: voice (waits for approval), QC, publish folder.
+
+## Status: voiced, with sound effects, not posted
+
+- Reel: `publish/365_OP41_100_Years_004_reel.mp4` (26.4 s, 1080x1920, 30 fps), cover `publish/cover.jpg`, caption `publish/caption.txt`.
+- Voice: ElevenLabs `eleven_v4`, library voice "Sultan", one take (126.5 credits). Three silences lengthened afterwards with
+  room tone from the same take: +0.60 s after «شفته؟», +0.30 s after «مية سنة», +0.35 s before «وموجودة».
+  Two caption times set by hand between two detector readings (see `config/word_times.json`).
+- Sound effects: `tools/sfx.py`, synthesised in code (noise, sine tones, envelopes). No recordings; not the sound of a
+  real watch or of real water. 16.8 dB under the voice.
+- Picture: the effect files in `src/fx/` (paper flaps at 6, loupe, crown, early «100» chip, comment field) on the new core.
+  The water is still the SVG water; the WebGL water and the cold open of the plan were not built.
+- Quality control passed (`quality_control/qc_report.json`). Nobody has listened to the voice or the effects, and the
+  film has been checked in stills only, not watched in motion.

@@ -1,0 +1,322 @@
+{
+ "voice": "ElevenLabs eleven_v4, library voice Sultan (generated)",
+ "source_file": "take_paused.wav",
+ "method": "recognised words (47 of 47 matched), starts corrected against the sound: 11 words that follow a pause set to the measured start of sound (the stated times were -0.05 to 0.16 s later, median 0.03 s), the others to the stated end of the word before",
+ "speech_starts_s": 0.1,
+ "speech_ends_s": 22.445,
+ "pauses_found": 10,
+ "level_threshold_dbfs": -49.1,
+ "check_at_pauses": {
+  "worst_s": 0.05,
+  "places": [
+   {
+    "pause_s": 0.32,
+    "sound_resumes_s": 1.78,
+    "where": "between words",
+    "word": "ما",
+    "caption_minus_sound_s": -0.05
+   },
+   {
+    "pause_s": 0.43,
+    "sound_resumes_s": 4.49,
+    "where": "between words",
+    "word": "شفته؟",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.96,
+    "sound_resumes_s": 5.89,
+    "where": "between words",
+    "word": "شوف",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.46,
+    "sound_resumes_s": 7.27,
+    "where": "between words",
+    "word": "عادة",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.36,
+    "sound_resumes_s": 9.98,
+    "where": "between words",
+    "word": "بس",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.13,
+    "sound_resumes_s": 10.83,
+    "where": "between words",
+    "word": "كتبوا:",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.7,
+    "sound_resumes_s": 13.0,
+    "where": "between words",
+    "word": "لأن",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.13,
+    "sound_resumes_s": 14.08,
+    "where": "between words",
+    "word": "أول",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.64,
+    "sound_resumes_s": 17.91,
+    "where": "between words",
+    "word": "وموجودة",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.39,
+    "sound_resumes_s": 19.45,
+    "where": "between words",
+    "word": "اكتب",
+    "caption_minus_sound_s": -0.0
+   }
+  ]
+ },
+ "words": [
+  {
+   "text": "في",
+   "t": 0.1,
+   "end": 0.17
+  },
+  {
+   "text": "هالساعة",
+   "t": 0.17,
+   "end": 0.61
+  },
+  {
+   "text": "شي",
+   "t": 0.61,
+   "end": 0.81
+  },
+  {
+   "text": "مكتوب،",
+   "t": 0.81,
+   "end": 1.41
+  },
+  {
+   "text": "ما",
+   "t": 1.76,
+   "end": 1.85
+  },
+  {
+   "text": "بتلقاه",
+   "t": 1.85,
+   "end": 2.37
+  },
+  {
+   "text": "في",
+   "t": 2.37,
+   "end": 2.53
+  },
+  {
+   "text": "أي",
+   "t": 2.53,
+   "end": 2.85
+  },
+  {
+   "text": "أويستر",
+   "t": 2.85,
+   "end": 3.33
+  },
+  {
+   "text": "قبل",
+   "t": 3.33,
+   "end": 3.57
+  },
+  {
+   "text": "هالسنة.",
+   "t": 3.57,
+   "end": 4.13
+  },
+  {
+   "text": "شفته؟",
+   "t": 4.49,
+   "end": 5.89
+  },
+  {
+   "text": "شوف",
+   "t": 5.89,
+   "end": 6.09
+  },
+  {
+   "text": "تحت",
+   "t": 6.09,
+   "end": 6.33
+  },
+  {
+   "text": "الستة.",
+   "t": 6.33,
+   "end": 6.89
+  },
+  {
+   "text": "عادة",
+   "t": 7.22,
+   "end": 7.77
+  },
+  {
+   "text": "مكتوب",
+   "t": 7.77,
+   "end": 8.17
+  },
+  {
+   "text": "هني:",
+   "t": 8.17,
+   "end": 8.73
+  },
+  {
+   "text": "سويس",
+   "t": 8.73,
+   "end": 9.21
+  },
+  {
+   "text": "ميد.",
+   "t": 9.21,
+   "end": 9.69
+  },
+  {
+   "text": "بس",
+   "t": 9.98,
+   "end": 10.17
+  },
+  {
+   "text": "هالسنة",
+   "t": 10.17,
+   "end": 10.65
+  },
+  {
+   "text": "كتبوا:",
+   "t": 10.83,
+   "end": 11.61
+  },
+  {
+   "text": "مية",
+   "t": 11.61,
+   "end": 11.93
+  },
+  {
+   "text": "سنة.",
+   "t": 11.93,
+   "end": 12.33
+  },
+  {
+   "text": "لأن",
+   "t": 13.0,
+   "end": 13.27
+  },
+  {
+   "text": "الأويستر،",
+   "t": 13.27,
+   "end": 14.07
+  },
+  {
+   "text": "أول",
+   "t": 14.08,
+   "end": 14.39
+  },
+  {
+   "text": "ساعة",
+   "t": 14.39,
+   "end": 14.79
+  },
+  {
+   "text": "يد",
+   "t": 14.79,
+   "end": 15.11
+  },
+  {
+   "text": "ضد",
+   "t": 15.11,
+   "end": 15.35
+  },
+  {
+   "text": "الماي،",
+   "t": 15.35,
+   "end": 15.87
+  },
+  {
+   "text": "صار",
+   "t": 15.87,
+   "end": 16.15
+  },
+  {
+   "text": "عمرها",
+   "t": 16.15,
+   "end": 16.63
+  },
+  {
+   "text": "مية",
+   "t": 16.63,
+   "end": 16.95
+  },
+  {
+   "text": "سنة.",
+   "t": 16.95,
+   "end": 17.43
+  },
+  {
+   "text": "وموجودة",
+   "t": 17.91,
+   "end": 18.42
+  },
+  {
+   "text": "عندنا",
+   "t": 18.42,
+   "end": 18.74
+  },
+  {
+   "text": "الحين.",
+   "t": 18.74,
+   "end": 19.45
+  },
+  {
+   "text": "اكتب",
+   "t": 19.45,
+   "end": 19.78
+  },
+  {
+   "text": "لنا",
+   "t": 19.78,
+   "end": 20.02
+  },
+  {
+   "text": "100",
+   "t": 20.02,
+   "end": 20.34
+  },
+  {
+   "text": "في",
+   "t": 20.34,
+   "end": 20.42
+  },
+  {
+   "text": "التعليقات،",
+   "t": 20.42,
+   "end": 21.3
+  },
+  {
+   "text": "ونرسل",
+   "t": 21.3,
+   "end": 21.7
+  },
+  {
+   "text": "لك",
+   "t": 21.7,
+   "end": 21.78
+  },
+  {
+   "text": "التفاصيل.",
+   "t": 21.78,
+   "end": 22.445
+  }
+ ],
+ "hand_corrections": "«عادة» 7.27 -> 7.22 and «ما» 1.73 -> 1.76: the pause detector hears these two soft onsets 0.06-0.09 s apart before and after the mix gain; the caption is set between the two readings"
+}

@@ -12,8 +12,9 @@ What is done to the voice, and nothing else:
                           so the gain needed, and with it the limiting, is 3 dB less than for one channel)
     silence               up to the length of the picture
 
-There is no music and there are no sound effects in the file.  Loudness and peaks are measured by FFmpeg
-(EBU R 128); nobody has listened to the result.
+There is no music.  If assets/audio/sfx.wav exists (made by tools/sfx.py: synthesised in code, no recordings)
+it is added under the voice as it is, and the sum goes through the same limiter once more.  Loudness and
+peaks are measured by FFmpeg (EBU R 128); nobody has listened to the result.
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOICE = os.path.join(ROOT, "assets", "audio", "voice.wav")
 PICTURE = os.path.join(ROOT, "build", "picture.mp4")
 MIX = os.path.join(ROOT, "build", "mix.wav")
+SFX = os.path.join(ROOT, "assets", "audio", "sfx.wav")
 OUT = os.path.join(ROOT, "output", "365_OP41_100_Years_004.mp4")
 
 TARGET_LUFS = -15.5
@@ -100,17 +102,31 @@ def main() -> int:
                "time_reduced_by_more_than_3_db_percent": round(100 * float((reduction > 3).mean()), 1),
                "largest_reduction_db": round(float(reduction.max()), 1)}
 
+    sfx = None
+    if os.path.exists(SFX):
+        import shutil
+        shutil.copyfile(MIX, MIX.replace(".wav", "_voice_only.wav"))   # quality control times the captions against this
+        both = MIX.replace(".wav", "_sfx.wav")
+        lim = f"aresample={4 * SR},alimiter=limit={10 ** (CEILING_DB / 20):.4f}:attack=5:release=60:level=false:asc=true,aresample={SR}"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", MIX, "-i", SFX, "-filter_complex",
+                        f"[0:a][1:a]amix=inputs=2:normalize=0:duration=first,{lim}[a]", "-map", "[a]", "-ar", str(SR), "-c:a", "pcm_f32le", both], check=True)
+        sfx = {"file": os.path.relpath(SFX, ROOT), "made_by": "tools/sfx.py, synthesised in code, no recordings",
+               "alone": loudness(SFX), "voice_alone_lufs": after["lufs"], "voice_plus_effects": loudness(both)}
+        os.replace(both, MIX)
+
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", PICTURE, "-i", MIX, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
                     "-c:a", "aac", "-b:a", "192k", "-ar", str(SR), "-ac", "2", "-movflags", "+faststart", OUT], check=True)
     final = loudness(OUT)
     rep = {"voice_in": before, "gain_db": round(gain, 2), "ceiling_db": CEILING_DB, "target_lufs": TARGET_LUFS,
-           "mix": after, "limiter": limiter, "delivered_file": final, "music": None, "sound_effects": None,
+           "mix": after, "limiter": limiter, "delivered_file": final, "music": None, "sound_effects": sfx,
            "listened_to_by": "nobody"}
     json.dump(rep, open(os.path.join(ROOT, "build", "mix_report.json"), "w"), indent=1)
     print(f"voice in   {before['lufs']:.1f} LUFS, true peak {before['true_peak_dbfs']:.1f} dBFS")
     print(f"gain       {gain:+.1f} dB, limiter ceiling {CEILING_DB:.1f} dB: reduces by more than 1 dB for {limiter['time_reduced_by_more_than_1_db_percent']} % "
           f"of the speech, more than 3 dB for {limiter['time_reduced_by_more_than_3_db_percent']} %, at most {limiter['largest_reduction_db']} dB")
+    if sfx:
+        print(f"effects    {sfx['alone']['lufs']:.1f} LUFS alone, {sfx['alone']['lufs'] - after['lufs']:+.1f} dB against the voice; voice + effects {sfx['voice_plus_effects']['lufs']:.1f} LUFS")
     print(f"delivered  {final['lufs']:.1f} LUFS, true peak {final['true_peak_dbfs']:.1f} dBFS, {duration(OUT):.2f} s  ->  {os.path.relpath(OUT, ROOT)}")
     return 0
 
