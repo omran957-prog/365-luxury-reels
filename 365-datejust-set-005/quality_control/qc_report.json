@@ -1,0 +1,289 @@
+{
+ "file": "output/365_Datejust_Set_005.mp4",
+ "timing": "measured",
+ "checks": {
+  "file": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "frames": 735,
+   "duration": 24.5,
+   "pix_fmt": "yuv420p",
+   "audio": "aac,48000,2,24.500000",
+   "frames_expected": 735,
+   "ok": true
+  },
+  "stillness": {
+   "threshold": 0.054,
+   "reference_reel": {
+    "mean_change": 0.57,
+    "quiet_half_seconds": [
+     0.014,
+     0.054
+    ],
+    "closing_card": 0.0
+   },
+   "scenes": [
+    {
+     "scene": "s1",
+     "mean_change": 1.171,
+     "quietest_half_second": 0.105,
+     "at_s": 2.1,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2",
+     "mean_change": 1.804,
+     "quietest_half_second": 0.424,
+     "at_s": 6.5,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s3",
+     "mean_change": 0.299,
+     "quietest_half_second": 0.078,
+     "at_s": 9.83,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s4",
+     "mean_change": 0.807,
+     "quietest_half_second": 0.202,
+     "at_s": 11.27,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s5",
+     "mean_change": 4.528,
+     "quietest_half_second": 0.713,
+     "at_s": 14.43,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s6",
+     "mean_change": 1.73,
+     "quietest_half_second": 0.065,
+     "at_s": 17.1,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "end",
+     "mean_change": 0.266,
+     "quietest_half_second": 0.0,
+     "at_s": 23.9,
+     "judged": false,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "first_frame": {
+   "caption_ink_px": 1302,
+   "drawing_dark_px": 3480,
+   "ok": true
+  },
+  "words": {
+   "max_letters_per_s": 21,
+   "phrases": [
+    {
+     "phrase": "شريت ساعة يديدة، ورديت البيت.",
+     "letters": 23,
+     "on_screen_s": 2.73,
+     "complete_for_s": 0.66,
+     "letters_per_s": 9.3,
+     "ok": true
+    },
+    {
+     "phrase": "شو أول سؤال من المدام؟",
+     "letters": 17,
+     "on_screen_s": 2.19,
+     "complete_for_s": 1.01,
+     "letters_per_s": 8.8,
+     "ok": true
+    },
+    {
+     "phrase": "«وأنا؟»",
+     "letters": 4,
+     "on_screen_s": 1.12,
+     "complete_for_s": 0.87,
+     "letters_per_s": 4.6,
+     "ok": true
+    },
+    {
+     "phrase": "وين ساعتي؟",
+     "letters": 8,
+     "on_screen_s": 1.06,
+     "complete_for_s": 0.6,
+     "letters_per_s": 9.9,
+     "ok": true
+    },
+    {
+     "phrase": "عشان جي، نحن نوفر لك طقم بمقاسين.",
+     "letters": 25,
+     "on_screen_s": 3.36,
+     "complete_for_s": 1.08,
+     "letters_per_s": 8.0,
+     "ok": true
+    },
+    {
+     "phrase": "واحد وأربعين لك، وواحد وثلاثين لها.",
+     "letters": 28,
+     "on_screen_s": 3.09,
+     "complete_for_s": 0.69,
+     "letters_per_s": 9.9,
+     "ok": true
+    },
+    {
+     "phrase": "نفس اللون، ونفس الطوق.",
+     "letters": 17,
+     "on_screen_s": 2.28,
+     "complete_for_s": 0.83,
+     "letters_per_s": 8.4,
+     "ok": true
+    },
+    {
+     "phrase": "وموجودين عندنا الحين. اكتب لنا «طقم» في التعليقات،",
+     "letters": 39,
+     "on_screen_s": 3.64,
+     "complete_for_s": 0.65,
+     "letters_per_s": 11.5,
+     "ok": true
+    },
+    {
+     "phrase": "ونرسل لك التفاصيل.",
+     "letters": 15,
+     "on_screen_s": 2.5,
+     "complete_for_s": 1.71,
+     "letters_per_s": 6.7,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 24.5,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.5,
+    "lra": 5.4,
+    "true_peak_dbfs": -1.9,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 11,
+    "of_words": 41,
+    "worst_s": 0.01,
+    "allowed_s": 0.05,
+    "speech_ends_s": 20.79,
+    "closing_card_from_s": 22.075,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.1,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "شريت",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 2.84,
+      "pause_before_s": 0.39,
+      "where": "word start",
+      "word": "شو",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 5.02,
+      "pause_before_s": 0.72,
+      "where": "word start",
+      "word": "«وأنا؟»",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 6.14,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "وين",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 7.21,
+      "pause_before_s": 0.38,
+      "where": "word start",
+      "word": "عشان",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 10.56,
+      "pause_before_s": 0.56,
+      "where": "word start",
+      "word": "واحد",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 11.85,
+      "pause_before_s": 0.17,
+      "where": "word start",
+      "word": "وواحد",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 13.66,
+      "pause_before_s": 0.6,
+      "where": "word start",
+      "word": "نفس",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 15.94,
+      "pause_before_s": 0.65,
+      "where": "word start",
+      "word": "وموجودين",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 17.74,
+      "pause_before_s": 0.62,
+      "where": "word start",
+      "word": "اكتب",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 19.58,
+      "pause_before_s": 0.11,
+      "where": "word start",
+      "word": "ونرسل",
+      "caption_minus_sound_s": -0.01
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, library voice Sultan (artificial voice); five pauses lengthened with room tone from the same take: +0.35, +0.28, +0.22, +0.32, +0.22 s",
+   "music": null,
+   "sound_effects": null
+  }
+ },
+ "passed": true,
+ "not_checked": [
+  "how it looks to a person",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
+  "the wording of the Arabic"
+ ]
+}

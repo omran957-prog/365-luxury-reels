@@ -1,0 +1,298 @@
+{
+ "voice": "ElevenLabs eleven_v4, library voice Sultan (artificial voice); five pauses lengthened with room tone from the same take: +0.35, +0.28, +0.22, +0.32, +0.22 s",
+ "source_file": "take_paused.wav",
+ "method": "recognised words (41 of 41 matched), starts corrected against the sound: 13 words that follow a pause set to the measured start of sound (the stated times were -0.02 to 0.16 s later, median 0.05 s), the others to the stated end of the word before",
+ "speech_starts_s": 0.1,
+ "speech_ends_s": 20.775,
+ "pauses_found": 11,
+ "level_threshold_dbfs": -45.8,
+ "check_at_pauses": {
+  "worst_s": 0.0,
+  "places": [
+   {
+    "pause_s": 0.4,
+    "sound_resumes_s": 2.83,
+    "where": "between words",
+    "word": "شو",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.66,
+    "sound_resumes_s": 5.02,
+    "where": "between words",
+    "word": "«وأنا؟»",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.37,
+    "sound_resumes_s": 6.14,
+    "where": "between words",
+    "word": "وين",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.41,
+    "sound_resumes_s": 7.2,
+    "where": "between words",
+    "word": "عشان",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.11,
+    "sound_resumes_s": 8.03,
+    "where": "between words",
+    "word": "نحن",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.57,
+    "sound_resumes_s": 10.56,
+    "where": "between words",
+    "word": "واحد",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.17,
+    "sound_resumes_s": 11.84,
+    "where": "between words",
+    "word": "وواحد",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.6,
+    "sound_resumes_s": 13.65,
+    "where": "between words",
+    "word": "نفس",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.64,
+    "sound_resumes_s": 15.93,
+    "where": "between words",
+    "word": "وموجودين",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.62,
+    "sound_resumes_s": 17.73,
+    "where": "between words",
+    "word": "اكتب",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.12,
+    "sound_resumes_s": 19.57,
+    "where": "between words",
+    "word": "ونرسل",
+    "caption_minus_sound_s": 0.0
+   }
+  ]
+ },
+ "words": [
+  {
+   "text": "شريت",
+   "t": 0.1,
+   "end": 0.48
+  },
+  {
+   "text": "ساعة",
+   "t": 0.48,
+   "end": 0.8
+  },
+  {
+   "text": "يديدة،",
+   "t": 0.8,
+   "end": 1.44
+  },
+  {
+   "text": "ورديت",
+   "t": 1.44,
+   "end": 1.92
+  },
+  {
+   "text": "البيت.",
+   "t": 1.92,
+   "end": 2.48
+  },
+  {
+   "text": "شو",
+   "t": 2.83,
+   "end": 3.04
+  },
+  {
+   "text": "أول",
+   "t": 3.04,
+   "end": 3.28
+  },
+  {
+   "text": "سؤال",
+   "t": 3.28,
+   "end": 3.6
+  },
+  {
+   "text": "من",
+   "t": 3.6,
+   "end": 3.76
+  },
+  {
+   "text": "المدام؟",
+   "t": 3.76,
+   "end": 4.64
+  },
+  {
+   "text": "«وأنا؟»",
+   "t": 5.02,
+   "end": 6.11
+  },
+  {
+   "text": "وين",
+   "t": 6.14,
+   "end": 6.35
+  },
+  {
+   "text": "ساعتي؟",
+   "t": 6.35,
+   "end": 6.83
+  },
+  {
+   "text": "عشان",
+   "t": 7.2,
+   "end": 7.55
+  },
+  {
+   "text": "جي،",
+   "t": 7.55,
+   "end": 8.03
+  },
+  {
+   "text": "نحن",
+   "t": 8.03,
+   "end": 8.27
+  },
+  {
+   "text": "نوفر",
+   "t": 8.27,
+   "end": 8.67
+  },
+  {
+   "text": "لك",
+   "t": 8.67,
+   "end": 8.91
+  },
+  {
+   "text": "طقم",
+   "t": 8.91,
+   "end": 9.23
+  },
+  {
+   "text": "بمقاسين.",
+   "t": 9.23,
+   "end": 10.27
+  },
+  {
+   "text": "واحد",
+   "t": 10.56,
+   "end": 10.79
+  },
+  {
+   "text": "وأربعين",
+   "t": 10.79,
+   "end": 11.27
+  },
+  {
+   "text": "لك،",
+   "t": 11.27,
+   "end": 11.83
+  },
+  {
+   "text": "وواحد",
+   "t": 11.84,
+   "end": 12.15
+  },
+  {
+   "text": "وثلاثين",
+   "t": 12.15,
+   "end": 12.71
+  },
+  {
+   "text": "لها.",
+   "t": 12.71,
+   "end": 13.43
+  },
+  {
+   "text": "نفس",
+   "t": 13.65,
+   "end": 13.97
+  },
+  {
+   "text": "اللون،",
+   "t": 13.97,
+   "end": 14.53
+  },
+  {
+   "text": "ونفس",
+   "t": 14.54,
+   "end": 14.85
+  },
+  {
+   "text": "الطوق.",
+   "t": 14.85,
+   "end": 15.57
+  },
+  {
+   "text": "وموجودين",
+   "t": 15.93,
+   "end": 16.45
+  },
+  {
+   "text": "عندنا",
+   "t": 16.45,
+   "end": 16.77
+  },
+  {
+   "text": "الحين.",
+   "t": 16.77,
+   "end": 17.49
+  },
+  {
+   "text": "اكتب",
+   "t": 17.73,
+   "end": 18.03
+  },
+  {
+   "text": "لنا",
+   "t": 18.03,
+   "end": 18.27
+  },
+  {
+   "text": "«طقم»",
+   "t": 18.27,
+   "end": 18.617
+  },
+  {
+   "text": "في",
+   "t": 18.617,
+   "end": 18.67
+  },
+  {
+   "text": "التعليقات،",
+   "t": 18.67,
+   "end": 19.55
+  },
+  {
+   "text": "ونرسل",
+   "t": 19.57,
+   "end": 19.95
+  },
+  {
+   "text": "لك",
+   "t": 19.95,
+   "end": 20.11
+  },
+  {
+   "text": "التفاصيل.",
+   "t": 20.11,
+   "end": 20.775
+  }
+ ]
+}

@@ -92,7 +92,7 @@ def main() -> int:
     f0 = g[0]
     cap = f0[80:140, 20:250]                                             # caption band at quarter size
     art = f0[230:380, 40:200]
-    first = {"caption_ink_px": int((cap < 120).sum()), "drawing_dark_px": int((art < 90).sum())}
+    first = {"caption_ink_px": int((cap < 120).sum()), "drawing_dark_px": int((art < 170).sum())}   # white watches on light paper: anything clearly darker than the sheet
     first["ok"] = first["caption_ink_px"] > 40 and first["drawing_dark_px"] > 2000
     rep["checks"]["first_frame"] = first
     ok &= first["ok"]

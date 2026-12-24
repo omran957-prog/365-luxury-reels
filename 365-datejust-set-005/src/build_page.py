@@ -89,7 +89,7 @@ def grade(im: Image.Image) -> Image.Image:
 
 
 def watches() -> dict:
-    half = {"41": (24.6, 48, 20.7), "31": (19.2, 41, 15.6)}; out = {}
+    half = {"41": (24.6, 34, 20.7), "31": (19.2, 28, 15.6)}; out = {}
     for w, (hw, hh, bz) in half.items():
         body = grade(Image.open(f"{LAY}/body{w}.png"))
         out[w] = {"hw": hw, "hh": hh, "bz": bz, "body": webp(body), "line": webp(ink_lines(f"{LAY}/flat{w}.png", body), 88), "shadow": webp(shadow(body), 85),
@@ -219,7 +219,7 @@ html, body {{ margin: 0; background: #111; }}
 .dim b {{ position: absolute; left: -110px; width: 220px; top: 14px; height: 92px; box-sizing: border-box; background: #F7F2EB; border: 2px solid {INK}; border-radius: 7px; box-shadow: 3px 5px 0 rgba(92,78,56,.14); text-align: center; font: 700 46px/88px "Rubik"; color: {INK}; direction: rtl; }}
 .dim b i {{ font: 700 34px/88px "JetBrains Mono"; color: {BLUE}; direction: ltr; unicode-bidi: isolate; }}
 .dim s {{ position: absolute; top: -1px; height: 3px; background: {INK}; box-shadow: 0 0 0 2px rgba(247,242,235,.85); }} .dim u {{ position: absolute; top: -13px; width: 3px; height: 27px; background: {INK}; box-shadow: 0 0 0 2px rgba(247,242,235,.85); }}
-#field {{ left: 130px; top: 1492px; width: 820px; height: 118px; box-sizing: border-box; border-radius: 59px; background: #FFFEFB; border: 2px solid #CFC7B7; box-shadow: 0 14px 34px rgba(60,48,28,.24); direction: rtl; opacity: 0; }}
+#field {{ left: 130px; top: 1432px; width: 820px; height: 118px; box-sizing: border-box; border-radius: 59px; background: #FFFEFB; border: 2px solid #CFC7B7; box-shadow: 0 14px 34px rgba(60,48,28,.24); direction: rtl; opacity: 0; }}
 #field span {{ position: absolute; right: 52px; top: 0; font: 700 50px/112px "Rubik"; }} #f-hint {{ color: #A39D90; }} #f-word {{ color: {BLUE}; }}
 #f-send {{ position: absolute; left: 13px; top: 11px; width: 92px; height: 92px; border-radius: 50%; background: {BLUE}; }}
 #end {{ left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }}

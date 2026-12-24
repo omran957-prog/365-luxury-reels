@@ -15,7 +15,7 @@
  "scenes": [
   { "id": "s1", "label": "DATEJUST 41 · REF. 126334", "phrases": ["شريت ساعة يديدة، / ورديت@home البيت.", "شو@q أول سؤال / من المدام؟"] },
   { "id": "s2", "label": "THE FIRST QUESTION", "big": true, "phrases": ["«وأنا؟»@me", "وين@where ساعتي؟"] },
-  { "id": "s3", "label": "DATEJUST 41 + DATEJUST 31", "phrases": ["عشان جي، / الديتجست@dj الأبيض", "له مقاسين.|b@two"] },
+  { "id": "s3", "label": "DATEJUST 41 + DATEJUST 31", "phrases": ["عشان جي، نحن@dj نوفر لك / طقم|b بمقاسين.@two"] },
   { "id": "s4", "label": "REF. 126334 · REF. 278274", "phrases": ["واحد@big وأربعين لك، / وواحد@small وثلاثين لها."] },
   { "id": "s5", "label": "WHITE DIAL · FLUTED BEZEL", "phrases": ["نفس@colour اللون، / ونفس@same الطوق.@bezel"] },
   { "id": "s6", "label": "IN STOCK · WRITE THE WORD", "phrases": ["وموجودين@now عندنا الحين. / اكتب@write لنا «طقم»|b@word في التعليقات،", "ونرسل@send لك التفاصيل."] }

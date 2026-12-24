@@ -23,7 +23,7 @@ W = {
         ("SUPERLATIVE CHRONOMETER", -6.2, 9.0, .56, "cond"), ("OFFICIALLY CERTIFIED", -6.98, 6.95, .56, "cond")],
   swiss=(14.85, .42, 5.6), date=(10.45, -.2, 4.8, 3.2), cyc=(10.5, -.1, 7.5, 5.95), hour=(8.75, .95), minute=(13.8, .84), sec=(14.2, 4.4), tail=2.9, hub=.95,
   case=[(0, 20.55), (4, 20.2), (7.75, 19.4), (12.1, 18.0), (16.5, 16.4), (20.9, 14.75), (24.1, 13.4)], lug_in=10.95, crown=(20.4, 23.25, 3.05),
-  br=dict(half=10.9, inner=3.05, pitch=4.85, taper=(42.8, 8.9), start=17.6), bend=24, ext=48, half_w=24.6),
+  br=dict(half=10.9, inner=3.05, pitch=4.85, taper=(42.8, 8.9), start=17.6), bend=10, ext=34, half_w=24.6),
  "31": dict(
   N=68, bz_out=14.97, bz_in=13.0, reh=11.85, track=False,
   num=(8.45, 10.8), stroke=0.55, serif=True, cor=(9.05, 3.1, 3.05),
@@ -31,7 +31,7 @@ W = {
         ("SUPERLATIVE CHRONOMETER", -4.5, 8.7, .50, "cond"), ("OFFICIALLY CERTIFIED", -5.2, 6.7, .50, "cond")],
   swiss=(11.28, .32, 4.3), date=(9.07, -.2, 4.0, 2.76), cyc=(9.05, -.1, 6.1, 4.75), hour=(7.1, .80), minute=(10.55, .70), sec=(10.4, 2.9), tail=2.4, hub=.85,
   case=[(0, 15.6), (4, 15.1), (7.4, 14.1), (11.65, 12.3), (15.9, 10.7), (18.8, 10.0)], lug_in=8.12, crown=(15.45, 18.05, 2.6),
-  br=dict(half=8.07, inner=2.3, pitch=3.82, taper=(41.4, 7.0), start=13.0), bend=22, ext=41, half_w=19.2),
+  br=dict(half=8.07, inner=2.3, pitch=3.82, taper=(41.4, 7.0), start=13.0), bend=9, ext=28, half_w=19.2),
 }
 FONTS = {"serif": "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "sans": "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
          "cond": "/usr/share/fonts/truetype/freefont/FreeSans.ttf"}
