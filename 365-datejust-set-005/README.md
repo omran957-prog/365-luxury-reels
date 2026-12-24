@@ -12,6 +12,8 @@ Status: **voiced, with sound effects, quality control passed, not posted.** The 
 
 - Idea: he bought a watch, went home, and the first question is «وأنا؟ وين ساعتي؟». Her watch enters as an empty ink outline, knocks his,
   and turns into metal at «نحن نوفر لك طقم بمقاسين». Comment word: «طقم».
+- Look (after the owner's reference, 24 Dec 2026): case, bracelet and crown are an ink drawing with light pencil shading; only bezel and
+  dial are metal. The drawing is made from the same 3D model (edges of its surface), so the two always fit.
 - New look: the watches are 3D models with computed light (`src/watch3d.py`, Blender's Cycles through the `bpy` module), rendered to layers
   and moved in the page (`src/film.js`). No photograph is used in the film or as a texture; measures were read off Rolex's catalogue
   pictures of m126334-0036 and m278274-0010, which are not in this repository. The flutes were counted on them: 74 and 68.

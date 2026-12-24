@@ -61,25 +61,36 @@ def webp(im: Image.Image, q: int = 92) -> str:
     return "data:image/webp;base64," + base64.b64encode(out.getvalue()).decode()
 
 
+def fade_ends(im: Image.Image, mm: float, hh: float) -> Image.Image:
+    """The bracelet runs out into the paper: the last `mm` millimetres at both ends fade away."""
+    a = np.asarray(im, np.float32).copy(); h = a.shape[0]; n = int(h * mm / (2 * hh)); r = np.ones(h, np.float32)
+    u = np.linspace(0, 1, n); r[:n] = u * u * (3 - 2 * u); r[-n:] = r[:n][::-1]; a[..., 3] *= r[:, None]
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def ink_lines(flat: str, body: Image.Image) -> Image.Image:
-    """The drawing of the same model: ink wherever its surface turns or steps."""
+    """The drawing of the same model: white paper shapes with a little pencil shading, and ink wherever the surface
+    turns or steps.  Case, bracelet and crown stay like this for the whole film; only bezel and dial become metal."""
     a = np.asarray(Image.open(flat).convert("RGBA").resize(body.size, Image.LANCZOS), np.float32) / 255
     n = a[..., :2] * 2 - 1; z = a[..., 2]; al = a[..., 3]
     def g(v): dy = np.abs(np.roll(v, 1, 0) - v); dx = np.abs(np.roll(v, 1, 1) - v); return np.maximum(dx, dy)
-    e = np.maximum(np.clip((g(n[..., 0]) + g(n[..., 1]) - .30) / .5, 0, 1) * .75, np.clip((g(z) - .008) / .02, 0, 1) * .8)
-    e = np.maximum(e, np.clip(g(al) * 2.5, 0, 1))
-    im = Image.fromarray((e * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(.7))
-    e = np.asarray(im, np.float32) / 255
-    fill = al * .55                                              # the sheet inside the outline is a little whiter
-    A = e + fill * (1 - e); C = (np.array([33, 39, 34]) * e[..., None] + np.array([250, 248, 243]) * (fill * (1 - e))[..., None]) / np.maximum(A, 1e-4)[..., None]
+    inner = np.maximum(np.clip((g(n[..., 0]) + g(n[..., 1]) - .30) / .5, 0, 1) * .8, np.clip((g(z) - .008) / .02, 0, 1) * .85)
+    outer = np.clip(g(al) * 2.5, 0, 1)
+    e = np.maximum(np.asarray(Image.fromarray((inner * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)), np.float32),
+                   np.asarray(Image.fromarray((outer * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7)), np.float32)) / 255
+    e = np.asarray(Image.fromarray((e * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)), np.float32) / 255
+    lum = np.asarray(body.convert("L").filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
+    shade = 253 * (1 - .20 * np.clip(1 - lum, 0, 1) ** 1.4)      # the render, taken almost up to white: pencil shading
+    C = np.array([24, 28, 26])[None, None, :] * e[..., None] + shade[..., None] * (1 - e)[..., None]
+    A = np.maximum(al, e)
     return Image.fromarray(np.dstack([np.clip(C, 0, 255), A * 255]).astype(np.uint8), "RGBA")
 
 
 def shadow(body: Image.Image) -> Image.Image:
     """A soft contact shadow, a quarter of the size, with a margin of 60 px on every side."""
     a = body.getchannel("A").resize((body.width // 4, body.height // 4), Image.BOX); c = Image.new("L", (a.width + 120, a.height + 120), 0); c.paste(a, (60, 60))
-    v = np.asarray(c.filter(ImageFilter.GaussianBlur(5)), np.float32) * .30 + np.asarray(c.filter(ImageFilter.GaussianBlur(20)), np.float32) * .34
-    s = Image.new("RGBA", c.size, (52, 42, 26, 0)); s.putalpha(Image.fromarray(v.astype(np.uint8))); return s
+    v = np.asarray(c.filter(ImageFilter.GaussianBlur(6)), np.float32) * .16 + np.asarray(c.filter(ImageFilter.GaussianBlur(22)), np.float32) * .22
+    s = Image.new("RGBA", c.size, (52, 46, 36, 0)); s.putalpha(Image.fromarray(v.astype(np.uint8))); return s
 
 
 def grade(im: Image.Image) -> Image.Image:
@@ -88,11 +99,18 @@ def grade(im: Image.Image) -> Image.Image:
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
+def head(body: Image.Image, r_mm: float, hw: float) -> Image.Image:
+    """Only bezel and dial of the render: a disc about the centre."""
+    a = np.asarray(body, np.float32).copy(); h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; k = w / (2 * hw)
+    a[..., 3] *= np.clip((r_mm * k - np.hypot(xx - (w - 1) / 2, yy - (h - 1) / 2)) / 1.5 + .5, 0, 1)
+    return Image.fromarray(a.astype(np.uint8), "RGBA")
+
+
 def watches() -> dict:
-    half = {"41": (24.6, 34, 20.7), "31": (19.2, 28, 15.6)}; out = {}
-    for w, (hw, hh, bz) in half.items():
-        body = grade(Image.open(f"{LAY}/body{w}.png"))
-        out[w] = {"hw": hw, "hh": hh, "bz": bz, "body": webp(body), "line": webp(ink_lines(f"{LAY}/flat{w}.png", body), 88), "shadow": webp(shadow(body), 85),
+    half = {"41": (24.6, 47, 20.7, 20.2), "31": (19.2, 37, 15.6, 15.08)}; out = {}
+    for w, (hw, hh, bz, r) in half.items():
+        body = grade(Image.open(f"{LAY}/body{w}.png")); f = lambda im: fade_ends(im, 11, hh)
+        out[w] = {"hw": hw, "hh": hh, "bz": bz, "body": webp(head(body, r, hw)), "line": webp(f(ink_lines(f"{LAY}/flat{w}.png", body)), 90), "shadow": webp(shadow(f(body)), 85),
                   "second": webp(grade(Image.open(f"{LAY}/second{w}.png"))), "bezel": [webp(grade(Image.open(f"{LAY}/bz{w}_{k}.png")), 88) for k in range(8)]}
     return out
 
