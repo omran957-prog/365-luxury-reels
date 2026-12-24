@@ -1,7 +1,7 @@
 # Episode 5 · The set: Datejust 41 (126334) + Datejust 31 (278274), white Roman dials
 
-Status: **silent draft with estimated timing. No voice, no sound, not posted.** Stock of both watches still to be confirmed by the owner
-(the film says «موجودين عندنا الحين»).
+Status: **silent draft with estimated timing. No voice, no sound, not posted.** The owner confirmed on 24 Dec 2026 that both
+watches are in stock (the film says «موجودين عندنا الحين»).
 
 - Idea: he bought a watch, went home, and the first question is «وأنا؟ وين ساعتي؟». Her watch enters as an empty ink outline, knocks his,
   and turns into metal when the film says the Datejust comes in two sizes. Comment word: «طقم».
