@@ -1,0 +1,23 @@
+{
+ "title": "The set: Datejust 41 (ref. 126334) and Datejust 31 (ref. 278274), white Roman dials",
+ "fps": 30,
+ "handle": "@365_LUXURY_AE",
+ "cta": "اكتب لنا «طقم» في التعليقات",
+ "keyword": "طقم",
+ "start": 0.1,
+ "pause_comma": 0.15,
+ "pause_phrase": 0.22,
+ "pause_scene": 0.4,
+ "hold_last": 0.9,
+ "end_card": 2.4,
+ "spoken": { "«وأنا؟»": "وأنا؟..." },
+ "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
+ "scenes": [
+  { "id": "s1", "label": "DATEJUST 41 · REF. 126334", "phrases": ["شريت ساعة يديدة، / ورديت@home البيت.", "شو@q أول سؤال / من المدام؟"] },
+  { "id": "s2", "label": "THE FIRST QUESTION", "big": true, "phrases": ["«وأنا؟»@me", "وين@where ساعتي؟"] },
+  { "id": "s3", "label": "DATEJUST 41 + DATEJUST 31", "phrases": ["عشان جي، / الديتجست@dj الأبيض", "له مقاسين.|b@two"] },
+  { "id": "s4", "label": "REF. 126334 · REF. 278274", "phrases": ["واحد@big وأربعين لك، / وواحد@small وثلاثين لها."] },
+  { "id": "s5", "label": "WHITE DIAL · FLUTED BEZEL", "phrases": ["نفس@colour اللون، / ونفس@same الطوق.@bezel"] },
+  { "id": "s6", "label": "IN STOCK · WRITE THE WORD", "phrases": ["وموجودين@now عندنا الحين. / اكتب@write لنا «طقم»|b@word في التعليقات،", "ونرسل@send لك التفاصيل."] }
+ ]
+}

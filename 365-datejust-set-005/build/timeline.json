@@ -1,0 +1,516 @@
+{
+ "fps": 30,
+ "duration": 23.3,
+ "end0": 20.872,
+ "scenes": [
+  {
+   "id": "s1",
+   "label": "DATEJUST 41 · REF. 126334",
+   "phrases": [
+    {
+     "lines": [
+      [
+       {
+        "text": "شريت",
+        "col": null,
+        "cue": null,
+        "t": 0.1,
+        "end": 0.462,
+        "id": "ph0w0l0"
+       },
+       {
+        "text": "ساعة",
+        "col": null,
+        "cue": null,
+        "t": 0.462,
+        "end": 0.824,
+        "id": "ph0w1l0"
+       },
+       {
+        "text": "يديدة،",
+        "col": null,
+        "cue": null,
+        "t": 0.824,
+        "end": 1.234,
+        "id": "ph0w2l0"
+       }
+      ],
+      [
+       {
+        "text": "ورديت",
+        "col": null,
+        "cue": "home",
+        "t": 1.384,
+        "end": 1.794,
+        "id": "ph0w0l1"
+       },
+       {
+        "text": "البيت.",
+        "col": null,
+        "cue": null,
+        "t": 1.794,
+        "end": 2.204,
+        "id": "ph0w1l1"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 0.1,
+     "t1": 2.424,
+     "id": "ph0"
+    },
+    {
+     "lines": [
+      [
+       {
+        "text": "شو",
+        "col": null,
+        "cue": "q",
+        "t": 2.424,
+        "end": 2.69,
+        "id": "ph1w0l0"
+       },
+       {
+        "text": "أول",
+        "col": null,
+        "cue": null,
+        "t": 2.69,
+        "end": 3.004,
+        "id": "ph1w1l0"
+       },
+       {
+        "text": "سؤال",
+        "col": null,
+        "cue": null,
+        "t": 3.004,
+        "end": 3.366,
+        "id": "ph1w2l0"
+       }
+      ],
+      [
+       {
+        "text": "من",
+        "col": null,
+        "cue": null,
+        "t": 3.366,
+        "end": 3.632,
+        "id": "ph1w0l1"
+       },
+       {
+        "text": "المدام؟",
+        "col": null,
+        "cue": null,
+        "t": 3.632,
+        "end": 4.09,
+        "id": "ph1w1l1"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 2.424,
+     "t1": 4.49,
+     "id": "ph1"
+    }
+   ],
+   "t0": 0.1,
+   "t1": 4.49
+  },
+  {
+   "id": "s2",
+   "label": "THE FIRST QUESTION",
+   "phrases": [
+    {
+     "lines": [
+      [
+       {
+        "text": "«وأنا؟»",
+        "col": null,
+        "cue": "me",
+        "t": 4.49,
+        "end": 5.302,
+        "id": "ph2w0l0"
+       }
+      ]
+     ],
+     "big": true,
+     "t0": 4.49,
+     "t1": 5.522,
+     "id": "ph2"
+    },
+    {
+     "lines": [
+      [
+       {
+        "text": "وين",
+        "col": null,
+        "cue": "where",
+        "t": 5.522,
+        "end": 5.836,
+        "id": "ph3w0l0"
+       },
+       {
+        "text": "ساعتي؟",
+        "col": null,
+        "cue": null,
+        "t": 5.836,
+        "end": 6.246,
+        "id": "ph3w1l0"
+       }
+      ]
+     ],
+     "big": true,
+     "t0": 5.522,
+     "t1": 6.646,
+     "id": "ph3"
+    }
+   ],
+   "t0": 4.49,
+   "t1": 6.646
+  },
+  {
+   "id": "s3",
+   "label": "DATEJUST 41 + DATEJUST 31",
+   "phrases": [
+    {
+     "lines": [
+      [
+       {
+        "text": "عشان",
+        "col": null,
+        "cue": null,
+        "t": 6.646,
+        "end": 7.008,
+        "id": "ph4w0l0"
+       },
+       {
+        "text": "جي،",
+        "col": null,
+        "cue": null,
+        "t": 7.008,
+        "end": 7.274,
+        "id": "ph4w1l0"
+       }
+      ],
+      [
+       {
+        "text": "الديتجست",
+        "col": null,
+        "cue": "dj",
+        "t": 7.424,
+        "end": 7.978,
+        "id": "ph4w0l1"
+       },
+       {
+        "text": "الأبيض",
+        "col": null,
+        "cue": null,
+        "t": 7.978,
+        "end": 8.436,
+        "id": "ph4w1l1"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 6.646,
+     "t1": 8.656,
+     "id": "ph4"
+    },
+    {
+     "lines": [
+      [
+       {
+        "text": "له",
+        "col": null,
+        "cue": null,
+        "t": 8.656,
+        "end": 8.922,
+        "id": "ph5w0l0"
+       },
+       {
+        "text": "مقاسين.",
+        "col": "b",
+        "cue": "two",
+        "t": 8.922,
+        "end": 9.38,
+        "id": "ph5w1l0"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 8.656,
+     "t1": 9.78,
+     "id": "ph5"
+    }
+   ],
+   "t0": 6.646,
+   "t1": 9.78
+  },
+  {
+   "id": "s4",
+   "label": "REF. 126334 · REF. 278274",
+   "phrases": [
+    {
+     "lines": [
+      [
+       {
+        "text": "واحد",
+        "col": null,
+        "cue": "big",
+        "t": 9.78,
+        "end": 10.142,
+        "id": "ph6w0l0"
+       },
+       {
+        "text": "وأربعين",
+        "col": null,
+        "cue": null,
+        "t": 10.142,
+        "end": 10.648,
+        "id": "ph6w1l0"
+       },
+       {
+        "text": "لك،",
+        "col": null,
+        "cue": null,
+        "t": 10.648,
+        "end": 10.914,
+        "id": "ph6w2l0"
+       }
+      ],
+      [
+       {
+        "text": "وواحد",
+        "col": null,
+        "cue": "small",
+        "t": 11.064,
+        "end": 11.474,
+        "id": "ph6w0l1"
+       },
+       {
+        "text": "وثلاثين",
+        "col": null,
+        "cue": null,
+        "t": 11.474,
+        "end": 11.98,
+        "id": "ph6w1l1"
+       },
+       {
+        "text": "لها.",
+        "col": null,
+        "cue": null,
+        "t": 11.98,
+        "end": 12.294,
+        "id": "ph6w2l1"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 9.78,
+     "t1": 12.694,
+     "id": "ph6"
+    }
+   ],
+   "t0": 9.78,
+   "t1": 12.694
+  },
+  {
+   "id": "s5",
+   "label": "WHITE DIAL · FLUTED BEZEL",
+   "phrases": [
+    {
+     "lines": [
+      [
+       {
+        "text": "نفس",
+        "col": null,
+        "cue": "colour",
+        "t": 12.694,
+        "end": 13.008,
+        "id": "ph7w0l0"
+       },
+       {
+        "text": "اللون،",
+        "col": null,
+        "cue": null,
+        "t": 13.008,
+        "end": 13.418,
+        "id": "ph7w1l0"
+       }
+      ],
+      [
+       {
+        "text": "ونفس",
+        "col": null,
+        "cue": "same",
+        "t": 13.568,
+        "end": 13.93,
+        "id": "ph7w0l1"
+       },
+       {
+        "text": "الطوق.",
+        "col": null,
+        "cue": "bezel",
+        "t": 13.93,
+        "end": 14.34,
+        "id": "ph7w1l1"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 12.694,
+     "t1": 14.74,
+     "id": "ph7"
+    }
+   ],
+   "t0": 12.694,
+   "t1": 14.74
+  },
+  {
+   "id": "s6",
+   "label": "IN STOCK · WRITE THE WORD",
+   "phrases": [
+    {
+     "lines": [
+      [
+       {
+        "text": "وموجودين",
+        "col": null,
+        "cue": "now",
+        "t": 14.74,
+        "end": 15.294,
+        "id": "ph8w0l0"
+       },
+       {
+        "text": "عندنا",
+        "col": null,
+        "cue": null,
+        "t": 15.294,
+        "end": 15.704,
+        "id": "ph8w1l0"
+       },
+       {
+        "text": "الحين.",
+        "col": null,
+        "cue": null,
+        "t": 15.704,
+        "end": 16.114,
+        "id": "ph8w2l0"
+       }
+      ],
+      [
+       {
+        "text": "اكتب",
+        "col": null,
+        "cue": "write",
+        "t": 16.114,
+        "end": 16.476,
+        "id": "ph8w0l1"
+       },
+       {
+        "text": "لنا",
+        "col": null,
+        "cue": null,
+        "t": 16.476,
+        "end": 16.79,
+        "id": "ph8w1l1"
+       },
+       {
+        "text": "«طقم»",
+        "col": "b",
+        "cue": "word",
+        "t": 16.79,
+        "end": 17.104,
+        "id": "ph8w2l1"
+       },
+       {
+        "text": "في",
+        "col": null,
+        "cue": null,
+        "t": 17.104,
+        "end": 17.37,
+        "id": "ph8w3l1"
+       },
+       {
+        "text": "التعليقات،",
+        "col": null,
+        "cue": null,
+        "t": 17.37,
+        "end": 17.972,
+        "id": "ph8w4l1"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 14.74,
+     "t1": 18.342,
+     "id": "ph8"
+    },
+    {
+     "lines": [
+      [
+       {
+        "text": "ونرسل",
+        "col": null,
+        "cue": "send",
+        "t": 18.342,
+        "end": 18.752,
+        "id": "ph9w0l0"
+       },
+       {
+        "text": "لك",
+        "col": null,
+        "cue": null,
+        "t": 18.752,
+        "end": 19.018,
+        "id": "ph9w1l0"
+       },
+       {
+        "text": "التفاصيل.",
+        "col": null,
+        "cue": null,
+        "t": 19.018,
+        "end": 19.572,
+        "id": "ph9w2l0"
+       }
+      ]
+     ],
+     "big": false,
+     "t0": 18.342,
+     "t1": 20.872,
+     "id": "ph9"
+    }
+   ],
+   "t0": 14.74,
+   "t1": 20.872
+  }
+ ],
+ "cues": {
+  "s1": 0.1,
+  "s2": 4.49,
+  "s3": 6.646,
+  "s4": 9.78,
+  "s5": 12.694,
+  "s6": 14.74,
+  "home": 1.384,
+  "q": 2.424,
+  "me": 4.49,
+  "where": 5.522,
+  "dj": 7.424,
+  "two": 8.922,
+  "big": 9.78,
+  "small": 11.064,
+  "colour": 12.694,
+  "same": 13.568,
+  "bezel": 13.93,
+  "now": 14.74,
+  "write": 16.114,
+  "word": 16.79,
+  "send": 18.342
+ },
+ "handle": "@365_LUXURY_AE",
+ "cta": "اكتب لنا «طقم» في التعليقات",
+ "words": 40,
+ "timing": "estimated",
+ "voice": null,
+ "keyword": "طقم"
+}
