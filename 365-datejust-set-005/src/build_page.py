@@ -100,9 +100,11 @@ def grade(im: Image.Image) -> Image.Image:
 
 
 def head(body: Image.Image, r_mm: float, hw: float) -> Image.Image:
-    """Only bezel and dial of the render: a disc about the centre."""
+    """Only bezel and dial of the render: a disc about the centre, with more contrast and a dial that darkens a little to its rim."""
     a = np.asarray(body, np.float32).copy(); h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; k = w / (2 * hw)
-    a[..., 3] *= np.clip((r_mm * k - np.hypot(xx - (w - 1) / 2, yy - (h - 1) / 2)) / 1.5 + .5, 0, 1)
+    rr = np.hypot(xx - (w - 1) / 2, yy - (h - 1) / 2) / k
+    x = a[..., :3] / 255; x = np.clip(x + .22 * (x - .55) * 4 * x * (1 - x), 0, 1) * (1 - .10 * np.clip(rr / (r_mm * .78), 0, 1) ** 3)[..., None]; a[..., :3] = x * 255
+    a[..., 3] *= np.clip((r_mm * k - rr * k) / 1.5 + .5, 0, 1)
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 

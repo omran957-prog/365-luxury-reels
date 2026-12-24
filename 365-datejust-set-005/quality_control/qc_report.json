@@ -26,47 +26,47 @@
    "scenes": [
     {
      "scene": "s1",
-     "mean_change": 1.168,
-     "quietest_half_second": 0.1,
+     "mean_change": 1.243,
+     "quietest_half_second": 0.102,
      "at_s": 2.1,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s2",
-     "mean_change": 2.348,
-     "quietest_half_second": 0.536,
+     "mean_change": 2.446,
+     "quietest_half_second": 0.554,
      "at_s": 6.5,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s3",
-     "mean_change": 0.289,
-     "quietest_half_second": 0.081,
+     "mean_change": 0.293,
+     "quietest_half_second": 0.082,
      "at_s": 9.83,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s4",
-     "mean_change": 0.837,
-     "quietest_half_second": 0.22,
+     "mean_change": 0.87,
+     "quietest_half_second": 0.229,
      "at_s": 11.27,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s5",
-     "mean_change": 4.258,
-     "quietest_half_second": 0.659,
-     "at_s": 14.4,
+     "mean_change": 4.573,
+     "quietest_half_second": 0.689,
+     "at_s": 14.43,
      "judged": true,
      "ok": true
     },
     {
      "scene": "s6",
-     "mean_change": 1.715,
+     "mean_change": 1.843,
      "quietest_half_second": 0.068,
      "at_s": 17.1,
      "judged": true,
@@ -74,7 +74,7 @@
     },
     {
      "scene": "end",
-     "mean_change": 0.239,
+     "mean_change": 0.257,
      "quietest_half_second": 0.0,
      "at_s": 23.9,
      "judged": false,
@@ -85,7 +85,7 @@
   },
   "first_frame": {
    "caption_ink_px": 1302,
-   "drawing_dark_px": 2696,
+   "drawing_dark_px": 3367,
    "ok": true
   },
   "words": {

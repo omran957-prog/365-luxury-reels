@@ -304,7 +304,7 @@ def dial(p, white, ink, mark, dark):
             if abs(i - 30) <= 1: continue
             an = -i * math.pi / 30; k = .05 if i % 5 else .09; c, s = math.cos(an), math.sin(an)
             curve("tick", [[(x * c - y * s, x * s + y * c) for x, y in ((-k, lo), (k, lo), (k, hi), (-k, hi))]], ink, .008, .004, 0)
-    lathe("rehaut", [(p["reh"], -.05), (p["reh"] + .1, .25), (p["bz_in"] - .75, 1.7), (p["bz_in"] - .4, 2.2)], mat("reh", (.80, .80, .81), .6, .45))
+    lathe("rehaut", [(p["reh"], -.05), (p["reh"] + .1, .25), (p["bz_in"] - .75, 1.7), (p["bz_in"] - .4, 2.2)], mat("reh", (.50, .50, .51), .8, .32))
 
 
 def cyclops(p, g):
@@ -323,7 +323,7 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
     studio(None, a.turn)
     steel = mat("steel", (.83, .835, .84), 1, .05); wg = mat("whitegold", (.86, .845, .83), 1, .035); brushed = mat("brushed", (.74, .745, .75), 1, .30, brush=.35)
-    white = mat("lacquer", (.93, .93, .925), 0, .5, coat=.06, glow=.16); ink = mat("ink", (.012, .012, .014), 0, .4); dark = mat("dark", (.02, .02, .02), 0, .6); mark = mat("applied", (.56, .565, .58), 1, .12)
+    white = mat("lacquer", (.80, .80, .795), 0, .5, coat=.10, glow=.02); ink = mat("ink", (.012, .012, .014), 0, .4); dark = mat("dark", (.02, .02, .02), 0, .6); mark = mat("applied", (.30, .305, .32), 1, .08)
     ha, ma = 60 - 0 + 0, 0
     if a.part == "second":
         o = [roof("sec", 0, p["sec"][0], .16, steel, 1.7, .08, .6), roof("sectail", -p["sec"][1], 0, .52, steel, 1.7, .12, .9)]
@@ -344,6 +344,9 @@ def main():
         nt.links.new(cb.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], o.inputs[0]); sc.view_layers[0].material_override = m
         for q in list(sc.objects):
             if q.name.startswith("cyclops"): q.hide_render = True
+    # one small hard light from the upper left: the hands and the numerals throw a shadow on the dial
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun); sun.data.energy = 0 if a.flat else 2.2; sun.data.angle = math.radians(2.5)
+    sun.rotation_euler = (math.radians(38), 0, math.radians(38))
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.location = (0, 0, 60); cam.data.type = "ORTHO"; cam.data.clip_end = 200
     hw, hh = p["half_w"], p["ext"]; cx = cy = 0
     if a.crop: cx, cy, hw, hh = a.crop; cam.location = (cx, cy, 60)
