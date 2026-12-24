@@ -1,3 +1,0 @@
-file '/home/user/365-luxury-reels/365-datejust-set-005/build/part0.mp4'
-file '/home/user/365-luxury-reels/365-datejust-set-005/build/part1.mp4'
-file '/home/user/365-luxury-reels/365-datejust-set-005/build/part2.mp4'

@@ -1,0 +1,7 @@
+build/*
+!build/layers/
+build/layers/log.txt
+node_modules/
+__pycache__/
+*.pyc
+output/
