@@ -10,7 +10,7 @@
  "handle": "@365_LUXURY_AE",
  "cta": "الملونة: تكمل ولا تنقطع؟ / اكتبوا توقعكم في التعليقات",
  "keyword": "بتنقطع؟",
- "facts": { "rise": "≈ +12%", "when": "زاد السعر · أول 3 شهور من 2026", "after": "بعد الخبر: هدأ السعر", "source": "WatchCharts · أسعار سوق تقريبية", "note": "سؤال مب خبر · من دون إعلان رسمي" },
+ "facts": { "rise": "+12%", "when": "زاد تقريباً · أول 3 شهور من 2026", "after": "بعد الخبر: هدأ السعر", "source": "WatchCharts · أسعار سوق تقريبية", "note": "سؤال مب خبر · من دون إعلان رسمي" },
  "spoken": { "12%": "اثنعش بالمية", "2023،": "ألفين وثلاثة وعشرين", "2026.": "ألفين وستة وعشرين" },
  "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
  "scenes": [
