@@ -1,0 +1,406 @@
+{
+ "voice": "ElevenLabs eleven_v4, library voice Sultan (rUaPbzcZIu8df8iNL9WZ), generation fp0aj6sonRVVCOlAQuam",
+ "source_file": "take.mp3",
+ "method": "recognised words (57 of 57 matched), starts corrected against the sound: 15 words that follow a pause set to the measured start of sound (the stated times were -0.02 to 0.12 s later, median 0.02 s), the others to the stated end of the word before",
+ "speech_starts_s": 0.1,
+ "speech_ends_s": 29.445,
+ "pauses_found": 14,
+ "level_threshold_dbfs": -44.4,
+ "check_at_pauses": {
+  "worst_s": 0.0,
+  "places": [
+   {
+    "pause_s": 0.4,
+    "sound_resumes_s": 3.87,
+    "where": "between words",
+    "word": "وسعرها",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.5,
+    "sound_resumes_s": 7.52,
+    "where": "between words",
+    "word": "بس",
+    "caption_minus_sound_s": -0.0
+   },
+   {
+    "pause_s": 0.53,
+    "sound_resumes_s": 8.82,
+    "where": "between words",
+    "word": "مب",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.53,
+    "sound_resumes_s": 10.62,
+    "where": "between words",
+    "word": "ومب",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.51,
+    "sound_resumes_s": 13.18,
+    "where": "between words",
+    "word": "الفرق:",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.46,
+    "sound_resumes_s": 14.13,
+    "where": "between words",
+    "word": "هل",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.45,
+    "sound_resumes_s": 16.42,
+    "where": "between words",
+    "word": "والملونة",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.55,
+    "sound_resumes_s": 18.34,
+    "where": "between words",
+    "word": "قبلها",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.32,
+    "sound_resumes_s": 19.64,
+    "where": "between words",
+    "word": "نزلت",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.13,
+    "sound_resumes_s": 21.69,
+    "where": "between words",
+    "word": "وطلعت",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.45,
+    "sound_resumes_s": 24.04,
+    "where": "between words",
+    "word": "تتكرر",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.52,
+    "sound_resumes_s": 25.47,
+    "where": "between words",
+    "word": "وأنتوا",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.33,
+    "sound_resumes_s": 26.8,
+    "where": "between words",
+    "word": "بتنقطع",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.48,
+    "sound_resumes_s": 28.18,
+    "where": "between words",
+    "word": "اكتبوا",
+    "caption_minus_sound_s": 0.0
+   }
+  ]
+ },
+ "words": [
+  {
+   "text": "البيبسي",
+   "t": 0.1,
+   "end": 0.48
+  },
+  {
+   "text": "طلعت",
+   "t": 0.48,
+   "end": 0.88
+  },
+  {
+   "text": "من",
+   "t": 0.88,
+   "end": 1.04
+  },
+  {
+   "text": "كتالوج",
+   "t": 1.04,
+   "end": 1.52
+  },
+  {
+   "text": "رولكس",
+   "t": 1.52,
+   "end": 2.0
+  },
+  {
+   "text": "في",
+   "t": 2.0,
+   "end": 2.16
+  },
+  {
+   "text": "2026.",
+   "t": 2.16,
+   "end": 3.84
+  },
+  {
+   "text": "وسعرها",
+   "t": 3.87,
+   "end": 4.32
+  },
+  {
+   "text": "زاد",
+   "t": 4.32,
+   "end": 4.56
+  },
+  {
+   "text": "تقريباً",
+   "t": 4.56,
+   "end": 5.12
+  },
+  {
+   "text": "12%",
+   "t": 5.27,
+   "end": 6.16
+  },
+  {
+   "text": "بداية",
+   "t": 6.16,
+   "end": 6.64
+  },
+  {
+   "text": "السنة.",
+   "t": 6.64,
+   "end": 7.28
+  },
+  {
+   "text": "بس",
+   "t": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "منو",
+   "t": 7.68,
+   "end": 7.92
+  },
+  {
+   "text": "ربح؟",
+   "t": 7.92,
+   "end": 8.56
+  },
+  {
+   "text": "مب",
+   "t": 8.82,
+   "end": 8.96
+  },
+  {
+   "text": "اللي",
+   "t": 8.96,
+   "end": 9.12
+  },
+  {
+   "text": "اشترى",
+   "t": 9.12,
+   "end": 9.44
+  },
+  {
+   "text": "بعد",
+   "t": 9.44,
+   "end": 9.68
+  },
+  {
+   "text": "الخبر.",
+   "t": 9.68,
+   "end": 10.16
+  },
+  {
+   "text": "ومب",
+   "t": 10.62,
+   "end": 10.88
+  },
+  {
+   "text": "كل",
+   "t": 10.88,
+   "end": 11.04
+  },
+  {
+   "text": "ساعة",
+   "t": 11.04,
+   "end": 11.44
+  },
+  {
+   "text": "تنقطع",
+   "t": 11.44,
+   "end": 11.92
+  },
+  {
+   "text": "يزيد",
+   "t": 11.92,
+   "end": 12.24
+  },
+  {
+   "text": "سعرها.",
+   "t": 12.24,
+   "end": 12.72
+  },
+  {
+   "text": "الفرق:",
+   "t": 13.18,
+   "end": 14.08
+  },
+  {
+   "text": "هل",
+   "t": 14.13,
+   "end": 14.24
+  },
+  {
+   "text": "الناس",
+   "t": 14.24,
+   "end": 14.64
+  },
+  {
+   "text": "يبونها",
+   "t": 14.64,
+   "end": 15.04
+  },
+  {
+   "text": "قبل",
+   "t": 15.04,
+   "end": 15.36
+  },
+  {
+   "text": "ما",
+   "t": 15.36,
+   "end": 15.52
+  },
+  {
+   "text": "تنقطع؟",
+   "t": 15.52,
+   "end": 16.08
+  },
+  {
+   "text": "والملونة",
+   "t": 16.42,
+   "end": 16.96
+  },
+  {
+   "text": "اللي",
+   "t": 16.96,
+   "end": 17.12
+  },
+  {
+   "text": "توها",
+   "t": 17.12,
+   "end": 17.36
+  },
+  {
+   "text": "نازلة؟",
+   "t": 17.36,
+   "end": 17.84
+  },
+  {
+   "text": "قبلها",
+   "t": 18.34,
+   "end": 18.72
+  },
+  {
+   "text": "البابلز:",
+   "t": 18.72,
+   "end": 19.6
+  },
+  {
+   "text": "نزلت",
+   "t": 19.64,
+   "end": 20.0
+  },
+  {
+   "text": "في",
+   "t": 20.0,
+   "end": 20.16
+  },
+  {
+   "text": "2023،",
+   "t": 20.16,
+   "end": 21.68
+  },
+  {
+   "text": "وطلعت",
+   "t": 21.69,
+   "end": 22.16
+  },
+  {
+   "text": "في",
+   "t": 22.16,
+   "end": 22.32
+  },
+  {
+   "text": "2026.",
+   "t": 22.32,
+   "end": 24.0
+  },
+  {
+   "text": "تتكرر",
+   "t": 24.04,
+   "end": 24.48
+  },
+  {
+   "text": "القصة؟",
+   "t": 24.48,
+   "end": 25.44
+  },
+  {
+   "text": "وأنتوا",
+   "t": 25.47,
+   "end": 25.733
+  },
+  {
+   "text": "شو",
+   "t": 25.733,
+   "end": 25.84
+  },
+  {
+   "text": "تتوقعون؟",
+   "t": 25.84,
+   "end": 26.8
+  },
+  {
+   "text": "بتنقطع",
+   "t": 26.8,
+   "end": 27.28
+  },
+  {
+   "text": "هالسنة؟",
+   "t": 27.28,
+   "end": 28.16
+  },
+  {
+   "text": "اكتبوا",
+   "t": 28.18,
+   "end": 28.48
+  },
+  {
+   "text": "لنا",
+   "t": 28.48,
+   "end": 28.72
+  },
+  {
+   "text": "في",
+   "t": 28.72,
+   "end": 28.8
+  },
+  {
+   "text": "التعليقات.",
+   "t": 28.8,
+   "end": 29.445
+  }
+ ],
+ "hand_corrections": [
+  {
+   "word": "ومب",
+   "t": 10.62,
+   "why": "the aligner put it 0.06 s before the measured start of sound after a 0.53 s pause"
+  }
+ ]
+}

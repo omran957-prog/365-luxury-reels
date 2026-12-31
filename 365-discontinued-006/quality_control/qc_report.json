@@ -1,0 +1,333 @@
+{
+ "file": "output/365_Discontinued_006.mp4",
+ "timing": "measured",
+ "checks": {
+  "file": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "frames": 989,
+   "duration": 32.967,
+   "pix_fmt": "yuv420p",
+   "audio": "aac,48000,2,32.967000",
+   "frames_expected": 989,
+   "ok": true
+  },
+  "stillness": {
+   "threshold": 0.054,
+   "reference_reel": {
+    "mean_change": 0.57,
+    "quiet_half_seconds": [
+     0.014,
+     0.054
+    ],
+    "closing_card": 0.0
+   },
+   "scenes": [
+    {
+     "scene": "s1",
+     "mean_change": 0.94,
+     "quietest_half_second": 0.056,
+     "at_s": 3.17,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2",
+     "mean_change": 3.054,
+     "quietest_half_second": 0.185,
+     "at_s": 8.1,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2b",
+     "mean_change": 0.274,
+     "quietest_half_second": 0.146,
+     "at_s": 9.83,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s3",
+     "mean_change": 0.696,
+     "quietest_half_second": 0.076,
+     "at_s": 12.47,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s4",
+     "mean_change": 0.821,
+     "quietest_half_second": 0.062,
+     "at_s": 23.33,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s5",
+     "mean_change": 1.154,
+     "quietest_half_second": 0.232,
+     "at_s": 28.93,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "end",
+     "mean_change": 0.344,
+     "quietest_half_second": 0.0,
+     "at_s": 32.43,
+     "judged": false,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "first_frame": {
+   "caption_ink_px": 2121,
+   "drawing_dark_px": 6964,
+   "ok": true
+  },
+  "words": {
+   "max_letters_per_s": 21,
+   "phrases": [
+    {
+     "phrase": "البيبسي طلعت من كتالوج رولكس في 2026.",
+     "letters": 30,
+     "on_screen_s": 3.77,
+     "complete_for_s": 1.46,
+     "letters_per_s": 8.5,
+     "ok": true
+    },
+    {
+     "phrase": "وسعرها زاد تقريباً 12% بداية السنة.",
+     "letters": 27,
+     "on_screen_s": 3.65,
+     "complete_for_s": 0.63,
+     "letters_per_s": 7.9,
+     "ok": true
+    },
+    {
+     "phrase": "بس منو ربح؟",
+     "letters": 8,
+     "on_screen_s": 1.3,
+     "complete_for_s": 0.65,
+     "letters_per_s": 7.6,
+     "ok": true
+    },
+    {
+     "phrase": "مب اللي اشترى بعد الخبر.",
+     "letters": 19,
+     "on_screen_s": 1.8,
+     "complete_for_s": 0.69,
+     "letters_per_s": 12.3,
+     "ok": true
+    },
+    {
+     "phrase": "ومب كل ساعة تنقطع يزيد سعرها.",
+     "letters": 23,
+     "on_screen_s": 2.56,
+     "complete_for_s": 0.69,
+     "letters_per_s": 10.0,
+     "ok": true
+    },
+    {
+     "phrase": "الفرق: هل الناس يبونها قبل ما تنقطع؟",
+     "letters": 28,
+     "on_screen_s": 3.24,
+     "complete_for_s": 0.65,
+     "letters_per_s": 9.4,
+     "ok": true
+    },
+    {
+     "phrase": "والملونة اللي توها نازلة؟",
+     "letters": 21,
+     "on_screen_s": 1.92,
+     "complete_for_s": 0.73,
+     "letters_per_s": 12.6,
+     "ok": true
+    },
+    {
+     "phrase": "قبلها البابلز: نزلت في 2023، وطلعت في 2026.",
+     "letters": 33,
+     "on_screen_s": 5.7,
+     "complete_for_s": 1.47,
+     "letters_per_s": 6.1,
+     "ok": true
+    },
+    {
+     "phrase": "تتكرر القصة؟",
+     "letters": 10,
+     "on_screen_s": 1.43,
+     "complete_for_s": 0.74,
+     "letters_per_s": 8.5,
+     "ok": true
+    },
+    {
+     "phrase": "وأنتوا شو تتوقعون؟ بتنقطع هالسنة؟",
+     "letters": 27,
+     "on_screen_s": 2.71,
+     "complete_for_s": 0.65,
+     "letters_per_s": 11.0,
+     "ok": true
+    },
+    {
+     "phrase": "اكتبوا لنا في التعليقات.",
+     "letters": 20,
+     "on_screen_s": 2.18,
+     "complete_for_s": 1.31,
+     "letters_per_s": 10.3,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 32.967,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.5,
+    "lra": 4.4,
+    "true_peak_dbfs": -1.9,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 15,
+    "of_words": 57,
+    "worst_s": 0.01,
+    "allowed_s": 0.05,
+    "speech_ends_s": 29.46,
+    "closing_card_from_s": 30.365,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.11,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "البيبسي",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 3.88,
+      "pause_before_s": 0.4,
+      "where": "word start",
+      "word": "وسعرها",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 7.52,
+      "pause_before_s": 0.49,
+      "where": "word start",
+      "word": "بس",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 8.82,
+      "pause_before_s": 0.49,
+      "where": "word start",
+      "word": "مب",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 10.62,
+      "pause_before_s": 0.52,
+      "where": "word start",
+      "word": "ومب",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 13.19,
+      "pause_before_s": 0.5,
+      "where": "word start",
+      "word": "الفرق:",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 14.12,
+      "pause_before_s": 0.44,
+      "where": "word start",
+      "word": "هل",
+      "caption_minus_sound_s": 0.01
+     },
+     {
+      "sound_starts_s": 16.43,
+      "pause_before_s": 0.38,
+      "where": "word start",
+      "word": "والملونة",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 18.34,
+      "pause_before_s": 0.52,
+      "where": "word start",
+      "word": "قبلها",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 19.64,
+      "pause_before_s": 0.32,
+      "where": "word start",
+      "word": "نزلت",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 21.69,
+      "pause_before_s": 0.12,
+      "where": "word start",
+      "word": "وطلعت",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 24.04,
+      "pause_before_s": 0.44,
+      "where": "word start",
+      "word": "تتكرر",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 25.48,
+      "pause_before_s": 0.5,
+      "where": "word start",
+      "word": "وأنتوا",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 26.8,
+      "pause_before_s": 0.32,
+      "where": "word start",
+      "word": "بتنقطع",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 28.18,
+      "pause_before_s": 0.4,
+      "where": "word start",
+      "word": "اكتبوا",
+      "caption_minus_sound_s": 0.0
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, library voice Sultan (rUaPbzcZIu8df8iNL9WZ), generation fp0aj6sonRVVCOlAQuam",
+   "music": null,
+   "sound_effects": null
+  }
+ },
+ "passed": true,
+ "not_checked": [
+  "how it looks to a person",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
+  "the wording of the Arabic"
+ ]
+}

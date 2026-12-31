@@ -3,7 +3,7 @@
 A 32 second reel: the GMT-Master II "Pepsi" (ref. 126710BLRO) left Rolex's catalogue in 2026, what that did and did
 not do to its price, and a question about the new ten-colour Oyster Perpetual 41 (ref. 134300): the "bubbles" dial came in 2023 and left in 2026, will this one go the same way?
 
-**Status: silent draft.** No voice, no sound yet. Caption timing is estimated until a voice take is aligned.
+**Status: voiced (Sultan, ElevenLabs), sound effects made in code, checks passed; nobody has listened to it or watched it in motion.** No voice, no sound yet. Caption timing is estimated until a voice take is aligned.
 
 ## What the film claims, and where each claim comes from
 

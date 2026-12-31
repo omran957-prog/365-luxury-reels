@@ -96,12 +96,12 @@
     const c = camera(t), px = (x) => 540 + (x - c.x) * c.s, py = (y) => CY + (y - c.y) * c.s, far = 99;
     const say = (a) => 0.04 * Math.sin(Math.PI * prog(t, a, 0.7));      // a watch swells a little when it is named
     const hit = ring(t - T.stamp - 0.2, 2.4, 0.3), nod = ring(t - T.send, 2.2, 0.16), lean = 2.2 * eio(prog(t, T.wide + 0.2, 1.1));
-    const pg = { x: px(lerp(0, XG, eio(prog(t, T.aside, 0.8)))), y: py(0) + 5 * hit, s: c.s * (1 + say(C.out)), r: 1.6 * hit + 1.0 * nod - lean };
+    const pg = { x: px(lerp(0, XG, eio(prog(t, T.aside, 0.8)))), y: py(0) + 5 * hit, s: c.s * (1 + say(C.out) + say(C.want - 0.2)), r: 1.6 * hit + 1.0 * nod - lean };
     const e = eo(prog(t, T.enter, 0.75)), ps = { x: px(lerp(XS - 60, XS, e)), y: py(0), s: c.s * (1 + say(C.sd)), r: -6 * (1 - e) - 1.0 * nod + lean };
     watch("gmt", pg, t, eio(prog(t, T.ink0, T.inkD)), 0);
     if (t > T.enter - 0.02) watch("op", ps, t, eio(prog(t, T.fill, T.fillD)), 2.3);
     const f1 = T.fill + T.fillD;
-    sheen(pg, 20, prog(t, T.ink0 + T.inkD - 0.25, 0.9)); sheen(pg, 20, prog(t, T.price + 0.2, 0.9)); sheen(ps, 20, prog(t, f1 - 0.2, 0.8)); sheen(pg, 20, prog(t, T.note + 0.3, 0.9)); sheen(ps, 20, prog(t, T.note + 0.55, 0.9));
+    sheen(pg, 20, prog(t, T.ink0 + T.inkD - 0.25, 0.9)); sheen(pg, 20, prog(t, T.price + 0.2, 0.9)); sheen(pg, 20, prog(t, C.want - 0.25, 1.1)); sheen(ps, 20, prog(t, f1 - 0.2, 0.8)); sheen(pg, 20, prog(t, T.note + 0.3, 0.9)); sheen(ps, 20, prog(t, T.note + 0.55, 0.9));
     [[pg, 17, -52, T.ink0 + T.inkD - 0.5], [pg, 17, 138, T.price + 0.55], [ps, 18, -118, f1 - 0.25], [ps, 18, 40, T.sixty + 0.2]].forEach(([p, r, d, a]) => {
       const u = prog(t, a, 0.55); star(p.x + r * p.s * Math.cos(rad(d)), p.y + r * p.s * Math.sin(rad(d)), 54 * Math.sin(Math.PI * u), Math.sin(Math.PI * u));
     });

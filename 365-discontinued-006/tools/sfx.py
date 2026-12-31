@@ -6,11 +6,11 @@ Every sound here is arithmetic: filtered noise, sine tones and envelopes, placed
 Nothing is a recording and none of it is the sound of a real watch.  The levels are low on purpose: the effects
 sit under the voice.
 
-    shimmer   a soft rising hiss with a bell while a drawing turns into metal (his watch, then hers)
-    slide     a short whoosh as her outline slides in, a low knock when it bumps his watch
-    sizes     a tick when each size label pops; a small rising blip for the heart
-    bezels    three small bells while the two bezels sparkle
-    keys      a key tick per letter as the word is typed, a rising blip on send
+    shimmer   a soft rising hiss with a bell while a drawing turns into metal (each watch)
+    stamps    a low knock when a stamp lands
+    cards     a tick when a card, the line or a tag pops; a small rising blip for the verdict
+    slide     a short whoosh as the second watch slides in
+    keys      a key tick per letter as the guess is typed, a rising blip on send
 
 Nobody has listened to the result.
 """
@@ -102,9 +102,11 @@ def main() -> int:
 
     # the same times the picture uses (src/film.js, T)
     ink_end = -1.25 + 2.6
-    enter, bump = C["me"] - 0.22, C["me"] + 0.20
-    fill, fill_d = C["dj"] - 0.05, max(0.9, C["two"] + 0.35 - C["dj"])
-    glint, typ, send = C["same"], C["word"] - 0.05, C["send"] + 0.3
+    stamp, price = C["out"] + 0.28, C["price"] + 0.1
+    line, verdict = C["who"] + 0.25, C["after"] + 0.35
+    enter, fill, fill_d = S["s4"]["t0"] - 0.05, C["sd"] - 0.1, 1.1
+    typ = C["write"] + 0.2
+    send = typ + len(tl["keyword"]) * 0.11 + 0.35
 
     def shimmer(d: float) -> np.ndarray:
         n = int(d * SR)
@@ -112,24 +114,23 @@ def main() -> int:
         x = band(b.noise(d), 2500, 4000 + 6000 * u) * np.sin(np.pi * u) ** 1.5
         return x / np.abs(x).max()
 
-    b.put(0.05, shimmer(ink_end - 0.05), -30, 0.2, "shimmer (his watch turns to metal)")
-    b.put(ink_end - 0.1, b.bell(1568.0, 0.9), -27, 0.2, "bell (his watch is real)")
+    b.put(0.05, shimmer(ink_end - 0.05), -30, 0.0, "shimmer (the first watch turns to metal)")
+    b.put(ink_end - 0.1, b.bell(1568.0, 0.9), -27, 0.0, "bell (it is real)")
+    b.put(stamp + 0.2, b.knock(150, 0.2), -20, -0.1, "knock (the stamp: out of the catalogue)")
+    b.put(price + 0.2, b.tick(0.02, 1500, 6000), -26, 0.0, "tick (the price card)")
+    b.put(line + 0.2, b.tick(0.02, 1300, 5000), -27, 0.0, "tick (the line: before and after the news)")
+    b.put(verdict, b.blip(660, 990, 0.14), -27, 0.25, "blip (before the news wins)")
+    b.put(C["not"] + 0.35, b.tick(0.02, 1800, 7000), -27, -0.3, "tick (tag: wanted)")
+    b.put(C["rise"] + 0.15, b.tick(0.02, 1100, 4500), -27, 0.3, "tick (tag: not wanted)")
 
-    n = int((bump - enter) * SR)
+    n = int(0.75 * SR)
     u = np.linspace(0, 1, n)
-    wh = onepole_lp(b.noise(bump - enter), 500 + 3500 * u ** 2) * u ** 1.6
-    b.put(enter, wh / np.abs(wh).max(), -24, -0.5, "whoosh (her outline slides in)")
-    b.put(bump, b.knock(140, 0.2), -20, -0.15, "knock (it bumps his watch)")
-
-    b.put(fill, shimmer(fill_d), -29, -0.3, "shimmer (her watch turns to metal)")
-    b.put(fill + fill_d - 0.1, b.bell(2093.0, 0.9), -27, -0.3, "bell (her watch is real)")
-
-    b.put(C["big"] + 0.22, b.tick(0.02, 1500, 6000), -26, 0.3, "tick (41 mm label)")
-    b.put(C["small"] + 0.22, b.tick(0.02, 1800, 7000), -26, -0.3, "tick (31 mm label)")
-    b.put(C["small"] + 0.32, b.blip(660, 990, 0.14), -28, -0.2, "blip (heart)")
-
-    for i, (dt, f, pan) in enumerate(((0.05, 2637.0, 0.3), (0.17, 3136.0, -0.3), (0.55, 3520.0, 0.3))):
-        b.put(glint + dt, b.bell(f, 0.7), -29, pan, "bells (bezels sparkle)" if i == 0 else "")
+    wh = onepole_lp(b.noise(0.75), 500 + 3500 * u ** 2) * np.sin(np.pi * u) ** 1.2
+    b.put(enter, wh / np.abs(wh).max(), -25, -0.5, "whoosh (the second watch slides in)")
+    b.put(fill, shimmer(fill_d), -29, -0.3, "shimmer (the second watch turns to metal)")
+    b.put(fill + fill_d - 0.1, b.bell(2093.0, 0.9), -27, -0.3, "bell (it is real)")
+    b.put(fill + 0.95, b.knock(170, 0.18), -21, -0.3, "knock (the stamp: again?)")
+    b.put(C["sixty"] + 0.4, b.tick(0.02, 1500, 6000), -26, -0.2, "tick (the card: three years)")
 
     for i in range(len(tl["keyword"])):
         b.put(typ + 0.11 * i, b.tick(0.012, 1500, 6000), -27, -0.1, "key tick" if i == 0 else "")
