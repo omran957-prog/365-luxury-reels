@@ -399,60 +399,9 @@ def cyclops(p, g):
 
 
 # ------------------------------------------------------------------ render
-def scene(sc, a):
-    """An experiment: the watch photographed at night on a wet road. Physically based materials, a wet ground that mirrors,
-    thin fog that shows the light, a long lens wide open, cold shadows and warm light (the grade is finished in grade_scene.py)."""
-    from mathutils import Vector
-    z0 = min((o.matrix_world @ Vector(c)).z for o in sc.objects if o.type in ("MESH", "CURVE", "FONT") for c in o.bound_box)
-    sc.world.node_tree.nodes["Background"].inputs[1].default_value = .10
-    # the road: dark, rough where it is dry, a mirror where water stands
-    m = bpy.data.materials.new("road"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.012, .013, .016, 1)
-    n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = .012; n.inputs["Detail"].default_value = 3
-    r = nt.nodes.new("ShaderNodeMapRange"); r.inputs[1].default_value = .50; r.inputs[2].default_value = .60; r.inputs[3].default_value = .012; r.inputs[4].default_value = .36
-    g = nt.nodes.new("ShaderNodeTexNoise"); g.inputs["Scale"].default_value = 1.6; g.inputs["Detail"].default_value = 6
-    bm = nt.nodes.new("ShaderNodeBump"); bm.inputs["Distance"].default_value = .25
-    mul = nt.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
-    nt.links.new(n.outputs[0], r.inputs[0]); nt.links.new(r.outputs[0], b.inputs["Roughness"]); nt.links.new(r.outputs[0], mul.inputs[0]); mul.inputs[1].default_value = 1.6
-    nt.links.new(mul.outputs[0], bm.inputs["Strength"]); nt.links.new(g.outputs[0], bm.inputs["Height"]); nt.links.new(bm.outputs[0], b.inputs["Normal"])
-    bpy.ops.mesh.primitive_plane_add(size=6000, location=(0, 0, z0 - .02)); bpy.context.object.data.materials.append(m)
-    # thin fog
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 300, 200)); fog = bpy.context.object; fog.scale = (1600, 1800, 420)
-    fm = bpy.data.materials.new("fog"); fm.use_nodes = True; ft = fm.node_tree; ft.nodes.clear(); v = ft.nodes.new("ShaderNodeVolumePrincipled"); o = ft.nodes.new("ShaderNodeOutputMaterial")
-    v.inputs["Density"].default_value = .00010; v.inputs["Anisotropy"].default_value = .45; ft.links.new(v.outputs[0], o.inputs["Volume"]); fog.data.materials.append(fm)
-    def lamp(name, kind, loc, col, energy, size, aim=(0, 0, 0), spot=None):
-        d = bpy.data.lights.new(name, kind); d.color = col; d.energy = energy
-        if kind == "AREA": d.size = size
-        else: d.shadow_soft_size = size
-        if spot: d.spot_size = math.radians(spot); d.spot_blend = .5
-        q = bpy.data.objects.new(name, d); sc.collection.objects.link(q); q.location = loc
-        q.rotation_euler = (Vector(aim) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); return q
-    W_, C_ = (1.0, .62, .30), (.30, .50, 1.0)
-    lamp("street", "SPOT", (-230, 420, 330), W_, 4e7, 10, (0, 20, 0), 34)         # a street lamp behind, to the left: the beam shows in the fog
-    lamp("key", "AREA", (150, -210, 260), (1.0, .82, .62), 5e6, 150)                # warm light on the dial
-    lamp("fill", "AREA", (-260, -60, 120), C_, 1.0e6, 220)                            # cold light in the shadows
-    lamp("rim", "AREA", (240, 300, 90), C_, 2.5e6, 90)
-    # lights of the street far behind, out of focus
-    rng = np.random.default_rng(7)
-    for i in range(110):
-        col = [(1, .55, .2), (1, .25, .12), (.25, .5, 1), (1, .85, .6), (.2, 1, .7)][rng.integers(5)]
-        em = bpy.data.materials.new("l"); em.use_nodes = True; e = em.node_tree.nodes["Principled BSDF"]; e.inputs["Emission Color"].default_value = (*col, 1); e.inputs["Emission Strength"].default_value = rng.uniform(40, 150)
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=rng.uniform(2.5, 6), location=(rng.uniform(-700, 700), rng.uniform(900, 1700), rng.uniform(10, 330)), segments=12, ring_count=6); bpy.context.object.data.materials.append(em)
-    # 85 mm lens, wide open; the watch is small, so the aperture is given in the scene's own units (1 unit = 1 mm)
-    tgt = bpy.data.objects.new("t", None); sc.collection.objects.link(tgt); tgt.location = (0, -2, 4)
-    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 85; cam.data.sensor_width = 36; cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 36; cam.data.clip_end = 6000
-    el, az, d = math.radians(29), math.radians(-14), 250
-    cam.location = (d * math.cos(el) * math.sin(az), -d * math.cos(el) * math.cos(az), d * math.sin(el) + 4)
-    cam.rotation_euler = (Vector((0, 26, 6)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-    cam.data.dof.use_dof = True; cam.data.dof.focus_object = tgt; cam.data.dof.aperture_fstop = 85e-3 / (2 * 4.2); cam.data.dof.aperture_blades = 9
-    r = sc.render; r.resolution_x = a.width; r.resolution_y = a.width * 16 // 9; r.engine = "CYCLES"; sc.cycles.samples = a.samples; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 8; sc.cycles.volume_bounces = 1
-    sc.cycles.volume_step_rate = 4; r.film_transparent = False; sc.view_settings.view_transform = "Filmic"; sc.view_settings.look = "Medium High Contrast"
-    r.use_motion_blur = True; r.motion_blur_shutter = .5                              # a 180 degree shutter; a still of a still watch shows none of it
-    r.image_settings.file_format = "PNG"; r.filepath = os.path.abspath(a.out); bpy.ops.render.render(write_still=True)
-
-
 def main():
     ap = argparse.ArgumentParser(); A = ap.add_argument
-    A("--watch", default="gmt"); A("--part", default="body"); A("--out", default="build/r.png"); A("--width", type=int, default=900); A("--samples", type=int, default=64); A("--turn", type=float, default=0); A("--flat", action="store_true"); A("--scene", action="store_true"); A("--crop", type=float, nargs=4)
+    A("--watch", default="gmt"); A("--part", default="body"); A("--out", default="build/r.png"); A("--width", type=int, default=900); A("--samples", type=int, default=64); A("--turn", type=float, default=0); A("--flat", action="store_true"); A("--crop", type=float, nargs=4)
     a = ap.parse_args(); p = W[a.watch]
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
     studio(None, a.turn)
@@ -475,7 +424,6 @@ def main():
         nt.links.new(cb.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], o.inputs[0]); sc.view_layers[0].material_override = m
         for q in list(sc.objects):
             if q.name.startswith("cyclops"): q.hide_render = True
-    if a.scene: return scene(sc, a)
     # one small hard light from the upper left: the hands and the markers throw a shadow on the dial
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sc.collection.objects.link(sun); sun.data.energy = 0 if a.flat else 2.2; sun.data.angle = math.radians(2.5)
     sun.rotation_euler = (math.radians(38), 0, math.radians(38))
