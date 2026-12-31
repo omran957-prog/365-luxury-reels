@@ -1,6 +1,6 @@
 /* The film's clock.  window.seek(t) draws time t (seconds); nothing depends on the previous frame.
    Every moment comes from the cues (C.<name>: when that word is said) or the scenes, so a new voice moves everything.
-   The watches are layers rendered from the 3D models: shadow, ink drawing, bezel and dial, seconds hand. */
+   The watches are layers rendered from the 3D models: shadow, ink drawing, the watch in metal (its bracelet fading out), seconds hand. */
 (function () {
   "use strict";
   const F = window.FILM, C = F.cues, $ = (id) => document.getElementById(id), S = {};
@@ -62,12 +62,12 @@
     const o = IM[w], at = (c) => c.setTransform(p.s * Math.cos(rad(p.r)), p.s * Math.sin(rad(p.r)), -p.s * Math.sin(rad(p.r)), p.s * Math.cos(rad(p.r)), p.x, p.y);
     const m = (60 * 4 * 2 * o.hw) / (o.body.width);            // the margin round the shadow, in mm
     g.save(); at(g); g.translate(0.6, 1.4); g.drawImage(o.shadow, -o.hw - m, -o.hh - m, 2 * (o.hw + m), 2 * (o.hh + m)); g.restore();
-    g.save(); at(g); g.drawImage(o.line, -o.hw, -o.hh, 2 * o.hw, 2 * o.hh); g.restore();   // case, bracelet and crown stay a drawing
+    g.save(); at(g); g.drawImage(o.line, -o.hw, -o.hh, 2 * o.hw, 2 * o.hh); g.restore();   // the drawing lies under the metal
     if (real <= 0) return;
     if (real >= 1) { g.save(); at(g); metal(g, o, t, lag); g.restore(); return; }
     og.setTransform(1, 0, 0, 1, 0, 0); og.globalCompositeOperation = "source-over"; og.clearRect(0, 0, 1080, 1920);
     og.save(); at(og); metal(og, o, t, lag); og.restore();
-    og.save(); at(og); og.globalCompositeOperation = "destination-in"; const L = 23, q = lerp(-L - 8, L + 8, real), n = 0.8;
+    og.save(); at(og); og.globalCompositeOperation = "destination-in"; const L = 40, q = lerp(-L - 8, L + 8, real), n = 0.8;
     const gr = og.createLinearGradient(n * (q - 5), q - 5, n * (q + 5), q + 5); gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(1, "rgba(0,0,0,0)"); og.fillStyle = gr; og.fillRect(-90, -90, 180, 180); og.restore();
     g.drawImage(off, 0, 0);
   }

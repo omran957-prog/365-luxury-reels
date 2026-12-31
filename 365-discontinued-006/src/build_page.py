@@ -108,11 +108,19 @@ def head(body: Image.Image, r_mm: float, hw: float) -> Image.Image:
     return Image.fromarray(a.astype(np.uint8), "RGBA")
 
 
+def whole(body: Image.Image, r_mm: float, hw: float) -> Image.Image:
+    """The whole render: bezel and dial as head() makes them, the steel round them a little darker so that it stands off the paper."""
+    a = np.asarray(body, np.float32).copy(); h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; k = w / (2 * hw)
+    out = np.clip((np.hypot(xx - (w - 1) / 2, yy - (h - 1) / 2) - r_mm * k) / 1.5 + .5, 0, 1)[..., None]
+    x = a[..., :3] / 255; a[..., :3] = (x * (1 - out) + x ** 1.45 * .97 * out) * 255
+    im = Image.fromarray(a.astype(np.uint8), "RGBA"); im.alpha_composite(head(body, r_mm, hw)); return im
+
+
 def watches() -> dict:
     half = {"gmt": (26.2, 47, 20.0), "op": (26.2, 47, 20.0)}; out = {}
     for w, (hw, hh, r) in half.items():
-        body = grade(Image.open(f"{LAY}/body{w}.png")); f = lambda im: fade_ends(im, 11, hh)
-        out[w] = {"hw": hw, "hh": hh, "r": r, "body": webp(head(body, r, hw)), "line": webp(f(ink_lines(f"{LAY}/flat{w}.png", body)), 90), "shadow": webp(shadow(f(body)), 85),
+        body = grade(Image.open(f"{LAY}/body{w}.png")); f = lambda im: fade_ends(im, 30, hh)       # the bracelet fades out a few links from the case
+        out[w] = {"hw": hw, "hh": hh, "r": r, "body": webp(f(whole(body, r, hw))), "line": webp(f(ink_lines(f"{LAY}/flat{w}.png", body)), 90), "shadow": webp(shadow(f(body)), 85),
                   "second": webp(grade(Image.open(f"{LAY}/second{w}.png")))}
     return out
 
