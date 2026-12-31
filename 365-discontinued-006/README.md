@@ -1,0 +1,28 @@
+# 365 Luxury · episode 6 · out of the catalogue
+
+A 30 second reel: the GMT-Master II "Pepsi" (ref. 126710BLRO) left Rolex's catalogue in 2026, what that did and did
+not do to its price, and what watch forums expect for 2027 (Sea-Dweller ref. 126600, 60 years in 2027).
+
+**Status: silent draft.** No voice, no sound yet. Caption timing is estimated until a voice take is aligned.
+
+## What the film claims, and where each claim comes from
+
+| On screen | Source | Strength |
+|---|---|---|
+| The Pepsi left the catalogue in 2026 | several watch sites and Wikipedia; Rolex published no list | reported, not announced |
+| Retail $11,800, market about $22,000 | WatchCharts model page, 29 Dec 2026 | asking prices, not audited sales |
+| "Who gained was not who bought after the news" | one dealer blog citing Morgan Stanley / WatchCharts | weak: said as a rule, no number shown |
+| Not every discontinued watch rises | two dealer blogs | general statement, no watch named |
+| Forums expect the Sea-Dweller to change in 2027 | Rolex Forums threads | a guess; the film says so twice |
+
+365 Luxury is an independent retailer. Nothing here is an official Rolex statement, and the film says "predictions
+only, no official announcement".
+
+## Build
+
+    PY=<python with bpy, numpy, shapely> sh src/render_layers.sh
+    python3 src/build_page.py
+    node src/render.js            # build/picture.mp4
+
+Both watches are 3D models built from measurements (src/watch3d.py) and rendered with Cycles. The measurements were
+read off Rolex's catalogue pictures; the pictures are not in the repository and not in the film.
