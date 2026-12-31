@@ -109,7 +109,7 @@ def head(body: Image.Image, r_mm: float, hw: float) -> Image.Image:
 
 
 def watches() -> dict:
-    half = {"gmt": (26.2, 47, 20.0), "sd": (26.2, 47, 21.4)}; out = {}
+    half = {"gmt": (26.2, 47, 20.0), "op": (26.2, 47, 20.0)}; out = {}
     for w, (hw, hh, r) in half.items():
         body = grade(Image.open(f"{LAY}/body{w}.png")); f = lambda im: fade_ends(im, 11, hh)
         out[w] = {"hw": hw, "hh": hh, "r": r, "body": webp(head(body, r, hw)), "line": webp(f(ink_lines(f"{LAY}/flat{w}.png", body)), 90), "shadow": webp(shadow(f(body)), 85),
@@ -264,8 +264,8 @@ html, body {{ margin: 0; background: #111; }}
 <div id="price" class="chip card"><div><span>سعر الوكالة</span><b>{fx["retail"]}</b></div><div class="bl"><span>سعر السوق اليوم</span><b>{fx["market"]}</b></div><small>{fx["source"]}</small></div>
 <div id="tl" class="chip"><s></s><u></u><em>الخبر</em><b class="bf">قبل الخبر<i>✓</i></b><b class="af">بعد الخبر<i>✗</i></b></div>
 <div id="up" class="chip tag">عليها طلب<i>↑</i></div><div id="down" class="chip tag grey">ما عليها طلب<i>↓</i></div>
-<div id="pred" class="chip stamp blue">توقّع<i>2027</i></div>
-<div id="sixty" class="chip card"><span>1967 → 2027</span><b>60 سنة</b></div>
+<div id="pred" class="chip stamp blue">تتكرر؟<i>2027</i></div>
+<div id="sixty" class="chip card">البابلز<br><span>2023 → 2026</span><b>3 سنين</b></div>
 <div id="note" class="chip">{fx["note"]}</div>
 <div id="field"><span id="f-hint">اكتب توقعك…</span><span id="f-word">{cfg["keyword"]}</span><div id="f-send"><svg width="92" height="92" viewBox="0 0 92 92"><path d="M46 67V28M30 43L46 27L62 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <img id="logo" src="data:image/png;base64,{logo64}"><div id="label"></div><div id="caption">{caps}</div><div id="handle">{film["handle"]}</div>

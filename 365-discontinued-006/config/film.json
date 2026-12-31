@@ -8,17 +8,17 @@
  "hold_last": 0.5,
  "end_card": 2.6,
  "handle": "@365_LUXURY_AE",
- "cta": "شو توقعكم لـ 2027؟ / اكتبوه في التعليقات",
- "keyword": "السي دويلر؟",
- "facts": { "retail": "$11,800", "market": "≈ $22,000", "source": "WatchCharts · أسعار عرض تقريبية · ديسمبر 2026", "note": "توقعات منتديات · من دون إعلان رسمي" },
- "spoken": { "2027؟": "ألفين وسبعة وعشرين" },
+ "cta": "الملونة: تكمل ولا تنقطع؟ / اكتبوا توقعكم في التعليقات",
+ "keyword": "بتنقطع؟",
+ "facts": { "retail": "$11,800", "market": "≈ $22,000", "source": "WatchCharts · أسعار عرض تقريبية · ديسمبر 2026", "note": "سؤال مب خبر · من دون إعلان رسمي" },
+ "spoken": { "2023،": "ألفين وثلاثة وعشرين", "2026.": "ألفين وستة وعشرين" },
  "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
  "scenes": [
   { "id": "s1", "label": "GMT-MASTER II · REF. 126710BLRO", "phrases": ["البيبسي طلعت@out من / كتالوج رولكس هالسنة.", "وسعرها@price اليوم قريب / من ضعف|b سعر الوكالة."] },
   { "id": "s2", "label": "WHO GAINED", "big": true, "phrases": ["بس@who منو ربح؟"] },
   { "id": "s2b", "label": "WHO GAINED", "phrases": ["مب@after اللي اشترى / بعد الخبر."] },
   { "id": "s3", "label": "DEMAND COMES FIRST", "phrases": ["ومب@not كل ساعة تنقطع / يزيد@rise سعرها.", "الفرق:@want هل الناس / يبونها|b قبل ما تنقطع؟"] },
-  { "id": "s4", "label": "SEA-DWELLER · REF. 126600", "phrases": ["وفي@next 2027؟", "بعض المصادر تتوقع@sd / السي|b دويلر،|b", "لأنها@sixty تكمل ستين سنة."] },
-  { "id": "s5", "label": "PREDICTIONS ONLY · NOT OFFICIAL", "phrases": ["توقعات@only فقط، / من دون إعلان رسمي.", "وأنتوا@you شو توقعكم؟ / اكتبوه@write لنا في التعليقات."] }
+  { "id": "s4", "label": "OYSTER PERPETUAL 41 · REF. 134300", "phrases": ["والملونة@next اللي توها نازلة؟", "قبلها@sd البابلز: نزلت / في 2023، وطلعت في 2026.", "تتكرر@sixty القصة؟"] },
+  { "id": "s5", "label": "A QUESTION · NOT OFFICIAL", "phrases": ["هذا@only توقع فقط، / من دون إعلان رسمي.", "وأنتوا@you شو توقعكم؟ / اكتبوه@write لنا في التعليقات."] }
  ]
 }

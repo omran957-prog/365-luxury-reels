@@ -24,7 +24,7 @@
   T.send = T.type + F.keyword.length * 0.11 + 0.35;
 
   // ---------------------------------------------------------------- camera: px per mm, and the middle of the frame in mm
-  const XG = 24.5, XS = -24.5;                               // where the two stand once the second has come in
+  const XG = 24.2, XS = -24.2;                               // where the two stand once the second has come in
   const CAM = [
     { t: -9, s: 16.4, x: 1.0, y: 0, d: 0.1 },
     { t: T.back, s: 13.2, x: 1.0, y: 5.5, d: 0.8 },
@@ -42,7 +42,7 @@
   const IM = {}; let cv, g, off, og;
   async function load() {
     const one = async (src) => { const im = new Image(); im.src = src; await im.decode(); return createImageBitmap(im); };
-    for (const w of ["gmt", "sd"]) {
+    for (const w of ["gmt", "op"]) {
       const W = window.WATCH[w], o = (IM[w] = { hw: W.hw, hh: W.hh, r: W.r });
       for (const k of ["body", "line", "shadow", "second"]) o[k] = await one(W[k]);
     }
@@ -99,9 +99,9 @@
     const pg = { x: px(lerp(0, XG, eio(prog(t, T.aside, 0.8)))), y: py(0) + 5 * hit, s: c.s * (1 + say(C.out)), r: 1.6 * hit + 1.0 * nod - lean };
     const e = eo(prog(t, T.enter, 0.75)), ps = { x: px(lerp(XS - 60, XS, e)), y: py(0), s: c.s * (1 + say(C.sd)), r: -6 * (1 - e) - 1.0 * nod + lean };
     watch("gmt", pg, t, eio(prog(t, T.ink0, T.inkD)), 0);
-    if (t > T.enter - 0.02) watch("sd", ps, t, eio(prog(t, T.fill, T.fillD)), 2.3);
+    if (t > T.enter - 0.02) watch("op", ps, t, eio(prog(t, T.fill, T.fillD)), 2.3);
     const f1 = T.fill + T.fillD;
-    sheen(pg, 20, prog(t, T.ink0 + T.inkD - 0.25, 0.9)); sheen(pg, 20, prog(t, T.price + 0.2, 0.9)); sheen(ps, 21.4, prog(t, f1 - 0.2, 0.8)); sheen(pg, 20, prog(t, T.note + 0.3, 0.9)); sheen(ps, 21.4, prog(t, T.note + 0.55, 0.9));
+    sheen(pg, 20, prog(t, T.ink0 + T.inkD - 0.25, 0.9)); sheen(pg, 20, prog(t, T.price + 0.2, 0.9)); sheen(ps, 20, prog(t, f1 - 0.2, 0.8)); sheen(pg, 20, prog(t, T.note + 0.3, 0.9)); sheen(ps, 20, prog(t, T.note + 0.55, 0.9));
     [[pg, 17, -52, T.ink0 + T.inkD - 0.5], [pg, 17, 138, T.price + 0.55], [ps, 18, -118, f1 - 0.25], [ps, 18, 40, T.sixty + 0.2]].forEach(([p, r, d, a]) => {
       const u = prog(t, a, 0.55); star(p.x + r * p.s * Math.cos(rad(d)), p.y + r * p.s * Math.sin(rad(d)), 54 * Math.sin(Math.PI * u), Math.sin(Math.PI * u));
     });
@@ -115,7 +115,7 @@
     chip(t, "up", 300, 1600, T.tags, T.aside - 0.15, -3); chip(t, "down", 780, 1690, T.down, T.aside - 0.15, 3);
     // ---- the second watch: what the forums expect
     chip(t, "pred", ps.x - 9 * ps.s, ps.y + 27 * ps.s, T.fill + 0.75, far, -9, 0.82, true);
-    chip(t, "sixty", ps.x + 6 * ps.s, ps.y + 40 * ps.s, T.sixty, T.wide - 0.1);
+    chip(t, "sixty", ps.x + 11 * ps.s, ps.y + 39 * ps.s, T.sixty, T.wide - 0.1);
     chip(t, "note", 540, 1600, T.note, T.field - 0.15);
     // ---- the comment field: a guess is written and sent
     const f = $("field"), fu = prog(t, T.field, 0.45), big = lerp(0.62, 1, fu > 0 ? backOut(fu) : 0);

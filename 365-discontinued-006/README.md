@@ -1,7 +1,7 @@
 # 365 Luxury · episode 6 · out of the catalogue
 
-A 30 second reel: the GMT-Master II "Pepsi" (ref. 126710BLRO) left Rolex's catalogue in 2026, what that did and did
-not do to its price, and what watch forums expect for 2027 (Sea-Dweller ref. 126600, 60 years in 2027).
+A 32 second reel: the GMT-Master II "Pepsi" (ref. 126710BLRO) left Rolex's catalogue in 2026, what that did and did
+not do to its price, and a question about the new ten-colour Oyster Perpetual 41 (ref. 134300): the "bubbles" dial came in 2023 and left in 2026, will this one go the same way?
 
 **Status: silent draft.** No voice, no sound yet. Caption timing is estimated until a voice take is aligned.
 
@@ -13,7 +13,8 @@ not do to its price, and what watch forums expect for 2027 (Sea-Dweller ref. 126
 | Retail $11,800, market about $22,000 | WatchCharts model page, 29 Dec 2026 | asking prices, not audited sales |
 | "Who gained was not who bought after the news" | one dealer blog citing Morgan Stanley / WatchCharts | weak: said as a rule, no number shown |
 | Not every discontinued watch rises | two dealer blogs | general statement, no watch named |
-| Forums expect the Sea-Dweller to change in 2027 | Rolex Forums threads | a guess; the film says so twice |
+| The bubbles dial: launched 2023, out in 2026 | launch is public; the exit is in one or two watch sites | reported, not announced |
+| The ten-colour dial may go the same way | **no source**: it is the shop's own question | put as a question; the film says "a guess only, no official announcement" |
 
 365 Luxury is an independent retailer. Nothing here is an official Rolex statement, and the film says "predictions
 only, no official announcement".
@@ -24,5 +25,5 @@ only, no official announcement".
     python3 src/build_page.py
     node src/render.js            # build/picture.mp4
 
-Both watches are 3D models built from measurements (src/watch3d.py) and rendered with Cycles. The measurements were
+The watches are 3D models built from measurements (src/watch3d.py) and rendered with Cycles. The measurements were
 read off Rolex's catalogue pictures; the pictures are not in the repository and not in the film.

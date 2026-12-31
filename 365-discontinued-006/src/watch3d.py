@@ -4,8 +4,8 @@
 
 Needs the bpy module (pip install bpy) and shapely.  Units are millimetres, dial centre at the origin, 12 o'clock
 at +y, the camera looks straight down.  Every measure below was read off Rolex's catalogue pictures of m126710blro-0001
-(GMT-Master II, red and blue) and m126600-0002 (Sea-Dweller); the pictures themselves are not in the repository and
-not in the film.  Nothing here is a photograph and no picture is used as a texture: shapes, materials and the studio
+(GMT-Master II, red and blue) and m126600-0002 (Sea-Dweller); and m134300-0010 (Oyster Perpetual 41, the dial of ten colours, whose pattern here is laid out by a
+seeded random choice, not copied square by square); the pictures themselves are not in the repository and not in the film.  Nothing here is a photograph and no picture is used as a texture: shapes, materials and the studio
 light are all computed.
 
 parts   body    everything but the seconds hand        second  the seconds hand alone
@@ -34,9 +34,17 @@ W = {
   hour=(7.7, 5.0, 1.22), minute=(12.5, 1.35), sec=(12.9, 4.6, 7.0), gmt=None, hub=1.05,
   case=[(0, 21.5), (4, 21.1), (8, 20.0), (12, 18.2), (16, 16.7), (20, 15.1), (24.3, 13.8)], lug_in=11.0, crown=(22.6, 25.4, 2.95), guard=(23.45, 7.3),
   br=dict(kind="oyster", half=10.7, inner=4.6, pitch=8.4, taper=(48, 8.2), start=20.5), bend=400, ext=47, half_w=26.2),
+ "op": dict(
+  teeth=0, bz_out=20.0, ins=(15.9, 19.9), reh=15.25, reh_out=15.9, motif=2.7, cor=(11.4, 3.0, 3.0),
+  text=[("ROLEX", 6.7, 5.8, .85, "serif", "w"), ("OYSTER PERPETUAL", 5.55, 10.6, .62, "sans", "w"),
+        ("SUPERLATIVE CHRONOMETER", -5.85, 10.0, .55, "sans", "w"), ("OFFICIALLY CERTIFIED", -6.8, 7.7, .55, "sans", "w")],
+  swiss=(14.95, .36, 5.6), ticks=(14.6, 15.2), date=None, cyc=None, batons=(9.3, 13.4, 1.45), hour=(9.0, 1.5), minute=(14.0, 1.2), sec=(14.6, 4.2, 0), gmt=None, hub=1.0,
+  case=[(0, 20.55), (4, 20.2), (7.75, 19.4), (12.1, 18.0), (16.5, 16.4), (20.9, 14.75), (24.1, 13.4)], lug_in=10.95, crown=(20.4, 23.25, 3.05), guard=None,
+  br=dict(kind="oyster", half=10.6, inner=4.5, pitch=8.2, taper=(46, 8.2), start=20.3), bend=400, ext=47, half_w=26.2),
 }
+PALETTE = [(232, 65, 75), (242, 140, 40), (255, 208, 30), (124, 154, 45), (31, 165, 138), (55, 169, 225), (15, 45, 122), (142, 91, 181), (17, 17, 17), (176, 38, 30)]
 FONTS = {"serif": "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf", "sans": "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
-         "num": "/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf"}
+         "num": "/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf", "block": "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"}
 BLUE, RED = (.006, .022, .13), (.20, .004, .010)
 
 
@@ -169,6 +177,8 @@ def sector(name, prof, a0, a1, m, n=360):
 def bezel(p, steel, ceramic, plat):
     """A ceramic ring with its scale, held in a steel ring with a toothed edge."""
     import shapely.geometry as sg
+    if not p["teeth"]:                                           # a plain domed ring of polished steel
+        ri, ro = p["ins"]; lathe("bz_dome", [(p["reh_out"], 1.75), (ri + .1, 2.2), (ri + .9, 2.42), (ri + 2.0, 2.3), (ro - .9, 1.75), (ro - .15, .9), (ro + .1, -.2), (ro + .1, -.9)], steel); return
     ri, ro = p["ins"]; N, R, rt = p["teeth"], p["bz_out"], p["tooth"]; top = 1.9
     prof = [(ri, top - .3), (ri + .07, top), (ro - .07, top), (ro, top - .3)]
     sector("bz_up", prof, 0, math.pi, ceramic[p["colours"][0]]); sector("bz_low", prof, math.pi, 2 * math.pi, ceramic[p["colours"][1]])
@@ -206,7 +216,7 @@ def case(p, m):
     over = np.clip((abs(yy) - H * .55) / (H * .45), 0, 1)
     top = -.15 - 2.6 * over ** 2.2 - 1.1 * np.clip((abs(yy) - H + .75) / .75, 0, 1) ** 2
     ch = .50 - .1 * over
-    gx, gh = p["guard"]; u = np.clip((gh + 1.3 - abs(yy + .4)) / 1.5, 0, 1); shoulder = u * u * (3 - 2 * u)
+    gx, gh = p["guard"] or (0, -9); u = np.clip((gh + 1.3 - abs(yy + .4)) / 1.5, 0, 1); shoulder = u * u * (3 - 2 * u)
     for sgn in (1, -1):
         X = X0 + (gx - X0) * shoulder if sgn > 0 else X0          # the shoulders that guard the crown
         cols = []
@@ -293,21 +303,47 @@ def coronet(p, m):
     curve("coronet", out + [hole], m, .16, .10, .06, 3)
 
 
+def motif(p, R):
+    """The dial of ten colours: squares, each with one letter of the name, the rows out of step."""
+    import shapely.geometry as sg
+    c = p["motif"]; disc = sg.Point(0, 0).buffer(R, 90); lin = lambda v: tuple(((x / 255 + .055) / 1.055) ** 2.4 for x in v)
+    M = [mat(f"c{i}", lin(v), 0, .4, spec=.25) for i, v in enumerate(PALETTE)]; n = int(R / c) + 2; rng = np.random.default_rng(134300); last = -1
+    for j in range(-n, n + 1):
+        for i in range(-n, n + 1):
+            x, y = (i + .12) * c, (j + .2) * c; sq = sg.box(x - c / 2, y - c / 2, x + c / 2, y + c / 2).intersection(disc)
+            if sq.is_empty: continue
+            h = int(rng.choice([k for k in range(10) if k != last])); last = h; g = int(rng.choice([k for k in range(10) if k != h and abs(k - h) != 9 and (k, h) not in ((0, 9), (9, 0), (6, 8), (8, 6))])); ch = "ROLEX"[(i - 2 * j) % 5]
+            curve("cell", rings(sq), M[h], -.004, .004, 0)
+            if math.hypot(x, y) > R - c * .2: continue
+            if ch == "O": lt = sg.Point(x, y).buffer(c * .30, 24).intersection(disc); curve("letter", rings(lt), M[g], .006, .003, 0)
+            elif math.hypot(x, y) < R - c * .75: text(ch, x, y, c * .74, c * .84, "block", M[g], .004)
+
+
 def dial(p, black, white, red, lume, steel, ink, paper):
     import shapely.geometry as sg
-    R = p["reh"] + .1; dx, dy, dw, dh = p["date"]
-    win = sg.box(dx - dw / 2, dy - dh / 2, dx + dw / 2, dy + dh / 2).buffer(-.25).buffer(.25)
-    whole = sg.Point(0, 0).buffer(R, 90).difference(win)          # in two halves, so that neither has a hole
-    for bx in (sg.box(-R - 1, -R - 1, dx, R + 1), sg.box(dx, -R - 1, R + 1, R + 1)): curve("dial", rings(whole.intersection(bx)), black, -.1, .1, 0)
-    curve("disc", [[(dx - 4, -3 + dy), (dx + 4, -3 + dy), (dx + 4, 3 + dy), (dx - 4, 3 + dy)]], paper, -.42, .02, 0)
-    text("28", dx, dy + .05, dw * .64, dh * .66, "sans", ink, -.395)
+    R = p["reh"] + .1
     def marker(shape, ang=0):                                    # a white gold frame filled with luminous paint
         turned(curve("frame", rings(shape), steel, .16, .13, .07, 3), ang); turned(curve("lume", rings(shape.buffer(-.24)), lume, .30, .02, 0), ang)
-    lo, hi, w = p["tri"]; marker(sg.Polygon([(-w / 2, hi), (w / 2, hi), (0, lo)]).buffer(-.12).buffer(.12))
-    lo, hi, w = p["bars"]
-    for ang in (180, 270): marker(sg.box(-w / 2, lo, w / 2, hi).buffer(-.1).buffer(.1), ang)
-    r, k = p["dot"]
-    for h in (1, 2, 4, 5, 7, 8, 10, 11): marker(sg.Point(0, r).buffer(k, 32), h * 30)
+    if p["date"]:
+        dx, dy, dw, dh = p["date"]
+        win = sg.box(dx - dw / 2, dy - dh / 2, dx + dw / 2, dy + dh / 2).buffer(-.25).buffer(.25)
+        whole = sg.Point(0, 0).buffer(R, 90).difference(win)          # in two halves, so that neither has a hole
+        for bx in (sg.box(-R - 1, -R - 1, dx, R + 1), sg.box(dx, -R - 1, R + 1, R + 1)): curve("dial", rings(whole.intersection(bx)), black, -.1, .1, 0)
+        curve("disc", [[(dx - 4, -3 + dy), (dx + 4, -3 + dy), (dx + 4, 3 + dy), (dx - 4, 3 + dy)]], paper, -.42, .02, 0)
+        text("28", dx, dy + .05, dw * .64, dh * .66, "sans", ink, -.395)
+        lo, hi, w = p["tri"]; marker(sg.Polygon([(-w / 2, hi), (w / 2, hi), (0, lo)]).buffer(-.12).buffer(.12))
+        lo, hi, w = p["bars"]
+        for ang in (180, 270): marker(sg.box(-w / 2, lo, w / 2, hi).buffer(-.1).buffer(.1), ang)
+        r, k = p["dot"]
+        for h in (1, 2, 4, 5, 7, 8, 10, 11): marker(sg.Point(0, r).buffer(k, 32), h * 30)
+    else:
+        curve("dial", rings(sg.Point(0, 0).buffer(R, 90)), black, -.12, .1, 0); motif(p, R)
+        lo, hi, w = p["batons"]
+        for h in range(1, 12):
+            if h % 3: marker(sg.box(-w / 2, lo, w / 2, hi).buffer(-.1).buffer(.1), h * 30)
+            else:
+                for q in (-.68, .68): marker(sg.box(q - .56, lo + .3, q + .56, hi + .35).buffer(-.08).buffer(.08), h * 30)
+        for h in range(12): turned(curve("pip", [[(-.27, hi + .85), (.27, hi + .85), (.27, hi + 1.4), (-.27, hi + 1.4)]], white, .02, .01, 0), h * 30)
     coronet(p, steel)
     for s, y, w, cap, f, c in p["text"]: text(s, 0, y, w, cap, f, red if c == "r" else white)
     r, cap, w = p["swiss"]                                        # on the arc under 6
@@ -329,6 +365,10 @@ def hands(p, steel, lume, red):
     if p["gmt"]:                                                 # the 24 hour hand: a red stem and an arrow head
         L, tl, tw, ang = p["gmt"]; head = sg.Polygon([(-tw / 2, L - tl), (tw / 2, L - tl), (0, L)]).buffer(-.1).buffer(.1)
         lay("gmt", sg.box(-.17, 0, .17, L - tl + .1), red, .52, ang, .03, .02); lay("gmt", head, steel, .55, ang); lay("gmtl", head.buffer(-.36), lume, .66, ang, .01, 0)
+    if len(p["hour"]) == 2:                                      # plain baton hands
+        for (L, w), ang, z in ((p["hour"], 305, .86), (p["minute"], 63.2, 1.22)):
+            lay("hand", sg.box(-w / 2, -2.6, w / 2, L).buffer(-.08).buffer(.08), steel, z, ang); lay("handl", sg.box(-w / 2 + .32, 2.4 if L < 10 else 5.2, w / 2 - .32, L - .4), lume, z + .11, ang, .01, 0)
+        h = p["hub"]; lathe("hub", [(h, .9), (h, 1.5), (h - .2, 1.56), (.001, 1.58)], steel, 128); return
     L, c, r = p["hour"]                                          # the hour hand with its ring cut in three
     body = U([sg.box(-.52, -1.3, .52, c), sg.Point(0, c).buffer(r, 40), sg.Polygon([(-.5, c + r * .7), (.5, c + r * .7), (0, L)])])
     spokes = U([sg.LineString([(0, c), (c * 0 + 1.6 * math.sin(a), c + 1.6 * math.cos(a))]).buffer(.11) for a in (0, 2.094, 4.189)])
@@ -344,8 +384,9 @@ def second(p, steel, lume):
     import shapely.geometry as sg
     from shapely.ops import unary_union as U
     L, tail, d = p["sec"]
-    s = U([sg.Polygon([(-.11, -tail), (.11, -tail), (.055, L), (-.055, L)]), sg.Point(0, -tail).buffer(.5, 24), sg.Point(0, d).buffer(.72, 24)])
-    curve("sec", rings(s), steel, 1.75, .04, .03, 2); curve("secl", rings(sg.Point(0, d).buffer(.5, 24)), lume, 1.83, .01, 0)
+    s = [sg.Polygon([(-.11, -tail), (.11, -tail), (.055, L), (-.055, L)])] + ([sg.Point(0, -tail).buffer(.5, 24), sg.Point(0, d).buffer(.72, 24)] if d else [])
+    curve("sec", rings(U(s)), steel, 1.75, .04, .03, 2)
+    if d: curve("secl", rings(sg.Point(0, d).buffer(.5, 24)), lume, 1.83, .01, 0)
     lathe("cap", [(.5, 1.6), (.5, 1.9), (.4, 1.98), (.001, 1.98)], steel, 96)
 
 
@@ -373,7 +414,8 @@ def main():
     else:
         bezel(p, steel, ceramic, plat); case(p, steel); crown(p, steel)
         bracelet(p, brushed, steel, dark) if p["br"]["kind"] == "jubilee" else oyster(p, brushed, dark)
-        dial(p, black, white, redp, lume, steel, ink, paper); hands(p, steel, lume, redp); cyclops(p, glass("lens"))
+        dial(p, black, white, redp, lume, steel, ink, paper); hands(p, steel, lume, redp)
+        if p["cyc"]: cyclops(p, glass("lens"))
     if a.flat:
         m = bpy.data.materials.new("n"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); g = nt.nodes.new("ShaderNodeNewGeometry"); sx = nt.nodes.new("ShaderNodeSeparateXYZ"); s2 = nt.nodes.new("ShaderNodeSeparateXYZ"); cb = nt.nodes.new("ShaderNodeCombineXYZ"); em = nt.nodes.new("ShaderNodeEmission"); o = nt.nodes.new("ShaderNodeOutputMaterial")
         nt.links.new(g.outputs["Normal"], sx.inputs[0]); nt.links.new(g.outputs["Position"], s2.inputs[0])
