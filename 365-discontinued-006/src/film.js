@@ -19,7 +19,7 @@
     back: S.s2.t0 - 0.25, line: C.who + 0.25, verdict: C.after + 0.35,
     tags: C.not + 0.15, down: C.rise - 0.05,
     aside: S.s4.t0 - 0.3, enter: S.s4.t0 - 0.05, fill: C.sd - 0.1, fillD: 1.1, sixty: C.sixty + 0.2,
-    wide: S.s5.t0 - 0.15, note: C.only + 0.1, field: C.you + 0.1, type: C.write + 0.2,
+    wide: S.s5.t0 - 0.15, note: C.only + 0.1, field: C.you + 0.6, type: C.write + 0.2,
   };
   T.send = T.type + F.keyword.length * 0.11 + 0.35;
 
@@ -116,7 +116,6 @@
     // ---- the second watch: what the forums expect
     chip(t, "pred", ps.x - 9 * ps.s, ps.y + 27 * ps.s, T.fill + 0.75, far, -9, 0.82, true);
     chip(t, "sixty", ps.x + 11 * ps.s, ps.y + 39 * ps.s, T.sixty, T.wide - 0.1);
-    chip(t, "note", 540, 1600, T.note, T.field - 0.15);
     // ---- the comment field: a guess is written and sent
     const f = $("field"), fu = prog(t, T.field, 0.45), big = lerp(0.62, 1, fu > 0 ? backOut(fu) : 0);
     f.style.opacity = prog(t, T.field, 0.12); f.style.transform = `translateY(${((1 - clamp(big)) * 170 + 60).toFixed(2)}px) scale(${big.toFixed(4)})`;

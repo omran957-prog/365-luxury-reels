@@ -14,7 +14,7 @@ not do to its price, and a question about the new ten-colour Oyster Perpetual 41
 | "Who gained was not who bought after the news" | the same report: the rise came before the April news, prices eased after it | follows from the row above |
 | Not every discontinued watch rises | two dealer blogs | general statement, no watch named |
 | The bubbles dial: launched 2023, out in 2026 | launch is public; the exit is in one or two watch sites | reported, not announced |
-| The ten-colour dial may go the same way | **no source**: it is the shop's own question | put as a question; the film says "a guess only, no official announcement" |
+| The ten-colour dial may go the same way | **no source**: it is the shop's own question | put as a question to the viewers; at the owner's request the film carries no "not official" line |
 
 365 Luxury is an independent retailer. Nothing here is an official Rolex statement, and the film says "predictions
 only, no official announcement".

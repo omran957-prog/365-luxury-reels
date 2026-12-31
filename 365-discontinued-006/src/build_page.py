@@ -266,7 +266,6 @@ html, body {{ margin: 0; background: #111; }}
 <div id="up" class="chip tag">عليها طلب<i>↑</i></div><div id="down" class="chip tag grey">ما عليها طلب<i>↓</i></div>
 <div id="pred" class="chip stamp blue">تتكرر؟<i>2027</i></div>
 <div id="sixty" class="chip card">البابلز<br><span>2023 → 2026</span><b>3 سنين</b></div>
-<div id="note" class="chip">{fx["note"]}</div>
 <div id="field"><span id="f-hint">اكتب توقعك…</span><span id="f-word">{cfg["keyword"]}</span><div id="f-send"><svg width="92" height="92" viewBox="0 0 92 92"><path d="M46 67V28M30 43L46 27L62 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <img id="logo" src="data:image/png;base64,{logo64}"><div id="label"></div><div id="caption">{caps}</div><div id="handle">{film["handle"]}</div>
 <div id="end"><img id="end-paper"><img id="end-logo"><div id="end-rule"></div><div id="end-handle">{film["handle"]}</div><div id="end-cta">{cta}</div></div>
