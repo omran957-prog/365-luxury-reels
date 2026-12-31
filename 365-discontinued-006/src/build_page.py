@@ -239,7 +239,7 @@ html, body {{ margin: 0; background: #111; }}
 .stamp {{ padding: 6px 26px 8px; border: 6px double {RED}; border-radius: 10px; color: {RED}; font-size: 46px; line-height: 62px; text-align: center; background: #F7F2EB; box-shadow: 3px 5px 0 rgba(92,78,56,.14); }}
 .stamp i {{ display: block; font: 800 44px/48px "JetBrains Mono"; letter-spacing: 6px; }} .stamp.blue {{ border-color: {BLUE}; color: {BLUE}; }}
 .card {{ padding: 20px 34px 16px; background: #F7F2EB; border: 2px solid {INK}; border-radius: 9px; box-shadow: 4px 6px 0 rgba(92,78,56,.16); color: {INK}; }}
-#price div {{ display: flex; justify-content: space-between; align-items: baseline; gap: 56px; font-size: 40px; line-height: 64px; }} #price b {{ font: 800 46px/64px "JetBrains Mono"; direction: ltr; unicode-bidi: isolate; }}
+#price div {{ display: flex; justify-content: space-between; align-items: baseline; gap: 56px; font-size: 40px; line-height: 64px; }} #price b {{ color: {BLUE}; font: 800 54px/64px "JetBrains Mono"; direction: ltr; unicode-bidi: isolate; }}
 #price .bl, #price .bl b {{ color: {BLUE}; }} #price small, #note {{ display: block; margin-top: 8px; font: 700 21px/30px "Rubik"; color: #8B8578; text-align: center; }}
 #tl {{ width: 860px; height: 190px; }} #tl s {{ position: absolute; left: 0; top: 44px; width: 860px; height: 4px; background: {INK}; }}
 #tl u {{ position: absolute; left: 418px; top: 20px; width: 24px; height: 52px; background: {RED}; border-radius: 4px; }}
@@ -261,7 +261,7 @@ html, body {{ margin: 0; background: #111; }}
 <img id="paper" src="data:image/jpeg;base64,{base64.b64encode(paper_jpeg()).decode()}">
 <canvas id="art" width="1080" height="1920"></canvas>
 <div id="stamp" class="chip stamp">خارج الكتالوج<i>2026</i></div>
-<div id="price" class="chip card"><div><span>سعر الوكالة</span><b>{fx["retail"]}</b></div><div class="bl"><span>سعر السوق اليوم</span><b>{fx["market"]}</b></div><small>{fx["source"]}</small></div>
+<div id="price" class="chip card"><div><span>{fx["when"]}</span><b>{fx["rise"]}</b></div><div><span>{fx["after"]}</span></div><small>{fx["source"]}</small></div>
 <div id="tl" class="chip"><s></s><u></u><em>الخبر</em><b class="bf">قبل الخبر<i>✓</i></b><b class="af">بعد الخبر<i>✗</i></b></div>
 <div id="up" class="chip tag">عليها طلب<i>↑</i></div><div id="down" class="chip tag grey">ما عليها طلب<i>↓</i></div>
 <div id="pred" class="chip stamp blue">تتكرر؟<i>2027</i></div>

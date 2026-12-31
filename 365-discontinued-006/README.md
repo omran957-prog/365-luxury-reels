@@ -10,8 +10,8 @@ not do to its price, and a question about the new ten-colour Oyster Perpetual 41
 | On screen | Source | Strength |
 |---|---|---|
 | The Pepsi left the catalogue in 2026 | several watch sites and Wikipedia; Rolex published no list | reported, not announced |
-| Retail $11,800, market about $22,000 | WatchCharts model page, 29 Dec 2026 | asking prices, not audited sales |
-| "Who gained was not who bought after the news" | one dealer blog citing Morgan Stanley / WatchCharts | weak: said as a rule, no number shown |
+| The price rose about 12% in the first quarter of 2026, then eased after the news | WatchCharts Rolex report, as quoted by a third site | market estimates, not audited sales |
+| "Who gained was not who bought after the news" | the same report: the rise came before the April news, prices eased after it | follows from the row above |
 | Not every discontinued watch rises | two dealer blogs | general statement, no watch named |
 | The bubbles dial: launched 2023, out in 2026 | launch is public; the exit is in one or two watch sites | reported, not announced |
 | The ten-colour dial may go the same way | **no source**: it is the shop's own question | put as a question; the film says "a guess only, no official announcement" |
