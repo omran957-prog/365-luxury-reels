@@ -96,17 +96,20 @@
     const nod = ring(t - T.send, 2.2, 0.16), tilt = (k) => 1.4 * Math.sin(t * 0.9 + k) + 1.0 * nod;
     const p = {
       op: { x: px(-c.g), y: py(0), s: c.s * (1 + say(C.op)), r: tilt(1.7) },
-      dj: { x: px(0), y: py(0), s: c.s * (1 + say(C.dj) + say(C.wish)), r: tilt(0) },
+      dj: { x: px(0), y: py(0), s: c.s * (1 + say(C.dj) + say(C.now)), r: tilt(0) },
       sub: { x: px(c.g), y: py(0), s: c.s * (1 + say(C.sub)), r: tilt(3.9) },
     };
     const real = { dj: eio(prog(t, T.ink0, T.inkD)), op: eio(prog(t, T.fill, T.fillD)), sub: eio(prog(t, T.fill + 0.35, T.fillD)) };
     watch("op", p.op, t, real.op, 2.3); watch("dj", p.dj, t, real.dj, 0); watch("sub", p.sub, t, real.sub, 4.1);
-    sheen(p.dj, 20, prog(t, T.ink0 + T.inkD - 0.25, 0.9)); sheen(p.dj, 20, prog(t, C.price, 0.9));
+    sheen(p.dj, 20, prog(t, T.ink0 + T.inkD - 0.25, 0.9)); sheen(p.dj, 20, prog(t, C.now + 0.2, 0.9)); sheen(p.dj, 20, prog(t, C.price, 0.9));
     [["op", C.daily], ["dj", C.work], ["sub", C.sport]].forEach(([w, a]) => sheen(p[w], 20, prog(t, a, 0.9)));
     ["op", "dj", "sub"].forEach((w, i) => { sheen(p[w], 20, prog(t, C.say + i * 0.22, 0.8)); sheen(p[w], 20, prog(t, C.make + i * 0.22, 0.8)); });
     [["dj", -52, T.ink0 + T.inkD - 0.5], ["op", -118, C.op + 0.5], ["dj", 40, C.dj + 0.5], ["sub", -52, C.sub + 0.5]].forEach(([w, d, a]) => {
       const u = prog(t, a, 0.55), q = p[w], r = 18; star(q.x + r * q.s * Math.cos(rad(d)), q.y + r * q.s * Math.sin(rad(d)), 54 * Math.sin(Math.PI * u), Math.sin(Math.PI * u));
     });
+    // ---- the years that went by, then this one
+    chip(t, "years", 540, 1650, C.q + 0.15, C.now - 0.05); [0, 1, 2].forEach((i) => $("y" + i).classList.toggle("x", t >= C.q + 0.75 + i * 0.42));
+    chip(t, "now", 540, 1650, C.now + 0.15, T.three + 0.1, -7, 1.15, true);
     // ---- the names
     chip(t, "n-op", p.op.x, p.op.y + 27 * p.op.s, C.op + 0.25, S.s4.t0 - 0.25);
     chip(t, "n-dj", p.dj.x, p.dj.y + 27 * p.dj.s, C.dj + 0.25, S.s5.t0 - 0.25);
