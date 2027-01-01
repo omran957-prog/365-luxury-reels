@@ -1,0 +1,24 @@
+{
+ "title": "365 Luxury · first Rolex 2027",
+ "fps": 30,
+ "start": 0.1,
+ "pause_comma": 0.16,
+ "pause_phrase": 0.3,
+ "pause_scene": 0.42,
+ "hold_last": 0.5,
+ "end_card": 2.6,
+ "handle": "@365_LUXURY_AE",
+ "cta": "أول رولكس في 2027 / اكتبوا لنا ميزانيتكم",
+ "keyword": "ميزانيتي…",
+ "spoken": { "2027": "ألفين وسبعة وعشرين", "3": "ثلاث" },
+ "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
+ "scenes": [
+  { "id": "s1", "label": "2027", "phrases": ["2027 وصلت،@arrive / ورولكس للحين أمنية؟@wish"] },
+  { "id": "s2", "label": "YOUR FIRST ONE", "phrases": ["أول@first رولكس مب لازم / تكون أغلى@price وحدة."] },
+  { "id": "s3", "label": "OYSTER PERPETUAL 41", "phrases": ["أويستر بربتشوال:@op / بسيطة وتنلبس@daily كل يوم."] },
+  { "id": "s4", "label": "DATEJUST 41", "phrases": ["ديتجست:@dj / للدوام@work والمناسبات."] },
+  { "id": "s5", "label": "SUBMARINER DATE", "phrases": ["سبمارينر:@sub / للي يحب الرياضية.@sport"] },
+  { "id": "s6", "label": "TELL US YOUR BUDGET", "phrases": ["اكتبوا@write لنا ميزانيتكم / على الواتساب،", "ونقول@say لكم شو المتوفر،", "ونوفرها@deliver خلال 3|b أيام."] },
+  { "id": "s7", "label": "2027", "phrases": ["خلوا@make 2027 / سنة أول رولكس."] }
+ ]
+}
