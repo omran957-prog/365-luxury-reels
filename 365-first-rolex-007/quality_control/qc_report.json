@@ -1,0 +1,327 @@
+{
+ "file": "output/365_First_Rolex_007.mp4",
+ "timing": "measured",
+ "checks": {
+  "file": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30.0,
+   "frames": 883,
+   "duration": 29.433333,
+   "pix_fmt": "yuv420p",
+   "audio": "aac,48000,2,29.433000",
+   "frames_expected": 883,
+   "ok": true
+  },
+  "stillness": {
+   "threshold": 0.054,
+   "reference_reel": {
+    "mean_change": 0.57,
+    "quiet_half_seconds": [
+     0.014,
+     0.054
+    ],
+    "closing_card": 0.0
+   },
+   "scenes": [
+    {
+     "scene": "s1",
+     "mean_change": 0.6,
+     "quietest_half_second": 0.268,
+     "at_s": 1.57,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s1b",
+     "mean_change": 1.016,
+     "quietest_half_second": 0.254,
+     "at_s": 4.77,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s2",
+     "mean_change": 2.062,
+     "quietest_half_second": 0.161,
+     "at_s": 7.03,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s3",
+     "mean_change": 2.695,
+     "quietest_half_second": 0.262,
+     "at_s": 9.8,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s4",
+     "mean_change": 3.339,
+     "quietest_half_second": 0.303,
+     "at_s": 12.67,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s5",
+     "mean_change": 4.186,
+     "quietest_half_second": 0.417,
+     "at_s": 15.53,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s6",
+     "mean_change": 1.464,
+     "quietest_half_second": 0.135,
+     "at_s": 17.6,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "s7",
+     "mean_change": 0.336,
+     "quietest_half_second": 0.165,
+     "at_s": 23.7,
+     "judged": true,
+     "ok": true
+    },
+    {
+     "scene": "end",
+     "mean_change": 0.277,
+     "quietest_half_second": 0.0,
+     "at_s": 28.23,
+     "judged": false,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "first_frame": {
+   "caption_ink_px": 1568,
+   "drawing_dark_px": 2492,
+   "ok": true
+  },
+  "words": {
+   "max_letters_per_s": 21,
+   "phrases": [
+    {
+     "phrase": "من متى ورولكس في الـWishlist؟",
+     "letters": 24,
+     "on_screen_s": 2.16,
+     "complete_for_s": 0.9,
+     "letters_per_s": 12.6,
+     "ok": true
+    },
+    {
+     "phrase": "2027: خلاص، يبناها لكم.",
+     "letters": 17,
+     "on_screen_s": 3.34,
+     "complete_for_s": 0.38,
+     "letters_per_s": 5.5,
+     "ok": true
+    },
+    {
+     "phrase": "أول رولكس مب لازم تكون أغلى وحدة.",
+     "letters": 26,
+     "on_screen_s": 2.72,
+     "complete_for_s": 0.46,
+     "letters_per_s": 10.5,
+     "ok": true
+    },
+    {
+     "phrase": "أويستر بربتشوال: بسيطة وتنلبس كل يوم.",
+     "letters": 30,
+     "on_screen_s": 3.53,
+     "complete_for_s": 0.39,
+     "letters_per_s": 9.1,
+     "ok": true
+    },
+    {
+     "phrase": "ديتجست: للدوام والمناسبات.",
+     "letters": 22,
+     "on_screen_s": 2.8,
+     "complete_for_s": 0.95,
+     "letters_per_s": 8.6,
+     "ok": true
+    },
+    {
+     "phrase": "سبمارينر: للي يحب الرياضية.",
+     "letters": 22,
+     "on_screen_s": 2.38,
+     "complete_for_s": 0.69,
+     "letters_per_s": 10.3,
+     "ok": true
+    },
+    {
+     "phrase": "اكتبوا لنا ميزانيتكم على الواتساب،",
+     "letters": 29,
+     "on_screen_s": 2.02,
+     "complete_for_s": 0.47,
+     "letters_per_s": 16.4,
+     "ok": true
+    },
+    {
+     "phrase": "ونقول لكم شو المتوفر،",
+     "letters": 17,
+     "on_screen_s": 1.49,
+     "complete_for_s": 0.52,
+     "letters_per_s": 13.7,
+     "ok": true
+    },
+    {
+     "phrase": "ونوفرها خلال 3 أيام.",
+     "letters": 16,
+     "on_screen_s": 2.08,
+     "complete_for_s": 0.52,
+     "letters_per_s": 8.7,
+     "ok": true
+    },
+    {
+     "phrase": "خلوا 2027 سنة أول رولكس.",
+     "letters": 19,
+     "on_screen_s": 4.18,
+     "complete_for_s": 1.27,
+     "letters_per_s": 4.8,
+     "ok": true
+    }
+   ],
+   "ok": true
+  },
+  "sound": {
+   "format": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration": 29.433,
+    "ok": true
+   },
+   "loudness": {
+    "lufs": -15.5,
+    "lra": 4.4,
+    "true_peak_dbfs": -1.9,
+    "wanted_lufs": [
+     -16.5,
+     -14.5
+    ],
+    "true_peak_max": -1.5,
+    "ok": true
+   },
+   "sync": {
+    "word_starts_checked": 13,
+    "of_words": 47,
+    "worst_s": 0.05,
+    "allowed_s": 0.05,
+    "speech_ends_s": 25.89,
+    "closing_card_from_s": 26.805,
+    "level_after_speech_dbfs": -180.0,
+    "places": [
+     {
+      "sound_starts_s": 0.1,
+      "pause_before_s": null,
+      "where": "word start",
+      "word": "من",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 2.26,
+      "pause_before_s": 0.38,
+      "where": "word start",
+      "word": "2027:",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 3.73,
+      "pause_before_s": 0.19,
+      "where": "word start",
+      "word": "خلاص،",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 5.61,
+      "pause_before_s": 0.29,
+      "where": "word start",
+      "word": "أول",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 8.33,
+      "pause_before_s": 0.37,
+      "where": "word start",
+      "word": "أويستر",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 9.61,
+      "pause_before_s": 0.27,
+      "where": "word start",
+      "word": "بسيطة",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 10.37,
+      "pause_before_s": 0.12,
+      "where": "word start",
+      "word": "وتنلبس",
+      "caption_minus_sound_s": -0.0
+     },
+     {
+      "sound_starts_s": 11.8,
+      "pause_before_s": 0.33,
+      "where": "word start",
+      "word": "ديتجست:",
+      "caption_minus_sound_s": 0.05
+     },
+     {
+      "sound_starts_s": 12.78,
+      "pause_before_s": 0.25,
+      "where": "word start",
+      "word": "للدوام",
+      "caption_minus_sound_s": 0.03
+     },
+     {
+      "sound_starts_s": 14.6,
+      "pause_before_s": 0.24,
+      "where": "word start",
+      "word": "سبمارينر:",
+      "caption_minus_sound_s": 0.05
+     },
+     {
+      "sound_starts_s": 15.58,
+      "pause_before_s": 0.26,
+      "where": "word start",
+      "word": "للي",
+      "caption_minus_sound_s": -0.01
+     },
+     {
+      "sound_starts_s": 17.03,
+      "pause_before_s": 0.34,
+      "where": "word start",
+      "word": "اكتبوا",
+      "caption_minus_sound_s": 0.0
+     },
+     {
+      "sound_starts_s": 22.62,
+      "pause_before_s": 0.38,
+      "where": "word start",
+      "word": "خلوا",
+      "caption_minus_sound_s": 0.0
+     }
+    ],
+    "ok": true,
+    "note": "the same detector set these word starts when the voice was aligned; this shows that nothing moved on the way into the delivered file, not that the alignment is right. The other words were placed from the voice service's own word boundaries and are not checked here."
+   },
+   "voice": "ElevenLabs eleven_v4, library voice Sultan (rUaPbzcZIu8df8iNL9WZ), generation HQB4g6MdvYMzWwaoAw9v",
+   "music": null,
+   "sound_effects": null
+  }
+ },
+ "passed": true,
+ "not_checked": [
+  "how it looks to a person",
+  "how it sounds to a person: pronunciation, dialect, tone, whether the limiter is audible",
+  "the wording of the Arabic"
+ ]
+}

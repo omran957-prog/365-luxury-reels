@@ -1,0 +1,335 @@
+{
+ "voice": "ElevenLabs eleven_v4, library voice Sultan (rUaPbzcZIu8df8iNL9WZ), generation HQB4g6MdvYMzWwaoAw9v",
+ "source_file": "take.mp3",
+ "method": "recognised words (47 of 47 matched), starts corrected against the sound: 13 words that follow a pause set to the measured start of sound (the stated times were -0.01 to 0.28 s later, median 0.06 s), the others to the stated end of the word before",
+ "speech_starts_s": 0.1,
+ "speech_ends_s": 25.885,
+ "pauses_found": 12,
+ "level_threshold_dbfs": -45.2,
+ "check_at_pauses": {
+  "worst_s": 0.05,
+  "places": [
+   {
+    "pause_s": 0.4,
+    "sound_resumes_s": 2.26,
+    "where": "between words",
+    "word": "2027:",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.21,
+    "sound_resumes_s": 3.73,
+    "where": "between words",
+    "word": "خلاص،",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.28,
+    "sound_resumes_s": 5.6,
+    "where": "between words",
+    "word": "أول",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.4,
+    "sound_resumes_s": 8.32,
+    "where": "between words",
+    "word": "أويستر",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.27,
+    "sound_resumes_s": 9.61,
+    "where": "between words",
+    "word": "بسيطة",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.12,
+    "sound_resumes_s": 10.37,
+    "where": "between words",
+    "word": "وتنلبس",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.38,
+    "sound_resumes_s": 11.8,
+    "where": "between words",
+    "word": "ديتجست:",
+    "caption_minus_sound_s": 0.05
+   },
+   {
+    "pause_s": 0.24,
+    "sound_resumes_s": 12.77,
+    "where": "between words",
+    "word": "للدوام",
+    "caption_minus_sound_s": 0.04
+   },
+   {
+    "pause_s": 0.25,
+    "sound_resumes_s": 14.6,
+    "where": "between words",
+    "word": "سبمارينر:",
+    "caption_minus_sound_s": 0.05
+   },
+   {
+    "pause_s": 0.26,
+    "sound_resumes_s": 15.57,
+    "where": "between words",
+    "word": "للي",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.36,
+    "sound_resumes_s": 17.03,
+    "where": "between words",
+    "word": "اكتبوا",
+    "caption_minus_sound_s": 0.0
+   },
+   {
+    "pause_s": 0.38,
+    "sound_resumes_s": 22.62,
+    "where": "between words",
+    "word": "خلوا",
+    "caption_minus_sound_s": 0.0
+   }
+  ]
+ },
+ "words": [
+  {
+   "text": "من",
+   "t": 0.1,
+   "end": 0.21
+  },
+  {
+   "text": "متى",
+   "t": 0.21,
+   "end": 0.49
+  },
+  {
+   "text": "ورولكس",
+   "t": 0.49,
+   "end": 0.97
+  },
+  {
+   "text": "في",
+   "t": 0.97,
+   "end": 1.11
+  },
+  {
+   "text": "الـWishlist؟",
+   "t": 1.11,
+   "end": 1.93
+  },
+  {
+   "text": "2027:",
+   "t": 2.26,
+   "end": 3.73
+  },
+  {
+   "text": "خلاص،",
+   "t": 3.73,
+   "end": 4.49
+  },
+  {
+   "text": "يبناها",
+   "t": 4.49,
+   "end": 4.97
+  },
+  {
+   "text": "لكم.",
+   "t": 4.97,
+   "end": 5.37
+  },
+  {
+   "text": "أول",
+   "t": 5.6,
+   "end": 5.93
+  },
+  {
+   "text": "رولكس",
+   "t": 5.93,
+   "end": 6.49
+  },
+  {
+   "text": "مب",
+   "t": 6.49,
+   "end": 6.73
+  },
+  {
+   "text": "لازم",
+   "t": 6.73,
+   "end": 6.97
+  },
+  {
+   "text": "تكون",
+   "t": 6.97,
+   "end": 7.29
+  },
+  {
+   "text": "أغلى",
+   "t": 7.29,
+   "end": 7.61
+  },
+  {
+   "text": "وحدة.",
+   "t": 7.61,
+   "end": 8.01
+  },
+  {
+   "text": "أويستر",
+   "t": 8.32,
+   "end": 8.73
+  },
+  {
+   "text": "بربتشوال:",
+   "t": 8.73,
+   "end": 9.61
+  },
+  {
+   "text": "بسيطة",
+   "t": 9.61,
+   "end": 10.17
+  },
+  {
+   "text": "وتنلبس",
+   "t": 10.37,
+   "end": 10.97
+  },
+  {
+   "text": "كل",
+   "t": 10.97,
+   "end": 11.21
+  },
+  {
+   "text": "يوم.",
+   "t": 11.21,
+   "end": 11.85
+  },
+  {
+   "text": "ديتجست:",
+   "t": 11.85,
+   "end": 12.81
+  },
+  {
+   "text": "للدوام",
+   "t": 12.81,
+   "end": 13.45
+  },
+  {
+   "text": "والمناسبات.",
+   "t": 13.45,
+   "end": 14.65
+  },
+  {
+   "text": "سبمارينر:",
+   "t": 14.65,
+   "end": 15.57
+  },
+  {
+   "text": "للي",
+   "t": 15.57,
+   "end": 15.85
+  },
+  {
+   "text": "يحب",
+   "t": 15.85,
+   "end": 16.09
+  },
+  {
+   "text": "الرياضية.",
+   "t": 16.09,
+   "end": 17.03
+  },
+  {
+   "text": "اكتبوا",
+   "t": 17.03,
+   "end": 17.37
+  },
+  {
+   "text": "لنا",
+   "t": 17.37,
+   "end": 17.53
+  },
+  {
+   "text": "ميزانيتكم",
+   "t": 17.53,
+   "end": 18.17
+  },
+  {
+   "text": "على",
+   "t": 18.17,
+   "end": 18.33
+  },
+  {
+   "text": "الواتساب،",
+   "t": 18.33,
+   "end": 19.05
+  },
+  {
+   "text": "ونقول",
+   "t": 19.05,
+   "end": 19.29
+  },
+  {
+   "text": "لكم",
+   "t": 19.29,
+   "end": 19.61
+  },
+  {
+   "text": "شو",
+   "t": 19.61,
+   "end": 19.77
+  },
+  {
+   "text": "المتوفر،",
+   "t": 19.77,
+   "end": 20.54
+  },
+  {
+   "text": "ونوفرها",
+   "t": 20.54,
+   "end": 21.13
+  },
+  {
+   "text": "خلال",
+   "t": 21.13,
+   "end": 21.53
+  },
+  {
+   "text": "3",
+   "t": 21.53,
+   "end": 21.85
+  },
+  {
+   "text": "أيام.",
+   "t": 21.85,
+   "end": 22.62
+  },
+  {
+   "text": "خلوا",
+   "t": 22.62,
+   "end": 22.97
+  },
+  {
+   "text": "2027",
+   "t": 22.97,
+   "end": 24.17
+  },
+  {
+   "text": "سنة",
+   "t": 24.33,
+   "end": 24.81
+  },
+  {
+   "text": "أول",
+   "t": 24.93,
+   "end": 25.29
+  },
+  {
+   "text": "رولكس.",
+   "t": 25.29,
+   "end": 25.885
+  }
+ ]
+}
