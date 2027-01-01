@@ -259,8 +259,10 @@ html, body {{ margin: 0; background: #111; }}
 .tag i {{ font: 800 44px/56px "JetBrains Mono"; margin-right: 10px; }} .tag.grey {{ border-color: #8B8578; color: #6E695E; }}
 #sixty {{ font-size: 40px; line-height: 56px; text-align: center; }} #sixty b {{ display: block; font-size: 54px; line-height: 66px; color: {BLUE}; }} #sixty span {{ font: 800 36px/50px "JetBrains Mono"; direction: ltr; unicode-bidi: isolate; }}
 #note {{ margin: 0; font-size: 32px; line-height: 44px; padding: 6px 20px; background: rgba(247,242,235,.9); border-radius: 6px; color: #6E695E; }}
-#years {{ direction: ltr; }} #years b {{ display: inline-block; margin: 0 22px; padding: 4px 18px; background: #F7F2EB; border: 2px solid {INK}; border-radius: 9px; font: 800 62px/84px "JetBrains Mono"; color: {INK}; direction: ltr; box-shadow: 3px 5px 0 rgba(92,78,56,.14); }}
-#years b.x {{ color: #A39D90; border-color: #A39D90; text-decoration: line-through; text-decoration-color: {RED}; text-decoration-thickness: 7px; }}
+#list {{ width: 430px; padding: 10px 36px 14px; }} #list h4 {{ margin: 0 0 6px; font: 700 34px/52px "Rubik"; color: {GREEN}; border-bottom: 2px solid #CFC7B7; text-align: center; }}
+#list p {{ margin: 0; font-size: 54px; line-height: 72px; position: relative; }} #list p.x {{ color: #A39D90; text-decoration: line-through; text-decoration-color: {RED}; text-decoration-thickness: 5px; }}
+#list span {{ margin-right: 22px; font-size: 34px; color: {RED}; }} #list i {{ position: absolute; left: 0; top: 0; font: 800 62px/72px "JetBrains Mono"; color: {BLUE}; opacity: 0; }}
+#list.ok i {{ opacity: 1; }} #list.ok #l2 {{ color: {BLUE}; }} #list.ok span {{ opacity: 0; }}
 #field {{ left: 130px; top: 1432px; width: 820px; height: 118px; box-sizing: border-box; border-radius: 59px; background: #FFFEFB; border: 2px solid #CFC7B7; box-shadow: 0 14px 34px rgba(60,48,28,.24); direction: rtl; opacity: 0; }}
 #field span {{ position: absolute; right: 52px; top: 0; font: 700 50px/112px "Rubik"; }} #f-hint {{ color: #A39D90; }} #f-word {{ color: {BLUE}; }}
 #f-send {{ position: absolute; left: 13px; top: 11px; width: 92px; height: 92px; border-radius: 50%; background: {BLUE}; }}
@@ -272,7 +274,7 @@ html, body {{ margin: 0; background: #111; }}
 <img id="paper" src="data:image/jpeg;base64,{base64.b64encode(paper_jpeg()).decode()}">
 <canvas id="art" width="1080" height="1920"></canvas>
 <div id="n-op" class="chip tag">Oyster Perpetual</div><div id="n-dj" class="chip tag">Datejust</div><div id="n-sub" class="chip tag">Submariner</div>
-<div id="years" class="chip"><b id="y0">2024</b><b id="y1">2025</b><b id="y2">2026</b></div><div id="now" class="chip stamp blue">هالسنة<i>2027</i></div>
+<div id="list" class="chip card"><h4>في خاطري</h4><p id="l0">سفرة</p><p id="l1">سيارة</p><p id="l2">رولكس<span id="cnt"></span><i>✓</i></p></div>
 <div id="days" class="chip stamp blue">خلال 3 أيام</div>
 <div id="field"><span id="f-hint">ميزانيتكم…</span><span id="f-word">{cfg["keyword"]}</span><div id="f-send"><svg width="92" height="92" viewBox="0 0 92 92"><path d="M46 67V28M30 43L46 27L62 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <img id="logo" src="data:image/png;base64,{logo64}"><div id="label"></div><div id="caption">{caps}</div><div id="handle">{film["handle"]}</div>

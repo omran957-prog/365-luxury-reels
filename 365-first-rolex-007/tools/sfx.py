@@ -121,9 +121,11 @@ def main() -> int:
 
     b.put(0.05, shimmer(ink_end - 0.05), -30, 0.0, "shimmer (the first watch turns to metal)")
     b.put(ink_end - 0.1, b.bell(1568.0, 0.9), -27, 0.0, "bell (it is real)")
+    for i in range(2):
+        b.put(C["q"] + 0.3 + i * 0.4, b.tick(0.02, 1300, 5000), -25, -0.2 + 0.4 * i, "tick (a wish crossed out)" if i == 0 else "")
     for i in range(3):
-        b.put(C["q"] + 0.75 + i * 0.42, b.tick(0.02, 1300, 5000), -25, -0.3 + 0.3 * i, "tick (a year crossed out)" if i == 0 else "")
-    b.put(C["now"] + 0.35, b.knock(150, 0.2), -20, 0.0, "knock (the stamp: this year)")
+        b.put(C["q"] + 1.1 + i * 0.42, b.tick(0.015, 1800, 7000), -27, 0.0, "tick (the count of years)" if i == 0 else "")
+    b.put(C["now"] + 0.45, b.blip(660, 990, 0.14), -25, 0.0, "blip (the wish is ticked)")
     whoosh(three, 0.0, "whoosh (out to three watches)")
     b.put(fill, shimmer(fill_d + 0.35), -30, 0.0, "shimmer (the other two turn to metal)")
     for i, (scene, pan) in enumerate((("s3", -0.4), ("s4", 0.0), ("s5", 0.4))):

@@ -13,8 +13,8 @@
  "spoken": { "2027:": "ألفين وسبعة وعشرين", "2027": "ألفين وسبعة وعشرين", "3": "ثلاث" },
  "_syntax": "phrase: words separated by spaces, '/' starts the second line, 'word|b' keeps the word blue, 'word@name' names the moment the word is said",
  "scenes": [
-  { "id": "s1", "label": "EVERY YEAR", "phrases": ["«السنة@q الياية / بشتري رولكس.»", "كم@how مرة قلتوها؟"] },
-  { "id": "s1b", "label": "2027", "phrases": ["2027:@now خلاص، هالسنة.|b"] },
+  { "id": "s1", "label": "ON THE LIST", "phrases": ["من@q متى ورولكس / في خاطركم؟@how"] },
+  { "id": "s1b", "label": "2027", "phrases": ["2027:@now خلاص، / يبناها|b لكم."] },
   { "id": "s2", "label": "YOUR FIRST ONE", "phrases": ["أول@first رولكس مب لازم / تكون أغلى@price وحدة."] },
   { "id": "s3", "label": "OYSTER PERPETUAL 41", "phrases": ["أويستر بربتشوال:@op / بسيطة وتنلبس@daily كل يوم."] },
   { "id": "s4", "label": "DATEJUST 41", "phrases": ["ديتجست:@dj / للدوام@work والمناسبات."] },

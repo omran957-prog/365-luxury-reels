@@ -107,9 +107,11 @@
     [["dj", -52, T.ink0 + T.inkD - 0.5], ["op", -118, C.op + 0.5], ["dj", 40, C.dj + 0.5], ["sub", -52, C.sub + 0.5]].forEach(([w, d, a]) => {
       const u = prog(t, a, 0.55), q = p[w], r = 18; star(q.x + r * q.s * Math.cos(rad(d)), q.y + r * q.s * Math.sin(rad(d)), 54 * Math.sin(Math.PI * u), Math.sin(Math.PI * u));
     });
-    // ---- the years that went by, then this one
-    chip(t, "years", 540, 1650, C.q + 0.15, C.now - 0.05); [0, 1, 2].forEach((i) => $("y" + i).classList.toggle("x", t >= C.q + 0.75 + i * 0.42));
-    chip(t, "now", 540, 1650, C.now + 0.15, T.three + 0.1, -7, 1.15, true);
+    // ---- the list of wishes: everything crossed out but one, and how long it has waited
+    const ok = t >= C.now + 0.45, pop = 1 + 0.07 * Math.sin(Math.PI * prog(t, C.now + 0.45, 0.35));
+    chip(t, "list", 540, 1655, 0.05, T.three + 0.1, -2, pop); $("list").classList.toggle("ok", ok);
+    [0, 1].forEach((i) => $("l" + i).classList.toggle("x", t >= C.q + 0.3 + i * 0.4));
+    const yrs = Math.floor(clamp((t - C.q - 1.1) / 0.42 + 1, 0, 3)), cnt = ["", "· سنة", "· سنتين", "· 3 سنين"][yrs]; if ($("cnt").textContent !== cnt) $("cnt").textContent = cnt;
     // ---- the names
     chip(t, "n-op", p.op.x, p.op.y + 27 * p.op.s, C.op + 0.25, S.s4.t0 - 0.25);
     chip(t, "n-dj", p.dj.x, p.dj.y + 27 * p.dj.s, C.dj + 0.25, S.s5.t0 - 0.25);
